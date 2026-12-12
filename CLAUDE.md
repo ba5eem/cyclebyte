@@ -29,3 +29,8 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Sample docs (`site/sample/docs.html`) walk through the sample app using screenshots in `site/sample/shots/`; deep links like `app.html#time` open a given screen. Re-capture the shots if the app changes.
 - `site/sample/`: clickable sample client project (Harbor Clinic): app, portal, issues, docs. Made-up data, labelled SAMPLE.
 - `site/img/`: screenshots of the live projects (1280x800 captures, saved at 960x600).
+
+## Contact form
+- The form POSTs JSON to `/api/contact` (Azure Functions, Node 20, code in `api/`), which emails hello@cyclebyte.dev via Resend.
+- Azure app settings: RESEND_API_KEY (required), CONTACT_TO, CONTACT_FROM (optional). cyclebyte.dev must be verified in Resend.
+- Spam: hidden honeypot field `website`. On failure the form shows a mailto fallback link.
