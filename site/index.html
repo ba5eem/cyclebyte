@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Software studio</title>
+<meta name="claude:search" content="Full landing page mockup for Cyclebyte, a software studio, in a refined split-screen style. Cobalt and off-white halves carry the hero, services, the included portal, issue tracker and docs with a tabbed preview, optional services, case studies, process, stack, principles with GitHub activity, and a contact form. Geist type, cobalt, off-white, black and a coral accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--soft:#6c6d73;--line:#e3e1da;--acc:#ff7759;--card:#fff;--wl:rgba(255,255,255,.2);--ws:rgba(255,255,255,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;font:16px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.split.even{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:900px){.split,.split.even{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:clamp(56px,8vw,112px) clamp(20px,5vw,64px)}
+.b{background:var(--blue);color:#fff;position:relative}
+.b.grid::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask:linear-gradient(160deg,#000,transparent 70%);pointer-events:none}
+.b>*{position:relative}
+.k{background:var(--ink);color:#fff}
+.label{display:inline-flex;align-items:center;gap:8px;color:var(--soft);margin-bottom:22px}
+.label::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+.b .label,.k .label{color:var(--ws)}
+h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:0}
+h1{font-size:clamp(42px,5.2vw,74px);margin-bottom:24px}
+h2{font-size:clamp(34px,3.8vw,54px);margin-bottom:20px}
+h1 span,h2 span{opacity:.5}
+h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0}
+.lead{font-size:clamp(16px,1.3vw,18.5px);color:var(--soft);max-width:46ch;margin:0 0 30px}
+.b .lead,.k .lead{color:var(--ws)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;transition:background .2s,transform .2s;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-1px)}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.o{border-color:rgba(255,255,255,.4);color:#fff;background:none}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn.d{background:var(--ink);color:#fff}
+.btn.l{border-color:var(--line);background:var(--card)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.sticky{position:sticky;top:40px}
+@media(max-width:900px){.sticky{position:static}.split>.pad:first-child:not(.b):not(.k)+.pad{padding-top:0}}
+
+/* nav + hero */
+.hero{min-height:100svh}
+.hero>section{padding:28px clamp(20px,5vw,64px) clamp(36px,6vh,60px);display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:26px;height:44px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:var(--acc)}
+.links{display:flex;gap:24px;font-size:14.5px;color:var(--ws)}
+.links a:hover{color:#fff}
+.hero .r nav{justify-content:flex-end;gap:20px;font-size:14.5px}
+.copy{margin:auto 0;padding-top:56px;max-width:580px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid var(--wl)}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.stats span{font-size:13.5px;color:var(--ws)}
+.list{margin:auto 0;padding-top:40px;max-width:470px;width:100%;align-self:center}
+.list h4{color:var(--soft);margin:0 0 6px;font-weight:500}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line)}
+.it .n{color:var(--soft)}
+.it b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.it span{color:var(--soft);font-size:14.5px}
+.it em{font-style:normal}
+.f{color:var(--blue)}
+.it.main{border-bottom-color:var(--ink)}
+.it.opt b{font-weight:500}.it.opt em{color:var(--soft)}
+@media(max-width:900px){.hero .r nav{display:none}.links{display:none}}
+@media(min-width:901px){.hero .l nav .btn{display:none}}
+
+/* services */
+.svc{border-top:1px solid var(--ink)}
+.sv{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s}
+.sv:hover{padding-left:10px}
+.sv:hover h3{color:var(--blue)}
+.sv p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.sv .t{color:var(--soft);text-align:right}
+@media(max-width:620px){.sv{grid-template-columns:36px minmax(0,1fr)}.sv .t{grid-column:2;text-align:left}}
+
+/* experience */
+.tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:10px;width:max-content;max-width:100%;margin-bottom:14px}
+.tabs button{border:0;background:none;color:#fff;font:600 14px "Geist";padding:9px 16px;border-radius:7px;cursor:pointer;min-height:40px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--blue)}
+.win{background:var(--card);color:var(--ink);border-radius:14px;box-shadow:0 40px 70px -30px rgba(0,0,30,.6);overflow:hidden}
+.win .bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--soft)}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.win .bar span{margin-left:10px}
+.win .body{padding:20px;min-height:310px}
+.pb{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 14px}.pb i{display:block;height:100%;background:var(--blue);border-radius:9px}
+.ms{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px}
+.ms i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.ms.d i{background:var(--ink)}.ms.n i{background:var(--blue);box-shadow:0 0 0 4px rgba(30,42,209,.15)}
+.ms small{color:var(--soft)}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kan>div>small{display:block;color:var(--soft);margin-bottom:8px}
+.kan p{margin:0 0 8px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:13.5px;line-height:1.4}
+.kan p em{display:block;font-style:normal;color:var(--soft);font:12px "Geist Mono";margin-top:4px}
+.kan p em.bug{color:var(--acc)}
+.doc{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;font-size:14.5px}
+.doc nav{display:block;height:auto}
+.doc nav a{display:block;padding:5px 8px;border-radius:6px;color:var(--soft)}
+.doc nav a.on{background:var(--paper);color:var(--ink);font-weight:600}
+@media(max-width:560px){.kan{grid-template-columns:minmax(0,1fr)}.doc{grid-template-columns:minmax(0,1fr)}}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--wl);margin-top:clamp(48px,6vw,80px)}
+.opts>div{padding:26px 26px 0 0}
+.opts>div+div{padding-left:26px;border-left:1px solid var(--wl)}
+.opts p{color:var(--ws);font-size:15px;margin:8px 0 12px}
+@media(max-width:900px){.opts{grid-template-columns:minmax(0,1fr)}.opts>div+div{border-left:0;padding-left:0;border-top:1px solid var(--wl)}}
+.spark{background:rgba(255,255,255,.1);border-radius:10px;padding:10px}
+.spark .rg{display:flex;gap:4px;margin-bottom:6px}
+.spark .rg button{background:none;border:1px solid var(--wl);color:#fff;border-radius:6px;font:12px "Geist Mono";padding:4px 8px;cursor:pointer;min-height:30px}
+.spark .rg button.on{background:#fff;color:var(--blue)}
+.spark svg{width:100%;height:60px;display:block}
+
+/* work */
+.cases{display:grid;gap:16px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.case:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(17,18,22,.4)}
+.case .img{background:var(--blue);min-height:240px;display:grid;place-items:center;position:relative}
+.case:nth-child(2) .img{background:var(--ink)}
+.case:nth-child(3) .img{background:#d9dbf8}
+.case .txt{padding:28px}
+.case .txt p{color:var(--soft);margin:8px 0 18px;font-size:15px}
+.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.mx div{padding-top:12px}
+.mx b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
+.mx span{font-size:13px;color:var(--soft)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:0 4px 4px 0;color:var(--soft)}
+@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}}
+
+/* process + stack */
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:10px}
+.st{padding:18px 16px 0 0;border-right:1px solid var(--line);padding-left:0}
+.st+.st{padding-left:16px}
+.st:last-child{border-right:0}
+.st .n{color:var(--soft)}
+.st h3{margin:10px 0 6px;font-size:18px}
+.st p{color:var(--soft);font-size:14px;margin:0}
+.st .x{display:block;margin-top:12px;color:var(--blue);font-size:12.5px}
+@media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st{border-right:0;border-bottom:1px solid var(--line);padding:18px 16px 18px 0!important}}
+.stack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line)}
+.stack div{padding:18px 16px 0 0}
+.stack small{color:var(--soft);display:block;margin-bottom:8px}
+.stack ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9}
+@media(max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* studio */
+.pr{counter-reset:p}
+.pr div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--wl)}
+.pr div::before{counter-increment:p;content:"0" counter(p);font:500 13px "Geist Mono";color:var(--ws);padding-top:3px}
+.pr b{display:block;font-size:17px;font-weight:600}
+.pr span{color:var(--ws);font-size:15px}
+.gh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:16px 0 18px}
+.heat i{aspect-ratio:1;border-radius:2px;background:#ecebe6}
+.heat i.a{background:#c9ccf6}.heat i.b{background:#8a92ee}.heat i.c{background:var(--blue)}
+.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.repo b{font:500 14px "Geist Mono"}
+.repo span:last-child{color:var(--soft);font-size:14px;grid-column:1/-1}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.trust div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;color:var(--soft);background:var(--card)}
+.trust b{display:block;color:var(--ink)}
+
+/* contact */
+form{display:grid;gap:14px;max-width:520px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px "Geist";border:1px solid var(--line);background:var(--card);border-radius:8px;padding:11px 12px;color:var(--ink);min-height:46px;width:100%}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
+.svcs{display:flex;flex-wrap:wrap;gap:6px}
+.svcs input{position:absolute;opacity:0;width:1px;height:1px}
+.svcs span{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer}
+.svcs input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.svcs input:focus-visible+span{outline:2px solid var(--acc)}
+#ok{color:var(--blue);font-weight:500;min-height:1.5em;margin:0}
+footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
+.fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px;font-size:14.5px}
+.fg b{display:block;margin-bottom:8px;color:var(--ws);font:500 13px "Geist Mono"}
+.fg a{display:block;padding:3px 0;color:#cfd0d6}.fg a.logo{display:flex}.fg a:hover{color:#fff}
+.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #2a2b31;margin-top:40px;padding-top:20px;color:#8c8e96;font-size:13.5px}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.note{color:var(--soft);font-size:13px;margin-top:16px}
+.b .note{color:var(--ws)}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="split hero" id="top">
+<section class="l b grid">
+<nav><a class="logo" href="#top"><i></i>Cyclebyte</a><div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#studio">About</a></div><a class="btn o" href="#contact" style="min-height:38px;padding:0 14px;font-size:14px;margin-left:auto">Contact</a></nav>
+<div class="copy">
+<span class="label mono">Software studio · mobile, web, cloud</span>
+<h1>We build the app.<br><span>You get the whole toolkit.</span></h1>
+<p class="lead">Mobile apps, websites, PWAs, backends and cloud infrastructure, built by one senior team. Every project includes a progress portal, an issue tracker and a documentation site, at no extra cost.</p>
+<div class="row"><a class="btn w" href="#contact">Start a project →</a><a class="btn o" href="#work">View case studies</a></div>
+<div class="stats"><div><b>Weekly</b><span>working builds</span></div><div><b>100%</b><span>code you own</span></div><div><b>1 day</b><span>issue response</span></div></div>
+</div>
+</section>
+<section class="r">
+<nav><a href="#experience">The Experience</a><a class="btn d" href="#contact" style="min-height:40px;padding:0 16px;font-size:14px">Contact</a></nav>
+<div class="list">
+<h4 class="mono">Included with every project</h4>
+<div class="it main"><span class="n mono">01</span><div><b>Your software</b><span>The app, site or platform you commissioned</span></div><em class="mono">Quoted</em></div>
+<div class="it"><span class="n mono">02</span><div><b>Progress portal</b><span>Milestones, builds and weekly updates</span></div><em class="mono f">Free</em></div>
+<div class="it"><span class="n mono">03</span><div><b>Issue tracker</b><span>Bugs, feedback and feature requests</span></div><em class="mono f">Free</em></div>
+<div class="it"><span class="n mono">04</span><div><b>Docs & tutorials site</b><span>Guides for your users and your team</span></div><em class="mono f">Free</em></div>
+<h4 class="mono" style="margin-top:36px">Optional services</h4>
+<div class="it opt"><span class="n mono">+</span><div><b>Analytics dashboards</b><span>Includes a free interactive preview</span></div><em class="mono">Monthly</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Cloud hosting & infrastructure</b><span>Managed in your own account</span></div><em class="mono">Monthly</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Maintenance & monitoring</b><span>Updates, patches, 24/7 alerts</span></div><em class="mono">Monthly</em></div>
+</div>
+</section>
+</div>
+
+<!-- SERVICES -->
+<div class="split" id="services">
+<section class="pad"><div class="sticky rv">
+<span class="label mono">Services</span>
+<h2>Six disciplines.<br><span>One accountable team.</span></h2>
+<p class="lead">The people who design your screens also write the API behind them and the infrastructure it runs on. No hand-offs between agencies, no gaps between layers.</p>
+<a class="btn d" href="#contact">Discuss your project</a>
+</div></section>
+<section class="pad" style="padding-left:clamp(20px,3vw,40px)">
+<div class="svc" id="svc"></div>
+</section>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="b grid pad" id="experience">
+<div class="split even" style="gap:clamp(32px,5vw,72px);align-items:center">
+<div class="rv">
+<span class="label mono">The Cyclebyte Experience</span>
+<h2>Software is one part.<br><span>Here's the rest.</span></h2>
+<p class="lead">Every project comes with three tools, set up on day one and yours to keep. They aren't trials or upsells — they're how we work with every client.</p>
+<div class="pr" style="max-width:480px">
+<div><span><b>Progress portal</b><span>See milestones, install every Friday build and approve work in one click.</span></span></div>
+<div><span><b>Issue tracker</b><span>Report a bug or request a feature in seconds. A human triages it within a business day.</span></span></div>
+<div><span><b>Docs & tutorials site</b><span>A dedicated site that teaches your users, your staff and your next developer.</span></span></div>
+</div>
+</div>
+<div class="rv">
+<div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Portal</button><button role="tab" aria-selected="false" data-t="1">Issues</button><button role="tab" aria-selected="false" data-t="2">Docs</button></div>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span class="mono" id="url">portal.cyclebyte.dev/halo</span></div><div class="body" id="pv"></div></div>
+<p class="note">Sample project shown.</p>
+</div>
+</div>
+<div class="opts rv">
+<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Analytics dashboards</h3><p>Custom dashboards built on your real usage. Try the free preview:</p>
+<div class="spark"><div class="rg"><button class="on" data-r="7">7d</button><button data-r="30">30d</button><button data-r="90">90d</button></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" id="sp"></svg></div></div>
+<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Cloud hosting & infrastructure</h3><p>We run it on AWS, GCP or Cloudflare — in your own account, written as Terraform, with a monthly cost report.</p></div>
+<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Maintenance & monitoring</h3><p>Dependency updates, security patches, 24/7 uptime and error monitoring, and an engineer who knows your code.</p></div>
+</div>
+</section>
+
+<!-- WORK -->
+<div class="split" id="work">
+<section class="pad"><div class="sticky rv">
+<span class="label mono">Selected work</span>
+<h2>Shipped, and<br><span>still running.</span></h2>
+<p class="lead">A few recent projects across mobile, web and infrastructure. Each one shipped with its own portal, tracker and docs site.</p>
+<a class="btn l" href="#contact">Ask for a reference call</a>
+<p class="note">Projects and figures are sample content for this mockup.</p>
+</div></section>
+<section class="pad" style="padding-left:clamp(20px,3vw,40px)"><div class="cases" id="cases"></div></section>
+</div>
+
+<!-- PROCESS + STACK -->
+<section class="pad" id="process" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="split even rv" style="gap:40px;align-items:end;margin-bottom:36px">
+<div><span class="label mono">Process</span><h2 style="margin:0">How a project runs.<br><span>Week by week.</span></h2></div>
+<p class="lead" style="margin:0">A typical first release takes 10–16 weeks. You see working software from week three, and every step shows up in your portal.</p>
+</div>
+<div class="steps rv" id="steps"></div>
+<div class="stack rv" id="stack"></div>
+</section>
+
+<!-- STUDIO -->
+<div class="split" id="studio">
+<section class="pad k">
+<span class="label mono">Studio</span>
+<h2>Small, senior,<br><span>and easy to check.</span></h2>
+<p class="lead">Cyclebyte is a compact team of engineers and designers who would rather show working software than write status reports. These are the principles in every contract.</p>
+<div class="pr">
+<div><span><b>Show, don't report</b><span>Working builds every week, on your own devices.</span></span></div>
+<div><span><b>You own everything</b><span>Code, cloud accounts and designs live in your organisation from day one.</span></span></div>
+<div><span><b>Write it down</b><span>If it isn't documented for users and developers, it isn't done.</span></span></div>
+<div><span><b>Easy to leave</b><span>Two weeks' notice, plain contracts, runbooks for whoever comes next.</span></span></div>
+</div>
+</section>
+<section class="pad">
+<div class="gh rv">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b class="mono" style="font-size:15px">github.com/cyclebyte</b><a class="btn l" href="https://github.com" style="min-height:38px;padding:0 14px">Open GitHub ↗</a></div>
+<div class="heat" id="heat" aria-label="Contribution activity"></div>
+<div class="repo"><b>portal-kit</b><span class="mono f">TypeScript</span><span>The progress portal every client gets, open source.</span></div>
+<div class="repo"><b>offline-queue</b><span class="mono f">TypeScript</span><span>Durable action queue for React Native and PWAs.</span></div>
+<div class="repo"><b>terraform-modules</b><span class="mono f">HCL</span><span>Audited building blocks for AWS and Cloudflare.</span></div>
+<p class="note" style="margin-bottom:0">Repository activity is sample data.</p>
+</div>
+<div class="trust rv">
+<div><b>Reference calls</b>Speak to a past client before you sign.</div>
+<div><b>Technical session</b>30 minutes with the engineer who'd lead your build.</div>
+</div>
+</section>
+</div>
+
+<!-- CONTACT -->
+<div class="split" id="contact">
+<section class="pad b grid">
+<span class="label mono">Start a project</span>
+<h2>Tell us what<br>you're building.<br><span>We'll reply in a day.</span></h2>
+<p class="lead">A senior engineer reads every message and replies within one business day with questions, a rough shape and a budget range.</p>
+<div class="stats" style="margin-top:28px;max-width:520px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)"><div><b>Email</b><span>hello@cyclebyte.dev</span></div><div><b>Hours</b><span>Mon–Fri</span></div><div><b>Remote</b><span>worldwide</span></div></div>
+</section>
+<section class="pad">
+<form id="form">
+<div class="two"><label>Name<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label></div>
+<label>Company<input autocomplete="organization"></label>
+<div style="display:grid;gap:8px"><span style="font-size:14px;font-weight:500">What do you need?</span><div class="svcs" id="svcs"></div></div>
+<div class="two"><label>Budget<select><option>$25k–50k</option><option>$50k–120k</option><option>$120k+</option><option>Not sure yet</option></select></label><label>Timeline<select><option>Within 3 months</option><option>3–6 months</option><option>6+ months</option></select></label></div>
+<label>About the project<textarea rows="4" placeholder="What should it do, and for whom?"></textarea></label>
+<div class="row" style="align-items:center"><button class="btn d" type="submit">Send message →</button><p id="ok" aria-live="polite"></p></div>
+</form>
+</section>
+</div>
+
+<footer>
+<div class="fg">
+<div><a class="logo" href="#top" style="color:#fff;padding:0"><i></i>Cyclebyte</a><p style="color:#8c8e96;max-width:32ch;margin:12px 0 0">Software studio for mobile, web, backend, cloud and DevOps.</p></div>
+<div><b>Services</b><a href="#services">Mobile apps</a><a href="#services">Websites & PWAs</a><a href="#services">Backend & cloud</a></div>
+<div><b>Included</b><a href="#experience">Progress portal</a><a href="#experience">Issue tracker</a><a href="#experience">Docs site</a></div>
+<div><b>Contact</b><span style="display:block;color:#cfd0d6;padding:3px 0">hello@cyclebyte.dev</span><a href="https://github.com">GitHub</a></div>
+</div>
+<div class="fb"><span>© 2026 Cyclebyte</span><span>Built with the same tools we use for clients.</span></div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SV=[['Mobile apps','iOS and Android apps that feel native, with offline sync, push and store releases handled.','Swift · Kotlin · React Native'],['Websites','Fast, accessible marketing and content sites your team edits without a developer.','Next.js · Astro · headless CMS'],['Progressive web apps','Installable, offline-capable web apps that update without an app store.','React · Workbox · IndexedDB'],['Backend & APIs','Contract-first APIs, auth, queues and data models built to last past launch.','Node.js · Go · PostgreSQL'],['Cloud infrastructure','AWS, GCP or Cloudflare as Terraform, in your account, sized to your bill.','AWS · GCP · Terraform'],['DevOps','CI/CD, preview environments, zero-downtime deploys and monitoring that alerts first.','GitHub Actions · Docker · K8s']];
+$('#svc').innerHTML=SV.map((s,i)=>`<div class="sv rv"><span class="mono" style="color:var(--soft);padding-top:3px">0${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div><span class="t mono">${s[2]}</span></div>`).join('');
+
+const PV=[['portal.cyclebyte.dev/halo',`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Halo Clinic · v1.0</b><span class="mono" style="color:var(--soft)">week 7 of 12</span></div><div class="pb"><i style="width:58%"></i></div>${[['d','Discovery & design','approved'],['d','Booking flow · build 14','approved'],['n','Video visits','in progress'],['','Admin console','week 10'],['','Store release','week 12']].map(m=>`<div class="ms ${m[0]}"><i></i><span>${m[1]}</span><small class="mono">${m[2]}</small></div>`).join('')}`],
+['issues.cyclebyte.dev/halo',`<div class="kan">${[['Reported',[['Calendar skips a day after DST','bug · iOS',1],['Add a photo to intake','feature']]],['In progress',[['Reschedule from notification','feature · #212']]],['Shipped',[['Faster intake upload','build 14'],['Typo on consent screen','bug · fixed',1]]]].map(c=>`<div><small class="mono">${c[0]}</small>${c[1].map(x=>`<p>${x[0]}<em class="${x[2]?'bug':''}">${x[1]}</em></p>`).join('')}</div>`).join('')}</div>`],
+['halo.docs.cyclebyte.dev',`<div class="doc"><nav><a>Getting started</a><a class="on">Booking a visit</a><a>Video visits</a><a>Admin console</a><a>API reference</a></nav><div><b style="font-size:20px;letter-spacing:-.02em">Booking a visit</b><p style="color:var(--soft);margin:8px 0 12px">Patients can book in three taps from the home screen. This guide covers specialties, time zones and what front-desk staff see.</p>${['Choose a specialty or clinician','Pick a time in your own time zone','Confirm — a reminder arrives 10 minutes before'].map((x,i)=>`<div class="ms d" style="grid-template-columns:22px minmax(0,1fr)"><span class="mono f">${i+1}</span><span>${x}</span></div>`).join('')}</div></div>`]];
+const show=i=>{$$('.tabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#url').textContent=PV[i][0];$('#pv').innerHTML=PV[i][1]};
+$$('.tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.t));show(0);
+
+const spark=r=>{let s=r;const rnd=()=>(s=(s*9301+49297)%233280)/233280;const v=Array.from({length:r},(_,i)=>20+i/r*26+rnd()*10);const mx=Math.max(...v)+4;
+const pts=v.map((y,i)=>`${(i/(r-1)*300).toFixed(1)},${(60-y/mx*56).toFixed(1)}`).join(' ');
+$('#sp').innerHTML=`<polyline points="${pts} 300,60 0,60" fill="rgba(255,255,255,.15)"/><polyline points="${pts}" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
+$$('.spark .rg button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))};
+$$('.spark .rg button').forEach(b=>b.onclick=()=>spark(+b.dataset.r));spark(7);
+
+const CS=[['Halo Clinic','Telehealth app · iOS, Android, web console','Booking, intake forms and adaptive video for a regional clinic group, plus a browser console for front-desk staff.',['React Native','Node.js','PostgreSQL','AWS'],[['−38%','phone queue'],['4.8','store rating'],['12 wks','to launch']]],
+['Tidewater','Offline-first PWA for harbour pilots','An installable logbook that never loses an entry at sea and syncs the moment a pilot is back in range.',['React','IndexedDB','Cloudflare'],[['0','entries lost'],['1.1 s','load time'],['3 wks','to field test']]],
+['Ledgerline','Payments API on Kubernetes','An idempotent payments service with autoscaling, full tracing and Terraform-managed AWS.',['Go','Kafka','Kubernetes','Terraform'],[['42 ms','p95 latency'],['12×','peak absorbed'],['30+','deploys / week']]]];
+const art=i=>i===2?`<svg viewBox="0 0 200 140" width="70%" fill="none" stroke="#1e2ad1" stroke-width="3"><rect x="20" y="20" width="60" height="34" rx="6"/><rect x="20" y="86" width="60" height="34" rx="6"/><rect x="120" y="53" width="60" height="34" rx="6" fill="#1e2ad1"/><path d="M80 37 120 62M80 103 120 78"/></svg>`:`<svg viewBox="0 0 120 200" height="190" fill="none" stroke="#fff" stroke-width="3"><rect x="20" y="10" width="80" height="170" rx="14"/><rect x="32" y="34" width="56" height="34" rx="5" fill="${i?'#1e2ad1':'#ff7759'}" stroke="none"/><path d="M32 82h56M32 96h40M32 110h48" stroke-opacity=".6"/><rect x="32" y="130" width="56" height="18" rx="5"/></svg>`;
+$('#cases').innerHTML=CS.map((c,i)=>`<article class="case rv"><div class="img">${art(i)}</div><div class="txt"><span class="mono" style="color:var(--soft)">${c[1]}</span><h3 style="font-size:26px;letter-spacing:-.03em;margin-top:6px">${c[0]}</h3><p>${c[2]}</p><div style="margin-bottom:14px">${c[3].map(t=>`<span class="chip mono">${t}</span>`).join('')}</div><div class="mx">${c[4].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></div></article>`).join('');
+
+const ST=[['Discover','Weeks 0–1','Interviews, research, architecture and a fixed-price first release.','Portal opens'],['Design','Weeks 1–3','Clickable prototype on your phone and a design system in code.','Feedback → Issues'],['Build','Weeks 3–10','A working build every Friday, with a demo and notes.','Builds in portal'],['Verify','Continuous','Automated tests, accessibility and performance audits.','Bugs triaged in 1 day'],['Launch','Release','Store submission or cut-over, runbooks, launch monitoring.','Docs site live'],['Operate','Ongoing','Updates, monitoring and the roadmap for v2.','Optional services']];
+$('#steps').innerHTML=ST.map((s,i)=>`<div class="st"><span class="n mono">0${i+1} · ${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p><span class="x mono">→ ${s[3]}</span></div>`).join('');
+const SK=[['Mobile',['React Native','Swift','Kotlin','Expo']],['Web',['React','Next.js','TypeScript','Astro']],['Backend',['Node.js','Go','PostgreSQL','Redis']],['Cloud',['AWS','GCP','Cloudflare','Terraform']],['DevOps',['GitHub Actions','Docker','Kubernetes','OpenTelemetry']]];
+$('#stack').innerHTML=SK.map(s=>`<div><small class="mono">${s[0]}</small><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
+$('#heat').innerHTML=Array.from({length:7*30},()=>{const v=rr();return `<i class="${v>.9?'c':v>.7?'b':v>.45?'a':''}"></i>`}).join('');$('#heat').style.gridTemplateColumns='repeat(30,1fr)';
+
+$('#svcs').innerHTML=['Mobile app','Website','PWA','Backend / API','Cloud','DevOps','Analytics','Maintenance'].map((s,i)=>`<label style="display:inline;font-weight:400"><input type="checkbox" ${i===0?'checked':''}><span>${s}</span></label>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Thanks — this is a mockup, so nothing was sent.'};
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
