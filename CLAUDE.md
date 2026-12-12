@@ -16,12 +16,15 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Does not know Kotlin; don't list it.
 - Code lives in the owner's private GitHub during a project; the client can get access and the repo is handed over on completion.
 - Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form).
-- Live projects (all on *.cyclebyte.dev): eleve, nouri, conspectus, spectavi, design-lab, kinetics, matchroom, workshop.
+- Live projects (all on *.cyclebyte.dev), in display order: nouri, matchroom, workshop, conspectus, spectavi, design-lab, kinetics (under development), eleve (last).
+- App Store links: set in the STORE map in site/index.html. Nouri is "coming soon" per its own site; add real URLs when available.
 - Personal site / résumé: https://baseem.dev · GitHub: https://github.com/ba5eem
 
 ## Deploy
 - `site/` deploys to Azure Static Web Apps on push to `claude/lucid-allen-ebio6s` (.github/workflows/azure-static-web-apps.yml, secret AZURE_STATIC_WEB_APPS_API_TOKEN).
 
 ## Site structure
+- Light/dark mode: `data-theme` on <html>, stored in localStorage `cb-theme`, defaults to the system setting.
+- Favicon: site/favicon.svg (+ favicon.png, apple-touch-icon.png).
 - `site/sample/`: clickable sample client project (Harbor Clinic): app, portal, issues, docs. Made-up data, labelled SAMPLE.
 - `site/img/`: screenshots of the live projects (1280x800 captures, saved at 960x600).

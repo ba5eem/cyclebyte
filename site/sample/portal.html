@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sample progress portal · Harbor Clinic · Cyclebyte</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('cb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="sample.css">
@@ -20,7 +22,7 @@
 .ms{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line)}
 .ms:last-child{border:0}
 .ms .dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
-.ms.done .dot{background:var(--ink)}.ms.review .dot{background:var(--acc)}.ms.now .dot{background:var(--blue);box-shadow:0 0 0 4px rgba(30,42,209,.15)}
+.ms.done .dot{background:var(--fg)}.ms.review .dot{background:var(--acc)}.ms.now .dot{background:var(--blue);box-shadow:0 0 0 4px rgba(30,42,209,.15)}
 .ms small{display:block;color:var(--soft)}
 .build{padding:18px}
 .build .qr{width:96px;height:96px;border-radius:10px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px;border:6px solid #fff;outline:1px solid var(--line);flex:none}
