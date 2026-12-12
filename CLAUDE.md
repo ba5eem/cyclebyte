@@ -17,7 +17,7 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Code lives in the owner's private GitHub during a project; the client can get access and the repo is handed over on completion.
 - Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form).
 - Live projects (all on *.cyclebyte.dev), in display order: nouri, matchroom, workshop, conspectus, spectavi, design-lab, kinetics (under development), eleve (last).
-- App Store links: set in the STORE map in site/index.html. Nouri is "coming soon" per its own site; add real URLs when available.
+- App Store: Matchroom https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604 ; Conspectus https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993 ; Nouri coming soon ; Elevé coming soon (in TestFlight) ; Kinetics iOS app coming soon. Set in the STORE map in site/index.html.
 - Personal site / résumé: https://baseem.dev · GitHub: https://github.com/ba5eem
 
 ## Deploy
@@ -26,5 +26,6 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 ## Site structure
 - Light/dark mode: `data-theme` on <html>, stored in localStorage `cb-theme`, defaults to the system setting.
 - Favicon: site/favicon.svg (+ favicon.png, apple-touch-icon.png).
+- Sample docs (`site/sample/docs.html`) walk through the sample app using screenshots in `site/sample/shots/`; deep links like `app.html#time` open a given screen. Re-capture the shots if the app changes.
 - `site/sample/`: clickable sample client project (Harbor Clinic): app, portal, issues, docs. Made-up data, labelled SAMPLE.
 - `site/img/`: screenshots of the live projects (1280x800 captures, saved at 960x600).
