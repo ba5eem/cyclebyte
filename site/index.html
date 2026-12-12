@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cyclebyte — Software studio</title>
-<meta name="claude:search" content="Full landing page mockup for Cyclebyte, a software studio, in a refined split-screen style. Cobalt and off-white halves carry the hero, services, the included portal, issue tracker and docs with a tabbed preview, optional services, case studies, process, stack, principles with GitHub activity, and a contact form. Geist type, cobalt, off-white, black and a coral accent.">
+<meta name="description" content="Cyclebyte is a one-engineer software studio: mobile apps, websites, PWAs, backends, cloud and DevOps. Every project includes a progress portal, issue tracker and docs site.">
+<meta name="claude:search" content="Landing page for Cyclebyte, a one-engineer software studio, in a split-screen style. Hero with included tools and paid add-ons, services, the Cyclebyte Experience with a tabbed portal preview, live projects on cyclebyte.dev, a Claude-assisted process, stack, about and hiring links, and a contact form with Design Lab inspiration, budget and an AI-allowed checkbox.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -40,11 +41,15 @@ h3{font-size:19px;font-weight:600;letter-spacing:-.015em;margin:0}
 .btn.o:hover{background:rgba(255,255,255,.1)}
 .btn.d{background:var(--ink);color:#fff}
 .btn.l{border-color:var(--line);background:var(--card)}
+.btn.s{min-height:40px;padding:0 15px;font-size:14px}
 .row{display:flex;gap:12px;flex-wrap:wrap}
 .sticky{position:sticky;top:40px}
 @media(max-width:900px){.sticky{position:static}.split>.pad:first-child:not(.b):not(.k)+.pad{padding-top:0}}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 40px;align-items:end;margin-bottom:36px}
+.head h2{margin:0}.head .lead{margin:0}
+@media(max-width:900px){.head{grid-template-columns:minmax(0,1fr)}}
 
-/* nav + hero */
+/* hero */
 .hero{min-height:100svh}
 .hero>section{padding:28px clamp(20px,5vw,64px) clamp(36px,6vh,60px);display:flex;flex-direction:column}
 nav{display:flex;align-items:center;gap:26px;height:44px}
@@ -67,18 +72,20 @@ nav{display:flex;align-items:center;gap:26px;height:44px}
 .it em{font-style:normal}
 .f{color:var(--blue)}
 .it.main{border-bottom-color:var(--ink)}
-.it.opt b{font-weight:500}.it.opt em{color:var(--soft)}
+.it.opt b{font-weight:500}.it.opt em{color:var(--acc)}
 @media(max-width:900px){.hero .r nav{display:none}.links{display:none}}
 @media(min-width:901px){.hero .l nav .btn{display:none}}
 
 /* services */
-.svc{border-top:1px solid var(--ink)}
-.sv{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);gap:20px;padding:26px 0;border-bottom:1px solid var(--line);transition:padding .3s}
-.sv:hover{padding-left:10px}
-.sv:hover h3{color:var(--blue)}
-.sv p{margin:6px 0 0;color:var(--soft);font-size:15px}
-.sv .t{color:var(--soft);text-align:right}
-@media(max-width:620px){.sv{grid-template-columns:36px minmax(0,1fr)}.sv .t{grid-column:2;text-align:left}}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
+.sv{padding:22px 22px 24px 0;border-bottom:1px solid var(--line)}
+.sv:not(:nth-child(3n+1)){padding-left:22px;border-left:1px solid var(--line)}
+.sv .n{color:var(--soft)}
+.sv h3{margin:10px 0 6px}
+.sv p{margin:0 0 12px;color:var(--soft);font-size:15px}
+.sv .t{color:var(--blue)}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.sv{padding:20px 16px 20px 0!important;border-left:0!important}.sv:nth-child(even){padding-left:16px!important;border-left:1px solid var(--line)!important}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.sv:nth-child(even){padding-left:0!important;border-left:0!important}}
 
 /* experience */
 .tabs{display:flex;gap:4px;background:rgba(255,255,255,.12);padding:4px;border-radius:10px;width:max-content;max-width:100%;margin-bottom:14px}
@@ -116,24 +123,29 @@ nav{display:flex;align-items:center;gap:26px;height:44px}
 .spark svg{width:100%;height:60px;display:block}
 
 /* work */
-.cases{display:grid;gap:16px}
-.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s}
-.case:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(17,18,22,.4)}
-.case .img{background:var(--blue);min-height:240px;display:grid;place-items:center;position:relative}
-.case:nth-child(2) .img{background:var(--ink)}
-.case:nth-child(3) .img{background:#d9dbf8}
-.case .txt{padding:28px}
-.case .txt p{color:var(--soft);margin:8px 0 18px;font-size:15px}
-.mx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.mx div{padding-top:12px}
-.mx b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em}
-.mx span{font-size:13px;color:var(--soft)}
-.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin:0 4px 4px 0;color:var(--soft)}
-@media(max-width:720px){.case{grid-template-columns:minmax(0,1fr)}}
+.proj{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media(max-width:1100px){.proj{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.proj{grid-template-columns:minmax(0,1fr)}}
+.pj{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.pj:hover{transform:translateY(-3px);box-shadow:0 24px 40px -28px rgba(17,18,22,.4)}
+.pj .top{background:var(--blue);color:#fff;padding:18px 18px 16px;min-height:118px;display:flex;flex-direction:column;justify-content:space-between}
+.pj:nth-child(4n+2) .top{background:var(--ink)}
+.pj:nth-child(4n+3) .top{background:#d9dbf8;color:var(--blue)}
+.pj:nth-child(4n+4) .top{background:#ffe1d8;color:var(--ink)}
+.pj .top b{font-size:28px;font-weight:600;letter-spacing:-.04em;line-height:1}
+.pj .top span{opacity:.75}
+.pj .txt{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.pj .txt p{color:var(--soft);margin:0 0 14px;font-size:14.5px;flex:1}
+.pj .go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:12px;font-size:14px;font-weight:600}
+.pj:hover .go{color:var(--blue)}
+.chip{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:1px 7px;margin:0 4px 6px 0;color:var(--soft);font-size:12px}
 
 /* process + stack */
-.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:10px}
-.st{padding:18px 16px 0 0;border-right:1px solid var(--line);padding-left:0}
+.ai{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:28px}
+.ai i{width:38px;height:38px;border-radius:9px;background:var(--blue);display:grid;place-items:center;color:#fff;font:600 15px "Geist Mono";font-style:normal}
+.ai p{margin:0;font-size:15px;color:var(--soft)}.ai b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink)}
+.st{padding:18px 16px 0 0;border-right:1px solid var(--line)}
 .st+.st{padding-left:16px}
 .st:last-child{border-right:0}
 .st .n{color:var(--soft)}
@@ -141,47 +153,54 @@ nav{display:flex;align-items:center;gap:26px;height:44px}
 .st p{color:var(--soft);font-size:14px;margin:0}
 .st .x{display:block;margin-top:12px;color:var(--blue);font-size:12.5px}
 @media(max-width:980px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.st{border-right:0;border-bottom:1px solid var(--line);padding:18px 16px 18px 0!important}}
-.stack{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line)}
+.stack{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:clamp(56px,7vw,90px);border-top:1px solid var(--line)}
 .stack div{padding:18px 16px 0 0}
 .stack small{color:var(--soft);display:block;margin-bottom:8px}
 .stack ul{list-style:none;padding:0;margin:0;font-size:15px;line-height:1.9}
 @media(max-width:900px){.stack{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* studio */
+/* about */
 .pr{counter-reset:p}
 .pr div{display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid var(--wl)}
 .pr div::before{counter-increment:p;content:"0" counter(p);font:500 13px "Geist Mono";color:var(--ws);padding-top:3px}
 .pr b{display:block;font-size:17px;font-weight:600}
 .pr span{color:var(--ws);font-size:15px}
-.gh{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;margin:16px 0 18px}
-.heat i{aspect-ratio:1;border-radius:2px;background:#ecebe6}
-.heat i.a{background:#c9ccf6}.heat i.b{background:#8a92ee}.heat i.c{background:var(--blue)}
-.repo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
-.repo b{font:500 14px "Geist Mono"}
-.repo span:last-child{color:var(--soft);font-size:14px;grid-column:1/-1}
-.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
-.trust div{border:1px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;color:var(--soft);background:var(--card)}
-.trust b{display:block;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card h3{font-size:26px;letter-spacing:-.035em;margin:6px 0 10px}
+.card p{color:var(--soft);margin:0 0 20px}
+.mail{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:13px 0;border-top:1px solid var(--line);font-size:15px}
+.mail a{font:500 14px "Geist Mono"}.mail a:hover{color:var(--blue)}
+.mail span{color:var(--soft)}@media(max-width:480px){.mail{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* contact */
-form{display:grid;gap:14px;max-width:520px}
+.insp{display:block;margin-top:32px;border:1px solid var(--wl);border-radius:14px;padding:20px;max-width:520px;transition:background .2s}
+.insp:hover{background:rgba(255,255,255,.08)}
+.insp b{display:block;font-size:18px;margin:4px 0 6px}
+.insp span{color:var(--ws);font-size:15px}
+.insp em{display:block;font-style:normal;margin-top:12px;font-weight:600}
+form{display:grid;gap:14px;max-width:560px}
 label{display:grid;gap:6px;font-size:14px;font-weight:500}
+label small{font-weight:400;color:var(--soft)}
 input,select,textarea{font:16px "Geist";border:1px solid var(--line);background:var(--card);border-radius:8px;padding:11px 12px;color:var(--ink);min-height:46px;width:100%}
 textarea{resize:vertical}
 input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:0;border-color:transparent}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 @media(max-width:520px){.two{grid-template-columns:minmax(0,1fr)}}
 .svcs{display:flex;flex-wrap:wrap;gap:6px}
+.svcs label{display:inline}
 .svcs input{position:absolute;opacity:0;width:1px;height:1px}
-.svcs span{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:14px;cursor:pointer}
+.svcs span{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:14px;font-weight:400;cursor:pointer}
 .svcs input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
 .svcs input:focus-visible+span{outline:2px solid var(--acc)}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;cursor:pointer}
+.chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--blue)}
+.chk b{display:block;font-weight:600}
+.chk small{display:block;margin-top:2px}
 #ok{color:var(--blue);font-weight:500;min-height:1.5em;margin:0}
 footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 .fg{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:24px;font-size:14.5px}
 .fg b{display:block;margin-bottom:8px;color:var(--ws);font:500 13px "Geist Mono"}
-.fg a{display:block;padding:3px 0;color:#cfd0d6}.fg a.logo{display:flex}.fg a:hover{color:#fff}
+.fg a{display:block;padding:3px 0;color:#cfd0d6}.fg a:hover{color:#fff}.fg a.logo{display:flex}
 .fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #2a2b31;margin-top:40px;padding-top:20px;color:#8c8e96;font-size:13.5px}
 @media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .note{color:var(--soft);font-size:13px;margin-top:16px}
@@ -196,17 +215,17 @@ footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 <!-- HERO -->
 <div class="split hero" id="top">
 <section class="l b grid">
-<nav><a class="logo" href="#top"><i></i>Cyclebyte</a><div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#studio">About</a></div><a class="btn o" href="#contact" style="min-height:38px;padding:0 14px;font-size:14px;margin-left:auto">Contact</a></nav>
+<nav><a class="logo" href="#top"><i></i>Cyclebyte</a><div class="links"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></div><a class="btn o" href="#contact" style="min-height:38px;padding:0 14px;font-size:14px;margin-left:auto">Contact</a></nav>
 <div class="copy">
 <span class="label mono">Software studio · mobile, web, cloud</span>
 <h1>We build the app.<br><span>You get the whole toolkit.</span></h1>
-<p class="lead">Mobile apps, websites, PWAs, backends and cloud infrastructure, built by one senior team. Every project includes a progress portal, an issue tracker and a documentation site, at no extra cost.</p>
-<div class="row"><a class="btn w" href="#contact">Start a project →</a><a class="btn o" href="#work">View case studies</a></div>
-<div class="stats"><div><b>Weekly</b><span>working builds</span></div><div><b>100%</b><span>code you own</span></div><div><b>1 day</b><span>issue response</span></div></div>
+<p class="lead">Mobile apps, websites, PWAs, backends and cloud infrastructure, built by one senior engineer from first call to launch. Every project includes a progress portal, an issue tracker and a documentation site, at no extra cost.</p>
+<div class="row"><a class="btn w" href="#contact">Start a project →</a><a class="btn o" href="#work">See live projects</a></div>
+<div class="stats"><div><b>Weekly</b><span>working builds</span></div><div><b>Full</b><span>code handover</span></div><div><b>3 days</b><span>issue response</span></div></div>
 </div>
 </section>
 <section class="r">
-<nav><a href="#experience">The Experience</a><a class="btn d" href="#contact" style="min-height:40px;padding:0 16px;font-size:14px">Contact</a></nav>
+<nav><a href="#experience">The Experience</a><a class="btn d s" href="#contact">Contact</a></nav>
 <div class="list">
 <h4 class="mono">Included with every project</h4>
 <div class="it main"><span class="n mono">01</span><div><b>Your software</b><span>The app, site or platform you commissioned</span></div><em class="mono">Quoted</em></div>
@@ -214,25 +233,21 @@ footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 <div class="it"><span class="n mono">03</span><div><b>Issue tracker</b><span>Bugs, feedback and feature requests</span></div><em class="mono f">Free</em></div>
 <div class="it"><span class="n mono">04</span><div><b>Docs & tutorials site</b><span>Guides for your users and your team</span></div><em class="mono f">Free</em></div>
 <h4 class="mono" style="margin-top:36px">Optional services</h4>
-<div class="it opt"><span class="n mono">+</span><div><b>Analytics dashboards</b><span>Includes a free interactive preview</span></div><em class="mono">Monthly</em></div>
-<div class="it opt"><span class="n mono">+</span><div><b>Cloud hosting & infrastructure</b><span>Managed in your own account</span></div><em class="mono">Monthly</em></div>
-<div class="it opt"><span class="n mono">+</span><div><b>Maintenance & monitoring</b><span>Updates, patches, 24/7 alerts</span></div><em class="mono">Monthly</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Analytics dashboards</b><span>Includes a free interactive preview</span></div><em class="mono">Add-on</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Cloud hosting & infrastructure</b><span>AWS, Azure, GCP or DigitalOcean</span></div><em class="mono">Add-on</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Maintenance & monitoring</b><span>Updates, patches and uptime alerts</span></div><em class="mono">Add-on</em></div>
 </div>
 </section>
 </div>
 
 <!-- SERVICES -->
-<div class="split" id="services">
-<section class="pad"><div class="sticky rv">
-<span class="label mono">Services</span>
-<h2>Six disciplines.<br><span>One accountable team.</span></h2>
-<p class="lead">The people who design your screens also write the API behind them and the infrastructure it runs on. No hand-offs between agencies, no gaps between layers.</p>
-<a class="btn d" href="#contact">Discuss your project</a>
-</div></section>
-<section class="pad" style="padding-left:clamp(20px,3vw,40px)">
-<div class="svc" id="svc"></div>
-</section>
+<section class="pad" id="services">
+<div class="head rv">
+<div><span class="label mono">Services</span><h2>What I build.</h2></div>
+<p class="lead">The same engineer designs the screens, writes the API behind them and sets up the cloud it runs on, so nothing gets lost between layers.</p>
 </div>
+<div class="svc rv" id="svc"></div>
+</section>
 
 <!-- EXPERIENCE -->
 <section class="b grid pad" id="experience">
@@ -240,74 +255,72 @@ footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 <div class="rv">
 <span class="label mono">The Cyclebyte Experience</span>
 <h2>Software is one part.<br><span>Here's the rest.</span></h2>
-<p class="lead">Every project comes with three tools, set up on day one and yours to keep. They aren't trials or upsells — they're how we work with every client.</p>
+<p class="lead">Every project comes with three tools, set up on day one at no extra cost. They aren't trials or upsells. They're how I work with every client.</p>
 <div class="pr" style="max-width:480px">
-<div><span><b>Progress portal</b><span>See milestones, install every Friday build and approve work in one click.</span></span></div>
-<div><span><b>Issue tracker</b><span>Report a bug or request a feature in seconds. A human triages it within a business day.</span></span></div>
+<div><span><b>Progress portal</b><span>See milestones, install the latest build and approve work in one click.</span></span></div>
+<div><span><b>Issue tracker</b><span>Report a bug or request a feature in seconds. Every issue gets a response within 3 days.</span></span></div>
 <div><span><b>Docs & tutorials site</b><span>A dedicated site that teaches your users, your staff and your next developer.</span></span></div>
 </div>
 </div>
 <div class="rv">
 <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="0">Portal</button><button role="tab" aria-selected="false" data-t="1">Issues</button><button role="tab" aria-selected="false" data-t="2">Docs</button></div>
-<div class="win"><div class="bar"><i></i><i></i><i></i><span class="mono" id="url">portal.cyclebyte.dev/halo</span></div><div class="body" id="pv"></div></div>
-<p class="note">Sample project shown.</p>
+<div class="win"><div class="bar"><i></i><i></i><i></i><span class="mono" id="url">portal.cyclebyte.dev/sample</span></div><div class="body" id="pv"></div></div>
+<p class="note">Example project shown.</p>
 </div>
 </div>
 <div class="opts rv">
-<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Analytics dashboards</h3><p>Custom dashboards built on your real usage. Try the free preview:</p>
+<div><span class="mono" style="color:var(--ws)">Optional · additional cost</span><h3 style="margin-top:8px">Analytics dashboards</h3><p>Custom dashboards built on your real usage. Try the free preview:</p>
 <div class="spark"><div class="rg"><button class="on" data-r="7">7d</button><button data-r="30">30d</button><button data-r="90">90d</button></div><svg viewBox="0 0 300 60" preserveAspectRatio="none" id="sp"></svg></div></div>
-<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Cloud hosting & infrastructure</h3><p>We run it on AWS, GCP or Cloudflare — in your own account, written as Terraform, with a monthly cost report.</p></div>
-<div><span class="mono" style="color:var(--ws)">Optional · monthly</span><h3 style="margin-top:8px">Maintenance & monitoring</h3><p>Dependency updates, security patches, 24/7 uptime and error monitoring, and an engineer who knows your code.</p></div>
+<div><span class="mono" style="color:var(--ws)">Optional · additional cost</span><h3 style="margin-top:8px">Cloud hosting & infrastructure</h3><p>Hosting set up and managed on AWS, Azure, GCP or DigitalOcean, written as code with Terraform and Ansible so it can be rebuilt any time.</p></div>
+<div><span class="mono" style="color:var(--ws)">Optional · additional cost</span><h3 style="margin-top:8px">Maintenance & monitoring</h3><p>Dependency updates, security patches, uptime and error monitoring, and an engineer who already knows your code.</p></div>
 </div>
 </section>
 
 <!-- WORK -->
-<div class="split" id="work">
-<section class="pad"><div class="sticky rv">
-<span class="label mono">Selected work</span>
-<h2>Shipped, and<br><span>still running.</span></h2>
-<p class="lead">A few recent projects across mobile, web and infrastructure. Each one shipped with its own portal, tracker and docs site.</p>
-<a class="btn l" href="#contact">Ask for a reference call</a>
-<p class="note">Projects and figures are sample content for this mockup.</p>
-</div></section>
-<section class="pad" style="padding-left:clamp(20px,3vw,40px)"><div class="cases" id="cases"></div></section>
+<section class="pad" id="work">
+<div class="head rv">
+<div><span class="label mono">Live projects</span><h2>Shipped, and<br><span>still running.</span></h2></div>
+<p class="lead">Apps, games, tools and infrastructure I've designed, built and launched. They're all live on cyclebyte.dev, so open any of them and try it.</p>
 </div>
+<div class="proj" id="proj"></div>
+</section>
 
 <!-- PROCESS + STACK -->
 <section class="pad" id="process" style="background:var(--card);border-block:1px solid var(--line)">
-<div class="split even rv" style="gap:40px;align-items:end;margin-bottom:36px">
-<div><span class="label mono">Process</span><h2 style="margin:0">How a project runs.<br><span>Week by week.</span></h2></div>
-<p class="lead" style="margin:0">A typical first release takes 10–16 weeks. You see working software from week three, and every step shows up in your portal.</p>
+<div class="head rv">
+<div><span class="label mono">Process</span><h2>How a project runs.<br><span>In weeks, not months.</span></h2></div>
+<p class="lead">A typical first release takes 2–6 weeks. You see working software within the first week, and every step shows up in your portal.</p>
 </div>
+<div class="ai rv"><i>AI</i><p><b>Claude-assisted, human-led.</b> I use Claude to write and test code faster. I design the architecture, review every change and am responsible for the result. If your project can't use AI tools, say so on the form and I'll work without them.</p></div>
 <div class="steps rv" id="steps"></div>
 <div class="stack rv" id="stack"></div>
 </section>
 
-<!-- STUDIO -->
-<div class="split" id="studio">
+<!-- ABOUT -->
+<div class="split" id="about">
 <section class="pad k">
-<span class="label mono">Studio</span>
-<h2>Small, senior,<br><span>and easy to check.</span></h2>
-<p class="lead">Cyclebyte is a compact team of engineers and designers who would rather show working software than write status reports. These are the principles in every contract.</p>
+<span class="label mono">About</span>
+<h2>One engineer.<br><span>Start to finish.</span></h2>
+<p class="lead">Cyclebyte is me: a full-stack engineer with 8+ years of JavaScript, Node.js, React, PostgreSQL and cloud work. You talk to the person writing your code, every time. These are the principles I work by.</p>
 <div class="pr">
 <div><span><b>Show, don't report</b><span>Working builds every week, on your own devices.</span></span></div>
-<div><span><b>You own everything</b><span>Code, cloud accounts and designs live in your organisation from day one.</span></span></div>
+<div><span><b>Your code, handed over</b><span>During the project, the code lives in my private GitHub and you can have access at any time. When the project is complete, the repository is handed over to you.</span></span></div>
 <div><span><b>Write it down</b><span>If it isn't documented for users and developers, it isn't done.</span></span></div>
-<div><span><b>Easy to leave</b><span>Two weeks' notice, plain contracts, runbooks for whoever comes next.</span></span></div>
+<div><span><b>AI with a human in charge</b><span>Claude speeds up the work. I review, test and stand behind every change, and only use it with your OK.</span></span></div>
 </div>
 </section>
-<section class="pad">
-<div class="gh rv">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><b class="mono" style="font-size:15px">github.com/cyclebyte</b><a class="btn l" href="https://github.com" style="min-height:38px;padding:0 14px">Open GitHub ↗</a></div>
-<div class="heat" id="heat" aria-label="Contribution activity"></div>
-<div class="repo"><b>portal-kit</b><span class="mono f">TypeScript</span><span>The progress portal every client gets, open source.</span></div>
-<div class="repo"><b>offline-queue</b><span class="mono f">TypeScript</span><span>Durable action queue for React Native and PWAs.</span></div>
-<div class="repo"><b>terraform-modules</b><span class="mono f">HCL</span><span>Audited building blocks for AWS and Cloudflare.</span></div>
-<p class="note" style="margin-bottom:0">Repository activity is sample data.</p>
+<section class="pad" style="display:grid;gap:16px;align-content:center">
+<div class="card rv">
+<span class="mono" style="color:var(--acc)">Hiring?</span>
+<h3>Want the engineer full-time?</h3>
+<p>I'm also open to full-time engineering roles. My résumé, background and other work are on my personal site.</p>
+<div class="row"><a class="btn d" href="https://baseem.dev" target="_blank" rel="noopener">Résumé at baseem.dev ↗</a><a class="btn l" href="https://github.com/ba5eem" target="_blank" rel="noopener">GitHub ↗</a><a class="btn l" href="https://www.linkedin.com/in/bmissaghi/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
 </div>
-<div class="trust rv">
-<div><b>Reference calls</b>Speak to a past client before you sign.</div>
-<div><b>Technical session</b>30 minutes with the engineer who'd lead your build.</div>
+<div class="card rv" style="padding-bottom:12px">
+<span class="mono" style="color:var(--soft)">Email</span>
+<div class="mail" style="border-top:0;margin-top:6px"><span>New projects & questions</span><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a></div>
+<div class="mail"><span>Support for live projects</span><a href="mailto:support@cyclebyte.dev">support@cyclebyte.dev</a></div>
+<div class="mail"><span>Billing & accounts</span><a href="mailto:admin@cyclebyte.dev">admin@cyclebyte.dev</a></div>
 </div>
 </section>
 </div>
@@ -316,17 +329,24 @@ footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 <div class="split" id="contact">
 <section class="pad b grid">
 <span class="label mono">Start a project</span>
-<h2>Tell us what<br>you're building.<br><span>We'll reply in a day.</span></h2>
-<p class="lead">A senior engineer reads every message and replies within one business day with questions, a rough shape and a budget range.</p>
-<div class="stats" style="margin-top:28px;max-width:520px;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)"><div><b>Email</b><span>hello@cyclebyte.dev</span></div><div><b>Hours</b><span>Mon–Fri</span></div><div><b>Remote</b><span>worldwide</span></div></div>
+<h2>Tell me what<br>you're building.<br><span>I'll take it from there.</span></h2>
+<p class="lead">I read every message myself and reply with questions, a rough plan and a budget range. Business, studies or research projects are all welcome.</p>
+<a class="insp" href="https://design-lab.cyclebyte.dev" target="_blank" rel="noopener">
+<span class="mono" style="color:var(--ws)">Need design inspiration?</span>
+<b>Browse the Design Lab</b>
+<span>A collection of working website designs. Find one you'd like for your business, studies or research, and paste its link in the form.</span>
+<em>design-lab.cyclebyte.dev ↗</em>
+</a>
 </section>
 <section class="pad">
 <form id="form">
-<div class="two"><label>Name<input required autocomplete="name"></label><label>Email<input type="email" required autocomplete="email"></label></div>
-<label>Company<input autocomplete="organization"></label>
+<div class="two"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input name="email" type="email" required autocomplete="email"></label></div>
+<div class="two"><label>This is for<select name="for"><option>Business</option><option>Studies</option><option>Research</option><option>Personal project</option></select></label><label><span>Company or institution <small>optional</small></span><input name="org" autocomplete="organization"></label></div>
 <div style="display:grid;gap:8px"><span style="font-size:14px;font-weight:500">What do you need?</span><div class="svcs" id="svcs"></div></div>
-<div class="two"><label>Budget<select><option>$25k–50k</option><option>$50k–120k</option><option>$120k+</option><option>Not sure yet</option></select></label><label>Timeline<select><option>Within 3 months</option><option>3–6 months</option><option>6+ months</option></select></label></div>
-<label>About the project<textarea rows="4" placeholder="What should it do, and for whom?"></textarea></label>
+<label><span>Design you like <small>a Design Lab link, or any site</small></span><input name="design" placeholder="design-lab.cyclebyte.dev/#…"></label>
+<div class="two"><label>Budget<select name="budget"><option>$0–5k</option><option>$5k–10k</option><option>$10k–25k</option><option>$25k–50k</option><option>$50k+</option><option>Not sure yet</option></select></label><label>Timeline<select name="timeline"><option>Within a month</option><option>1–3 months</option><option>3+ months</option><option>Flexible</option></select></label></div>
+<label>About the project<textarea name="about" rows="4" placeholder="What should it do, and for whom?"></textarea></label>
+<label class="chk"><input type="checkbox" name="ai" checked><span><b>AI-assisted development is allowed for this project</b><small>I use Claude to build faster and review every change myself. Untick this if your company, school or research rules don't allow AI tools.</small></span></label>
 <div class="row" style="align-items:center"><button class="btn d" type="submit">Send message →</button><p id="ok" aria-live="polite"></p></div>
 </form>
 </section>
@@ -334,23 +354,23 @@ footer{background:var(--ink);color:#fff;padding:48px clamp(20px,5vw,64px) 40px}
 
 <footer>
 <div class="fg">
-<div><a class="logo" href="#top" style="color:#fff;padding:0"><i></i>Cyclebyte</a><p style="color:#8c8e96;max-width:32ch;margin:12px 0 0">Software studio for mobile, web, backend, cloud and DevOps.</p></div>
-<div><b>Services</b><a href="#services">Mobile apps</a><a href="#services">Websites & PWAs</a><a href="#services">Backend & cloud</a></div>
-<div><b>Included</b><a href="#experience">Progress portal</a><a href="#experience">Issue tracker</a><a href="#experience">Docs site</a></div>
-<div><b>Contact</b><span style="display:block;color:#cfd0d6;padding:3px 0">hello@cyclebyte.dev</span><a href="https://github.com">GitHub</a></div>
+<div><a class="logo" href="#top" style="color:#fff;padding:0"><i></i>Cyclebyte</a><p style="color:#8c8e96;max-width:32ch;margin:12px 0 0">A one-engineer software studio for mobile, web, backend, cloud and DevOps.</p></div>
+<div><b>Site</b><a href="#services">Services</a><a href="#work">Live projects</a><a href="#process">Process</a><a href="https://design-lab.cyclebyte.dev">Design Lab</a></div>
+<div><b>Email</b><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a><a href="mailto:support@cyclebyte.dev">support@cyclebyte.dev</a><a href="mailto:admin@cyclebyte.dev">admin@cyclebyte.dev</a></div>
+<div><b>Elsewhere</b><a href="https://baseem.dev">baseem.dev</a><a href="https://github.com/ba5eem">GitHub</a><a href="https://www.linkedin.com/in/bmissaghi/">LinkedIn</a></div>
 </div>
-<div class="fb"><span>© 2026 Cyclebyte</span><span>Built with the same tools we use for clients.</span></div>
+<div class="fb"><span>© 2026 Cyclebyte</span><span>Built with the same tools I use for clients.</span></div>
 </footer>
 
 <script>
 {
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const SV=[['Mobile apps','iOS and Android apps that feel native, with offline sync, push and store releases handled.','Swift · Kotlin · React Native'],['Websites','Fast, accessible marketing and content sites your team edits without a developer.','Next.js · Astro · headless CMS'],['Progressive web apps','Installable, offline-capable web apps that update without an app store.','React · Workbox · IndexedDB'],['Backend & APIs','Contract-first APIs, auth, queues and data models built to last past launch.','Node.js · Go · PostgreSQL'],['Cloud infrastructure','AWS, GCP or Cloudflare as Terraform, in your account, sized to your bill.','AWS · GCP · Terraform'],['DevOps','CI/CD, preview environments, zero-downtime deploys and monitoring that alerts first.','GitHub Actions · Docker · K8s']];
-$('#svc').innerHTML=SV.map((s,i)=>`<div class="sv rv"><span class="mono" style="color:var(--soft);padding-top:3px">0${i+1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div><span class="t mono">${s[2]}</span></div>`).join('');
+const SV=[['Mobile apps','iOS and Android apps with offline support, push notifications and App Store releases handled.','React Native · Expo · Swift'],['Websites','Fast, accessible sites for businesses, studies and research that are easy to update.','React · Next.js · TypeScript'],['Progressive web apps','Installable web apps that work offline and update without an app store.','React · JavaScript · TypeScript'],['Backend & APIs','APIs, authentication, queues and data models built to last past launch.','Node.js · Python · PostgreSQL'],['Cloud infrastructure','Hosting on AWS, Azure, GCP or DigitalOcean, written as code and sized to your budget.','Terraform · Ansible'],['DevOps','Automated testing and deploys, containers, and monitoring that alerts before your users notice.','Docker · Kubernetes · GitHub Actions']];
+$('#svc').innerHTML=SV.map((s,i)=>`<div class="sv"><span class="n mono">0${i+1}</span><h3>${s[0]}</h3><p>${s[1]}</p><span class="t mono">${s[2]}</span></div>`).join('');
 
-const PV=[['portal.cyclebyte.dev/halo',`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Halo Clinic · v1.0</b><span class="mono" style="color:var(--soft)">week 7 of 12</span></div><div class="pb"><i style="width:58%"></i></div>${[['d','Discovery & design','approved'],['d','Booking flow · build 14','approved'],['n','Video visits','in progress'],['','Admin console','week 10'],['','Store release','week 12']].map(m=>`<div class="ms ${m[0]}"><i></i><span>${m[1]}</span><small class="mono">${m[2]}</small></div>`).join('')}`],
-['issues.cyclebyte.dev/halo',`<div class="kan">${[['Reported',[['Calendar skips a day after DST','bug · iOS',1],['Add a photo to intake','feature']]],['In progress',[['Reschedule from notification','feature · #212']]],['Shipped',[['Faster intake upload','build 14'],['Typo on consent screen','bug · fixed',1]]]].map(c=>`<div><small class="mono">${c[0]}</small>${c[1].map(x=>`<p>${x[0]}<em class="${x[2]?'bug':''}">${x[1]}</em></p>`).join('')}</div>`).join('')}</div>`],
-['halo.docs.cyclebyte.dev',`<div class="doc"><nav><a>Getting started</a><a class="on">Booking a visit</a><a>Video visits</a><a>Admin console</a><a>API reference</a></nav><div><b style="font-size:20px;letter-spacing:-.02em">Booking a visit</b><p style="color:var(--soft);margin:8px 0 12px">Patients can book in three taps from the home screen. This guide covers specialties, time zones and what front-desk staff see.</p>${['Choose a specialty or clinician','Pick a time in your own time zone','Confirm — a reminder arrives 10 minutes before'].map((x,i)=>`<div class="ms d" style="grid-template-columns:22px minmax(0,1fr)"><span class="mono f">${i+1}</span><span>${x}</span></div>`).join('')}</div></div>`]];
+const PV=[['portal.cyclebyte.dev/sample',`<div style="display:flex;justify-content:space-between;align-items:baseline"><b>Clinic booking app · v1.0</b><span class="mono" style="color:var(--soft)">week 3 of 5</span></div><div class="pb"><i style="width:58%"></i></div>${[['d','Discovery & design','approved'],['d','Booking flow · build 6','approved'],['n','Video visits','in progress'],['','Admin console','week 4'],['','Store release','week 5']].map(m=>`<div class="ms ${m[0]}"><i></i><span>${m[1]}</span><small class="mono">${m[2]}</small></div>`).join('')}`],
+['issues.cyclebyte.dev/sample',`<div class="kan">${[['Reported',[['Calendar skips a day after DST','bug · iOS',1],['Add a photo to intake','feature']]],['In progress',[['Reschedule from notification','feature · #21']]],['Shipped',[['Faster intake upload','build 6'],['Typo on consent screen','bug · fixed',1]]]].map(c=>`<div><small class="mono">${c[0]}</small>${c[1].map(x=>`<p>${x[0]}<em class="${x[2]?'bug':''}">${x[1]}</em></p>`).join('')}</div>`).join('')}</div>`],
+['docs.cyclebyte.dev/sample',`<div class="doc"><nav><a>Getting started</a><a class="on">Booking a visit</a><a>Video visits</a><a>Admin console</a><a>API reference</a></nav><div><b style="font-size:20px;letter-spacing:-.02em">Booking a visit</b><p style="color:var(--soft);margin:8px 0 12px">Patients can book in three taps from the home screen. This guide covers specialties, time zones and what front-desk staff see.</p>${['Choose a specialty or clinician','Pick a time in your own time zone','Confirm, and a reminder arrives 10 minutes before'].map((x,i)=>`<div class="ms d" style="grid-template-columns:22px minmax(0,1fr)"><span class="mono f">${i+1}</span><span>${x}</span></div>`).join('')}</div></div>`]];
 const show=i=>{$$('.tabs button').forEach((b,j)=>b.setAttribute('aria-selected',i===j));$('#url').textContent=PV[i][0];$('#pv').innerHTML=PV[i][1]};
 $$('.tabs button').forEach(b=>b.onclick=()=>show(+b.dataset.t));show(0);
 
@@ -360,22 +380,26 @@ $('#sp').innerHTML=`<polyline points="${pts} 300,60 0,60" fill="rgba(255,255,255
 $$('.spark .rg button').forEach(b=>b.classList.toggle('on',+b.dataset.r===r))};
 $$('.spark .rg button').forEach(b=>b.onclick=()=>spark(+b.dataset.r));spark(7);
 
-const CS=[['Halo Clinic','Telehealth app · iOS, Android, web console','Booking, intake forms and adaptive video for a regional clinic group, plus a browser console for front-desk staff.',['React Native','Node.js','PostgreSQL','AWS'],[['−38%','phone queue'],['4.8','store rating'],['12 wks','to launch']]],
-['Tidewater','Offline-first PWA for harbour pilots','An installable logbook that never loses an entry at sea and syncs the moment a pilot is back in range.',['React','IndexedDB','Cloudflare'],[['0','entries lost'],['1.1 s','load time'],['3 wks','to field test']]],
-['Ledgerline','Payments API on Kubernetes','An idempotent payments service with autoscaling, full tracing and Terraform-managed AWS.',['Go','Kafka','Kubernetes','Terraform'],[['42 ms','p95 latency'],['12×','peak absorbed'],['30+','deploys / week']]]];
-const art=i=>i===2?`<svg viewBox="0 0 200 140" width="70%" fill="none" stroke="#1e2ad1" stroke-width="3"><rect x="20" y="20" width="60" height="34" rx="6"/><rect x="20" y="86" width="60" height="34" rx="6"/><rect x="120" y="53" width="60" height="34" rx="6" fill="#1e2ad1"/><path d="M80 37 120 62M80 103 120 78"/></svg>`:`<svg viewBox="0 0 120 200" height="190" fill="none" stroke="#fff" stroke-width="3"><rect x="20" y="10" width="80" height="170" rx="14"/><rect x="32" y="34" width="56" height="34" rx="5" fill="${i?'#1e2ad1':'#ff7759'}" stroke="none"/><path d="M32 82h56M32 96h40M32 110h48" stroke-opacity=".6"/><rect x="32" y="130" width="56" height="18" rx="5"/></svg>`;
-$('#cases').innerHTML=CS.map((c,i)=>`<article class="case rv"><div class="img">${art(i)}</div><div class="txt"><span class="mono" style="color:var(--soft)">${c[1]}</span><h3 style="font-size:26px;letter-spacing:-.03em;margin-top:6px">${c[0]}</h3><p>${c[2]}</p><div style="margin-bottom:14px">${c[3].map(t=>`<span class="chip mono">${t}</span>`).join('')}</div><div class="mx">${c[4].map(m=>`<div><b>${m[0]}</b><span>${m[1]}</span></div>`).join('')}</div></div></article>`).join('');
+const PJ=[['eleve','Elevé','Resume tailor','Paste a job description, find the experience that fits, and build a tailored, ATS-friendly resume. Runs entirely on your device.',['Web app','Private']],
+['nouri','Nouri','Food journal for iPhone','A free food journal where every meal becomes a shape and every day a still life. No ads, no tracking.',['iOS','Open source']],
+['conspectus','Conspectus','IoT research infrastructure','On-demand, isolated environments for IoT field experiments: live maps, telemetry, alerts, playback and full data exports.',['IoT','Cloud']],
+['spectavi','Spectavi','Ship radio to AR','Decodes live marine AIS transponders on a Raspberry Pi and projects nearby vessels into mobile augmented reality.',['Hardware','AR']],
+['design-lab','Design Lab','Website design collection','A collection of working website designs. Find one you like and ask for a version of your own.',['Web','Design']],
+['kinetics','Kinetics','Coming soon','In development. Launching on cyclebyte.dev soon.',['In progress']],
+['matchroom','Matchroom','Backgammon for iPhone','Free, offline backgammon with 100 fictional AI opponents. No ads, purchases, accounts or tracking.',['iOS','Game']],
+['workshop','Workshop','Chain-reaction puzzle game','Build machines part by part to guide the ball home. Free to play, no ads, no tracking.',['Web','Game','Open source']]];
+$('#proj').innerHTML=PJ.map(p=>`<a class="pj rv" href="https://${p[0]}.cyclebyte.dev" target="_blank" rel="noopener"><div class="top"><span class="mono">${p[2]}</span><b>${p[1]}</b></div><div class="txt"><div>${p[4].map(t=>`<span class="chip mono">${t}</span>`).join('')}</div><p>${p[3]}</p><span class="go"><span class="mono">${p[0]}.cyclebyte.dev</span><span>↗</span></span></div></a>`).join('');
 
-const ST=[['Discover','Weeks 0–1','Interviews, research, architecture and a fixed-price first release.','Portal opens'],['Design','Weeks 1–3','Clickable prototype on your phone and a design system in code.','Feedback → Issues'],['Build','Weeks 3–10','A working build every Friday, with a demo and notes.','Builds in portal'],['Verify','Continuous','Automated tests, accessibility and performance audits.','Bugs triaged in 1 day'],['Launch','Release','Store submission or cut-over, runbooks, launch monitoring.','Docs site live'],['Operate','Ongoing','Updates, monitoring and the roadmap for v2.','Optional services']];
+const ST=[['Discover','Days 1–3','A call, a written scope and a fixed price for the first release.','Portal opens'],['Design','Week 1','Pick a look from the Design Lab or start fresh. Clickable prototype within days.','Feedback → Issues'],['Build','Weeks 1–4','Claude drafts the code. I design, review and test every change.','Builds in portal'],['Verify','Continuous','Automated tests, accessibility and performance checks on every build.','Replies within 3 days'],['Launch','Weeks 2–6','App Store submission or go-live, plus runbooks for what comes next.','Docs site live'],['Handover','On completion','The repository is handed over to you, with docs and everything needed to run it.','Optional add-ons']];
 $('#steps').innerHTML=ST.map((s,i)=>`<div class="st"><span class="n mono">0${i+1} · ${s[1]}</span><h3>${s[0]}</h3><p>${s[2]}</p><span class="x mono">→ ${s[3]}</span></div>`).join('');
-const SK=[['Mobile',['React Native','Swift','Kotlin','Expo']],['Web',['React','Next.js','TypeScript','Astro']],['Backend',['Node.js','Go','PostgreSQL','Redis']],['Cloud',['AWS','GCP','Cloudflare','Terraform']],['DevOps',['GitHub Actions','Docker','Kubernetes','OpenTelemetry']]];
+const SK=[['Mobile',['React Native','Expo','Swift','Kotlin']],['Web',['React','Next.js','JavaScript','TypeScript']],['Backend',['Node.js','Python','Go','Microservices']],['Data & messaging',['PostgreSQL','MongoDB','Redis','RabbitMQ','MQTT']],['Cloud',['AWS','Azure','GCP','DigitalOcean','Terraform','Ansible']],['DevOps & tools',['Docker','Kubernetes','GitHub Actions','Bash','Claude']]];
 $('#stack').innerHTML=SK.map(s=>`<div><small class="mono">${s[0]}</small><ul>${s[1].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
-let sd=5;const rr=()=>(sd=(sd*16807)%2147483647)/2147483647;
-$('#heat').innerHTML=Array.from({length:7*30},()=>{const v=rr();return `<i class="${v>.9?'c':v>.7?'b':v>.45?'a':''}"></i>`}).join('');$('#heat').style.gridTemplateColumns='repeat(30,1fr)';
-
-$('#svcs').innerHTML=['Mobile app','Website','PWA','Backend / API','Cloud','DevOps','Analytics','Maintenance'].map((s,i)=>`<label style="display:inline;font-weight:400"><input type="checkbox" ${i===0?'checked':''}><span>${s}</span></label>`).join('');
-$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Thanks — this is a mockup, so nothing was sent.'};
+$('#svcs').innerHTML=['Mobile app','Website','PWA','Backend / API','Cloud hosting','DevOps','Analytics','Maintenance'].map((s,i)=>`<label><input type="checkbox" name="need" value="${s}" ${i===0?'checked':''}><span>${s}</span></label>`).join('');
+$('#form').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+const body=[`Name: ${f.get('name')}`,`Email: ${f.get('email')}`,`For: ${f.get('for')}`,`Company/institution: ${f.get('org')||'-'}`,`Needs: ${f.getAll('need').join(', ')||'-'}`,`Design: ${f.get('design')||'-'}`,`Budget: ${f.get('budget')}`,`Timeline: ${f.get('timeline')}`,`AI-assisted development allowed: ${f.get('ai')?'Yes':'No'}`,'',f.get('about')||''].join('\n');
+location.href=`mailto:hello@cyclebyte.dev?subject=${encodeURIComponent('New project: '+f.get('name'))}&body=${encodeURIComponent(body)}`;
+$('#ok').textContent='Opening your email app. If nothing opens, write to hello@cyclebyte.dev.'};
 
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.rv').forEach(el=>io.observe(el));
