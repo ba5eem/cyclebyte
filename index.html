@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — three directions</title>
+<meta name="claude:search" content="Index of three website design directions for Cyclebyte, a software studio: a blueprint engineering drawing, a desktop operating system in the browser, and a scroll-driven loop story. Each card links to its interactive mockup.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Geist:wght@400;800&family=Funnel+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#111;color:#f3f2ee;font:16px/1.5 system-ui,sans-serif;padding:clamp(20px,5vw,64px)}
+h1{font:800 clamp(32px,5vw,56px)/1.05 system-ui;letter-spacing:-.03em;margin:0 0 10px}
+p{color:#a9a79f;max-width:60ch;margin:0 0 40px}
+.g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:900px){.g{grid-template-columns:minmax(0,1fr)}}
+a{display:flex;flex-direction:column;justify-content:space-between;min-height:360px;border-radius:22px;padding:28px;text-decoration:none;transition:transform .3s}
+a:hover{transform:translateY(-6px)}
+a b{font-size:clamp(30px,3vw,42px);line-height:1;display:block;margin-bottom:12px}
+a span{font-size:15.5px;opacity:.85;display:block}
+.a{background:#1a43b4;color:#eef3ff;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px}
+.a b{font-family:Archivo;font-stretch:125%;font-weight:800}
+.b{background:#ffc531;color:#151412}.b b{font-family:Geist;font-weight:800;letter-spacing:-.03em}
+.c{background:#c4b4ff;color:#0d0d0c}.c b{font-family:"Funnel Display";letter-spacing:-.04em}
+small{font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+<h1>Cyclebyte: three directions</h1>
+<p>Each one is a separate, interactive HTML mockup with its own identity, type, structure and way of showing the Cyclebyte Experience. Open one, use it, then pick a direction.</p>
+<div class="g">
+<a class="a" href="01-blueprint/index.html"><small>Direction A</small><div><b>Blueprint</b><span>The studio as an engineering drawing office. An exploded stack assembly, a parts list, case-study drawing sheets with working demos, and a bill of materials that assembles the client package.</span></div></a>
+<a class="b" href="02-os/index.html"><small>Direction B</small><div><b>Cyclebyte OS</b><span>The website is a desktop operating system. Every app is a working piece of the offer: portal, issue tracker, docs, analytics, cloud console, terminal, and an installer for the whole package.</span></div></a>
+<a class="c" href="03-loop/index.html"><small>Direction C</small><div><b>The Loop</b><span>Bold editorial and scroll-driven. A pinned story plays one client project from week 0 to year 1 while the portal, tracker and docs fill in around it, then the paid add-ons plug in.</span></div></a>
+</div>
+</body>
+</html>
