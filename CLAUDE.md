@@ -16,7 +16,7 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Does not know Kotlin; don't list it.
 - Code lives in the owner's private GitHub during a project; the client can get access and the repo is handed over on completion.
 - Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form).
-- Live projects (on *.cyclebyte.dev unless noted), in display order: nouri, matchroom, workshop, conspectus, spectavi, design-lab, kinetics (under development), baseem (npm package from 2017, https://ba5eem.github.io/baseem/, set via the PJ entry's 7th field), eleve (last). When the card count leaves one card alone on the last row, that card is shown wide.
+- Live projects (on *.cyclebyte.dev unless noted), in display order: nouri, matchroom, conspectus, spectavi, design-lab, kinetics (under development), eleve, baseem (npm package from 2017, https://ba5eem.github.io/baseem/ set via the PJ entry's 7th field; GitHub button via the 8th), workshop (last). When the card count leaves one card alone on the last row, that card is shown wide.
 - App Store: Matchroom https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604 ; Conspectus https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993 ; Nouri coming soon ; Elevé coming soon (in TestFlight) ; Kinetics iOS app coming soon. Set in the STORE map in site/index.html.
 - Personal site / résumé: https://baseem.dev · GitHub: https://github.com/ba5eem
 
