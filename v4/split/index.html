@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte — Split</title>
+<meta name="claude:search" content="Refined split-screen landing page hero for Cyclebyte, a software studio. A deep cobalt half holds a white headline and buttons; the other half is a quiet, numbered list of what every client receives and the optional paid services. Geist type, cobalt, off-white and a small coral accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--blue2:#2a37e6;--paper:#f6f5f1;--ink:#111216;--soft:#6c6d73;--line:#e3e1da;--acc:#ff7759}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);min-height:100svh}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.l{background:var(--blue);color:#fff;padding:28px clamp(20px,5vw,64px) clamp(36px,6vh,60px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.l::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:64px 64px;mask:linear-gradient(160deg,#000,transparent 70%)}
+.l>*{position:relative}
+.r{padding:28px clamp(20px,5vw,64px) clamp(36px,6vh,60px);display:flex;flex-direction:column}
+nav{display:flex;align-items:center;gap:26px;height:44px}
+.logo{font-weight:700;font-size:19px;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo i{width:20px;height:20px;border-radius:50%;border:2.5px solid #fff;border-right-color:var(--acc)}
+.links{display:flex;gap:24px;font-size:14.5px;color:rgba(255,255,255,.75)}
+.links a:hover{color:#fff}
+.r nav{justify-content:flex-end;gap:20px;font-size:14.5px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;font-size:15px;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.w{background:#fff;color:var(--blue)}
+.btn.o{border:1px solid rgba(255,255,255,.4);color:#fff}
+.btn.o:hover{background:rgba(255,255,255,.1)}
+.btn.k{background:var(--ink);color:#fff;min-height:40px;padding:0 16px;font-size:14px}
+.copy{margin:auto 0;padding-top:56px;max-width:580px}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.tagline{display:inline-flex;align-items:center;gap:8px;color:rgba(255,255,255,.8);margin-bottom:26px}
+.tagline::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acc)}
+h1{font-size:clamp(42px,5.2vw,74px);line-height:1.02;letter-spacing:-.045em;margin:0 0 24px;font-weight:600}
+h1 span{color:rgba(255,255,255,.55)}
+.lead{font-size:clamp(16px,1.3vw,18.5px);color:rgba(255,255,255,.82);max-width:44ch;margin:0 0 34px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:56px;border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:16px 12px 0 0}
+.stats b{display:block;font-size:20px;font-weight:600;letter-spacing:-.02em}
+.stats span{font-size:13.5px;color:rgba(255,255,255,.65)}
+.list{margin:auto 0;padding-top:40px;max-width:470px;width:100%;align-self:center}
+.list h2{color:var(--soft);margin:0 0 6px;font-weight:500}
+.it{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:14px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateY(8px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.it.on{opacity:1;transform:none}
+.it .n{color:var(--soft)}
+.it b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em}
+.it span{color:var(--soft);font-size:14.5px}
+.it em{font-style:normal}
+.it .f{color:var(--blue)}
+.it.main{border-bottom:1px solid var(--ink)}
+.it.opt b{font-weight:500}
+.it.opt em{color:var(--soft)}
+.sub{margin-top:36px}
+.note{color:var(--soft);font-size:13px;margin-top:18px}
+@media(max-width:900px){.r nav{display:none}.links{display:none}.l nav .btn{display:inline-flex!important;margin-left:auto}}
+@media(min-width:901px){.l nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){.it{transition:none}}
+</style>
+</head>
+<body>
+<div class="split">
+<section class="l">
+<nav><a class="logo" href="#"><i></i>Cyclebyte</a><div class="links"><a href="#">Services</a><a href="#">Work</a><a href="#">Process</a><a href="#">About</a></div><a class="btn o" href="#" style="min-height:38px;padding:0 14px;font-size:14px">Contact</a></nav>
+<div class="copy">
+<span class="tagline mono">Software studio · mobile, web, cloud</span>
+<h1>We build the app.<br><span>You get the whole toolkit.</span></h1>
+<p class="lead">Mobile apps, websites, PWAs, backends and cloud infrastructure, built by one senior team. Every project includes a progress portal, an issue tracker and a documentation site, at no extra cost.</p>
+<div class="row"><a class="btn w" href="#">Start a project →</a><a class="btn o" href="#">View case studies</a></div>
+<div class="stats"><div><b>Weekly</b><span>working builds</span></div><div><b>100%</b><span>code you own</span></div><div><b>1 day</b><span>issue response</span></div></div>
+</div>
+</section>
+<section class="r">
+<nav><a href="#">The Experience</a><a class="btn k" href="#">Contact</a></nav>
+<div class="list">
+<h2 class="mono">Included with every project</h2>
+<div class="it main"><span class="n mono">01</span><div><b>Your software</b><span>The app, site or platform you commissioned</span></div><em class="mono">Quoted</em></div>
+<div class="it"><span class="n mono">02</span><div><b>Progress portal</b><span>Milestones, builds and weekly updates</span></div><em class="mono f">Free</em></div>
+<div class="it"><span class="n mono">03</span><div><b>Issue tracker</b><span>Bugs, feedback and feature requests</span></div><em class="mono f">Free</em></div>
+<div class="it"><span class="n mono">04</span><div><b>Docs & tutorials site</b><span>Guides for your users and your team</span></div><em class="mono f">Free</em></div>
+<h2 class="mono sub">Optional services</h2>
+<div class="it opt"><span class="n mono">+</span><div><b>Analytics dashboards</b><span>Includes a free interactive preview</span></div><em class="mono">Monthly</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Cloud hosting & infrastructure</b><span>Managed in your own account</span></div><em class="mono">Monthly</em></div>
+<div class="it opt"><span class="n mono">+</span><div><b>Maintenance & monitoring</b><span>Updates, patches, 24/7 alerts</span></div><em class="mono">Monthly</em></div>
+</div>
+</section>
+</div>
+<script>
+{document.querySelectorAll('.it').forEach((el,i)=>setTimeout(()=>el.classList.add('on'),200+i*90));}
+</script>
+</body>
+</html>
