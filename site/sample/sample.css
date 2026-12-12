@@ -1,0 +1,30 @@
+:root{--blue:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--soft:#6c6d73;--line:#e3e1da;--acc:#ff7759;--card:#fff;--ok:#1b8a5a;--teal:#0f7c86}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:15px/1.55 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font:500 12.5px "Geist Mono",monospace}
+.sbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--ink);color:#fff;padding:9px clamp(14px,3vw,28px);font-size:13.5px}
+.sbar .tag{background:var(--acc);color:var(--ink);border-radius:5px;padding:2px 8px;font:600 12px "Geist Mono"}
+.sbar nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.sbar nav a{padding:6px 11px;border-radius:6px;color:#c9cad0}
+.sbar nav a:hover{color:#fff;background:#24252b}
+.sbar nav a.on{background:#fff;color:var(--ink);font-weight:600}
+.sbar .back{color:#c9cad0}.sbar .back:hover{color:#fff}
+@media(max-width:700px){.sbar nav{margin-left:0;width:100%}.sbar .hide{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 16px;border-radius:8px;font-weight:600;font-size:14px;border:1px solid transparent;background:var(--ink);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.b{background:var(--blue)}
+.btn.l{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn.sm{min-height:34px;padding:0 12px;font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+.pill{display:inline-block;border-radius:99px;padding:1px 9px;font:500 12px "Geist Mono";background:var(--paper);border:1px solid var(--line);color:var(--soft)}
+.pill.bug{background:#fff0ec;border-color:#ffd3c7;color:#c2401f}
+.pill.feat{background:#eceefe;border-color:#d4d8fb;color:var(--blue)}
+.pill.ok{background:#e8f6ef;border-color:#c5e9d6;color:var(--ok)}
+input,select,textarea{font:15px "Geist";border:1px solid var(--line);background:var(--card);border-radius:8px;padding:9px 11px;color:var(--ink);width:100%;min-height:42px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:10px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:99;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

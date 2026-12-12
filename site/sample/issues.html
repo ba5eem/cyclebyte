@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample issue tracker · Harbor Clinic · Cyclebyte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sample.css">
+<style>
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,4vw,32px) 60px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;margin:6px 0 0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tools button.f{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 13px;font-size:13.5px}
+.tools button.f.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tools input{max-width:260px;margin-left:auto;min-height:36px;padding:6px 11px}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.col{background:#ecebe5;border-radius:14px;padding:10px;min-height:300px;transition:background .15s}
+.col.over{background:#dfe1fb}
+.col h2{font-size:13px;font-weight:600;margin:4px 6px 10px;display:flex;justify-content:space-between}
+.col h2 span{color:var(--soft);font:500 12px "Geist Mono"}
+.is{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin-bottom:8px;cursor:grab;width:100%;text-align:left;display:block}
+.is:hover{border-color:#c9c8c0}
+.is b{display:block;font-weight:500;font-size:14.5px;line-height:1.35;margin:6px 0}
+.is small{color:var(--soft);font:500 12px "Geist Mono"}
+dialog{border:0;border-radius:16px;padding:0;width:min(560px,calc(100% - 24px));box-shadow:0 40px 80px -30px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(17,18,22,.45)}
+.dh{padding:20px 22px;border-bottom:1px solid var(--line)}
+.dh h3{margin:8px 0 0;font-size:21px;letter-spacing:-.02em}
+.db{padding:16px 22px;max-height:50vh;overflow:auto}
+.cm{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;margin-bottom:14px}
+.cm i{width:32px;height:32px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:13px}
+.cm i.e{background:var(--blue);color:#fff}
+.cm small{color:var(--soft)}.cm p{margin:2px 0 0}
+.df{padding:14px 22px 20px;border-top:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+form.new{display:grid;gap:12px;padding:20px 22px}
+@media(max-width:980px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.board{grid-template-columns:minmax(0,1fr)}.tools input{max-width:none;margin-left:0}}
+</style>
+</head>
+<body data-page="issues">
+<main class="wrap">
+<div class="top"><div><span class="pill">issues.cyclebyte.dev/harbor</span><h1>Issue tracker</h1></div><button class="btn b" id="newb">+ New issue</button></div>
+<p style="color:var(--soft);margin:-6px 0 18px">Report bugs and request features. Every issue gets a response within 3 days. Drag cards between columns, or click one to open it.</p>
+<div class="tools"><button class="f on" data-f="all">All</button><button class="f" data-f="bug">Bugs</button><button class="f" data-f="feat">Features</button><input id="q" placeholder="Search issues" aria-label="Search issues"></div>
+<div class="board" id="board"></div>
+</main>
+<dialog id="dlg"></dialog>
+<script src="bar.js"></script>
+<script>
+{
+const C=[['new','Reported'],['prog','In progress'],['test','Ready to test'],['done','Shipped']];
+let id=31;
+const I=[
+{id:24,t:'Calendar skips a day after daylight saving change',k:'bug',c:'prog',by:'Maria (clinic)',p:'iOS · build 6'},
+{id:26,t:'Add a photo to the intake form',k:'feat',c:'new',by:'Dr. Reyes',p:'All platforms'},
+{id:27,t:'Reschedule straight from the reminder notification',k:'feat',c:'prog',by:'Front desk',p:'iOS, Android'},
+{id:28,t:'Clinic hours show in the wrong time zone on Android',k:'bug',c:'test',by:'Maria (clinic)',p:'Android · build 7'},
+{id:29,t:'Export the day\'s bookings to CSV',k:'feat',c:'new',by:'Admin',p:'Web console'},
+{id:21,t:'Faster upload for intake documents',k:'feat',c:'done',by:'Dr. Lim',p:'Shipped in build 6'},
+{id:22,t:'Typo on the consent screen',k:'bug',c:'done',by:'Front desk',p:'Shipped in build 5'},
+{id:30,t:'Dark mode for the patient app',k:'feat',c:'new',by:'Patient feedback',p:'Later'}];
+let f='all';const b=document.getElementById('board'),q=document.getElementById('q'),dlg=document.getElementById('dlg');
+const pill=k=>`<span class="pill ${k}">${k==='bug'?'bug':'feature'}</span>`;
+function r(){const s=q.value.toLowerCase();b.innerHTML=C.map(([c,n])=>{const L=I.filter(x=>x.c===c&&(f==='all'||x.k===f)&&x.t.toLowerCase().includes(s));return `<section class="col" data-c="${c}"><h2>${n}<span>${L.length}</span></h2>${L.map(x=>`<button class="is" draggable="true" data-id="${x.id}">${pill(x.k)} <small>#${x.id}</small><b>${x.t}</b><small>${x.p}</small></button>`).join('')}</section>`}).join('')}
+document.querySelectorAll('.f').forEach(x=>x.onclick=()=>{f=x.dataset.f;document.querySelectorAll('.f').forEach(y=>y.classList.toggle('on',y===x));r()});
+q.oninput=r;
+let drag=null;
+b.addEventListener('dragstart',e=>{drag=+e.target.closest('.is')?.dataset.id});
+b.addEventListener('dragover',e=>{const c=e.target.closest('.col');if(c){e.preventDefault();document.querySelectorAll('.col').forEach(x=>x.classList.toggle('over',x===c))}});
+b.addEventListener('drop',e=>{const c=e.target.closest('.col');if(c&&drag){I.find(x=>x.id===drag).c=c.dataset.c;r();toast('Status updated. The reporter is notified automatically.')}drag=null});
+b.addEventListener('dragend',()=>document.querySelectorAll('.col').forEach(x=>x.classList.remove('over')));
+b.addEventListener('click',e=>{const x=e.target.closest('.is');if(x)open(I.find(i=>i.id===+x.dataset.id))});
+function open(x){const col=C.find(c=>c[0]===x.c)[1];
+dlg.innerHTML=`<div class="dh">${pill(x.k)} <small class="mono" style="color:var(--soft)">#${x.id} · ${col}</small><h3>${x.t}</h3></div><div class="db">
+<div class="cm"><i>${x.by[0]}</i><div><small>${x.by} · opened</small><p>${x.k==='bug'?'Steps: open Book a visit, pick next week. One day is missing from the list.':'It would save the front desk a lot of time if patients could do this themselves.'}</p></div></div>
+<div class="cm"><i class="e">CB</i><div><small>Cyclebyte · replied the next day</small><p>${x.c==='done'?'Fixed and shipped. Thanks for reporting it!':x.c==='new'?'Thanks! I\'ve added this to the list and will share an estimate in this week\'s update.':'Reproduced and working on it. I\'ll post here when a build is ready to test.'}</p></div></div>
+</div><form method="dialog" class="df"><input placeholder="Add a comment…" aria-label="Comment" style="flex:1;min-width:180px"><button class="btn" value="c">Comment</button><button class="btn l" value="x">Close</button></form>`;
+dlg.showModal();dlg.querySelector('form').onsubmit=ev=>{if(ev.submitter?.value==='c')toast('Comment added (sample, not saved)')}}
+document.getElementById('newb').onclick=()=>{dlg.innerHTML=`<form class="new" id="nf"><h3 style="margin:0;font-size:21px">New issue</h3><label style="display:grid;gap:6px;font-weight:500;font-size:14px">Title<input name="t" required placeholder="What happened, or what would help?"></label><label style="display:grid;gap:6px;font-weight:500;font-size:14px">Type<select name="k"><option value="bug">Bug</option><option value="feat">Feature request</option></select></label><label style="display:grid;gap:6px;font-weight:500;font-size:14px">Details<textarea rows="3" placeholder="Steps, screenshots, device…"></textarea></label><div style="display:flex;gap:8px"><button class="btn b">Submit issue</button><button class="btn l" type="button" id="cx">Cancel</button></div></form>`;dlg.showModal();
+document.getElementById('cx').onclick=()=>dlg.close();
+document.getElementById('nf').onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);I.unshift({id:id++,t:d.get('t'),k:d.get('k'),c:'new',by:'You',p:'Just now'});dlg.close();f='all';r();toast('Issue added. In a real tracker, I\'d reply within 3 days.')}};
+r();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sample progress portal · Harbor Clinic · Cyclebyte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="sample.css">
+<style>
+.wrap{max-width:1160px;margin:0 auto;padding:clamp(24px,4vw,44px) clamp(16px,4vw,32px) 60px}
+.top{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.top h1{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;margin:6px 0 0;line-height:1.1}
+.prog{padding:20px;margin-bottom:16px}
+.prog .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pb{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0 14px}.pb i{display:block;height:100%;background:var(--blue);border-radius:9px;transition:width .5s}
+.kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+.kp div{padding:12px 12px 0 0}.kp b{display:block;font-size:20px;letter-spacing:-.02em}.kp span{color:var(--soft);font-size:13px}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+.card h2{font-size:16px;margin:0;padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.ms{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 18px;border-bottom:1px solid var(--line)}
+.ms:last-child{border:0}
+.ms .dot{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.ms.done .dot{background:var(--ink)}.ms.review .dot{background:var(--acc)}.ms.now .dot{background:var(--blue);box-shadow:0 0 0 4px rgba(30,42,209,.15)}
+.ms small{display:block;color:var(--soft)}
+.build{padding:18px}
+.build .qr{width:96px;height:96px;border-radius:10px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/16px 16px;border:6px solid #fff;outline:1px solid var(--line);flex:none}
+.up{padding:14px 18px;border-bottom:1px solid var(--line)}.up:last-child{border:0}
+.up small{color:var(--soft)}.up p{margin:4px 0 0}
+.dep{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.dep:last-child{border:0}.dep code{font:500 12.5px "Geist Mono";color:var(--soft)}
+.side{display:grid;gap:16px;align-content:start}
+.links a{display:flex;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line)}.links a:last-child{border:0}.links a:hover{color:var(--blue)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.kp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body data-page="portal">
+<main class="wrap">
+<div class="top"><div><span class="pill">portal.cyclebyte.dev/harbor</span><h1>Harbor Clinic · Booking app v1.0</h1></div><div style="display:flex;gap:8px"><a class="btn l" href="issues.html">Report an issue</a><a class="btn b" href="app.html">Open latest build</a></div></div>
+<section class="card prog">
+<div class="row"><b>Overall progress</b><span class="mono" style="color:var(--soft)" id="wk">Week 3 of 5 · on track</span></div>
+<div class="pb"><i id="bar" style="width:55%"></i></div>
+<div class="kp"><div><b>Build 7</b><span>latest, yesterday</span></div><div><b id="appr">2 of 5</b><span>milestones approved</span></div><div><b>4</b><span>open issues</span></div><div><b>May 30</b><span>target launch</span></div></div>
+</section>
+<div class="grid">
+<div style="display:grid;gap:16px;align-content:start">
+<section class="card"><h2>Milestones <span class="mono" style="color:var(--soft);font-weight:500">approve when you're happy</span></h2><div id="ms"></div></section>
+<section class="card"><h2>Weekly updates</h2>
+<div class="up"><small class="mono">Week 3 · Fri</small><p><b>Booking flow is ready for review.</b> Specialty, time and confirmation screens are done, with reminders 10 minutes before each visit. Please try build 7 and approve the milestone, or leave feedback in the issue tracker.</p></div>
+<div class="up"><small class="mono">Week 2 · Fri</small><p><b>Design approved, build started.</b> The prototype is now real code. Login and the home screen are in build 4.</p></div>
+<div class="up"><small class="mono">Week 1 · Fri</small><p><b>Scope and prototype.</b> Agreed the first release and shared a clickable prototype.</p></div>
+</section>
+</div>
+<div class="side">
+<section class="card build"><div style="display:flex;gap:16px;align-items:center"><div class="qr" aria-hidden="true"></div><div><b>Build 7</b><p style="margin:4px 0 10px;color:var(--soft);font-size:14px">Scan on your phone, or open it in your browser.</p><a class="btn sm" href="app.html">Open build →</a></div></div></section>
+<section class="card"><h2>Deploys</h2>
+<div class="dep"><span class="pill ok">live</span><span>Staging · build 7</span><code>a41c9e2</code></div>
+<div class="dep"><span class="pill ok">live</span><span>Preview · reschedule</span><code>7be10d4</code></div>
+<div class="dep"><span class="pill">queued</span><span>Production</span><code>after approval</code></div>
+</section>
+<section class="card links"><a href="issues.html">Issue tracker <span>→</span></a><a href="docs.html">Docs & tutorials <span>→</span></a><a href="../#contact">Message the engineer <span>→</span></a></section>
+</div>
+</div>
+</main>
+<script src="bar.js"></script>
+<script>
+{
+const M=[['Discovery & scope','Week 1','done'],['Design & prototype','Week 1–2','done'],['Booking flow','Build 7','review'],['Video visits','Week 4','now'],['App Store release','Week 5','todo']];
+const r=()=>{document.getElementById('ms').innerHTML=M.map((m,i)=>`<div class="ms ${m[2]}"><span class="dot"></span><div><b>${m[0]}</b><small>${m[1]}</small></div>${m[2]==='review'?`<button class="btn sm b" data-i="${i}">Approve</button>`:`<span class="mono" style="color:var(--soft)">${{done:'approved',now:'in progress',todo:'upcoming'}[m[2]]}</span>`}</div>`).join('');
+const a=M.filter(m=>m[2]==='done').length;document.getElementById('appr').textContent=`${a} of 5`;document.getElementById('bar').style.width=(a/5*100+15)+'%'};
+document.getElementById('ms').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;M[+b.dataset.i][2]='done';r();toast('Milestone approved. In a real portal, I get notified right away.')};
+r();
+}
+</script>
+</body>
+</html>

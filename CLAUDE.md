@@ -2,7 +2,8 @@
 
 Cyclebyte is a one-engineer software studio (the repo owner). Use "I", not "we/team", in site copy.
 
-## Contact emails (use in every Cyclebyte project)
+## Contact emails (reference only)
+Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for reference, not for display.
 - hello@cyclebyte.dev: new projects and general questions
 - support@cyclebyte.dev: support for live projects
 - admin@cyclebyte.dev: billing and accounts
@@ -11,6 +12,8 @@ Cyclebyte is a one-engineer software studio (the repo owner). Use "I", not "we/t
 - Issue response: within 3 days.
 - Optional services (analytics, cloud hosting, maintenance) are paid add-ons, not monthly.
 - Cloud: AWS, Azure, GCP, DigitalOcean.
+- Specialty: legacy modernization.
+- Does not know Kotlin; don't list it.
 - Code lives in the owner's private GitHub during a project; the client can get access and the repo is handed over on completion.
 - Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form).
 - Live projects (all on *.cyclebyte.dev): eleve, nouri, conspectus, spectavi, design-lab, kinetics, matchroom, workshop.
@@ -18,3 +21,7 @@ Cyclebyte is a one-engineer software studio (the repo owner). Use "I", not "we/t
 
 ## Deploy
 - `site/` deploys to Azure Static Web Apps on push to `claude/lucid-allen-ebio6s` (.github/workflows/azure-static-web-apps.yml, secret AZURE_STATIC_WEB_APPS_API_TOKEN).
+
+## Site structure
+- `site/sample/`: clickable sample client project (Harbor Clinic): app, portal, issues, docs. Made-up data, labelled SAMPLE.
+- `site/img/`: screenshots of the live projects (1280x800 captures, saved at 960x600).
