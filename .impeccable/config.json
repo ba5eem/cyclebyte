@@ -5,5 +5,23 @@
       "maxFindings": 5,
       "maxChars": 8000
     }
+  },
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-13T04:42:02.158Z",
+        "reason": "Geist is Cyclebyte's brand typeface"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-13T04:42:02.164Z",
+        "reason": "Geist Mono is Cyclebyte's brand mono face"
+      }
+    ]
   }
 }
