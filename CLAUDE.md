@@ -35,6 +35,7 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 ## Cyclebyte for Good (site/community/index.html, served at /community)
 - Pro bono program for nonprofits, university researchers, educators and community organizations. Tagline: "Building technology for people making a difference."
 - Selected projects get free development in exchange for permission to showcase the work, a testimonial and a small "Built with Cyclebyte" credit.
+- AI-assisted (Claude) development is required for these projects; there is no opt-out on the form.
 - Open worldwide; never state geographic preferences. Selection is at Cyclebyte's discretion (feasibility, availability, community impact).
 - Showcase: the SHOWCASE array in the page script; empty until real projects finish. Never add made-up projects, testimonials or impact numbers.
 - Form POSTs JSON to `/api/community` (api/src/functions/community.js, same Resend settings as the contact form). Linked from the main page footer and contact section.

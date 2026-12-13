@@ -32,7 +32,6 @@ app.http('community', {
       impact: clean(body.impact, 3000),
       current: clean(body.current, 2000),
       timing: clean(body.timing, 60),
-      ai: body.ai ? 'Yes' : 'No',
       terms: body.terms ? 'Yes' : 'No',
     };
     if (!f.org) return bad('Please add the name of your organization or group.');
@@ -48,7 +47,7 @@ app.http('community', {
       ['Organization', f.org], ['Organization type', f.orgType || '-'], ['Website', f.orgUrl || '-'], ['Based in', f.location || '-'],
       ['Contact', f.name], ['Role', f.role || '-'], ['Email', f.email],
       ['Project', f.title], ['Project type', f.type || '-'], ['Timing', f.timing || '-'],
-      ['AI-assisted development allowed', f.ai], ['Agrees to showcase, testimonial and credit', f.terms],
+      ['Agrees to showcase, testimonial and credit (AI-assisted build)', f.terms],
     ];
     const sections = [['What it should do', f.description], ['Who will use it', f.users], ['Community impact', f.impact], ['What they use today', f.current || '-']];
     const text = rows.map(([k, v]) => `${k}: ${v}`).join('\n') + '\n\n' + sections.map(([k, v]) => `${k}\n${v}`).join('\n\n');

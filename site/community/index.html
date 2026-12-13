@@ -332,7 +332,7 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
 </ul></section>
 <section><h3><i style="background:var(--fg)"></i>Good to know</h3><ul>
 <li><b>Running costs are separate</b><span>Hosting, domains or app store fees, if any, are discussed up front and kept as low as possible.</span></li>
-<li><b>AI tools only with your OK</b><span>I use Claude to work faster and review every change myself. You choose on the form.</span></li>
+<li><b>Built with AI assistance</b><span>I use Claude on every Cyclebyte for Good project; it's what makes free development possible. I review and test every change myself.</span></li>
 <li><b>One project, one scope</b><span>We agree a first version together. Later work can be discussed after launch.</span></li>
 </ul></section>
 </div>
@@ -387,8 +387,8 @@ footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
 <label>Timing<select name="timing"><option>Flexible</option><option>Within 3 months</option><option>Within 6 months</option><option>Tied to a specific date (say more above)</option></select></label>
 </fieldset>
 <fieldset><legend><span>04</span>The exchange</legend>
-<label class="chk" id="terms-box"><input type="checkbox" name="terms" required aria-describedby="e-terms"><span><b>If my project is selected, I'm happy with the exchange</b><small>Free development in return for permission to showcase the work, a short testimonial and a small "Built with Cyclebyte" credit.</small><small class="err" id="e-terms" hidden></small></span></label>
-<label class="chk"><input type="checkbox" name="ai"><span><b>AI-assisted development is OK <span class="hint">optional</span></b><small>Tick this if I may use Claude to build faster. I review every change myself. Leave it unticked and I'll work without AI tools.</small></span></label>
+<label class="chk" id="terms-box"><input type="checkbox" name="terms" required aria-describedby="e-terms"><span><b>If my project is selected, I'm happy with the exchange</b><small>Free, AI-assisted development in return for permission to showcase the work, a short testimonial and a small "Built with Cyclebyte" credit.</small><small class="err" id="e-terms" hidden></small></span></label>
+<p class="hint" style="margin:0">Cyclebyte for Good projects are built with AI assistance (Claude), with every change reviewed and tested by me.</p>
 </fieldset>
 <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
 <div class="send"><button class="btn b" type="submit">Submit project →</button><p id="ok" aria-live="polite"></p></div>
@@ -439,7 +439,7 @@ form.onsubmit=async e=>{e.preventDefault();
  if(bad.length){form.elements[bad[0]].focus();return}
  const f=new FormData(form),btn=form.querySelector('button[type=submit]');
  const data={};['org','orgType','orgUrl','location','name','role','email','title','type','description','users','impact','current','timing','website'].forEach(k=>data[k]=(f.get(k)||'').toString().trim());
- data.ai=!!f.get('ai');data.terms=!!f.get('terms');
+ data.terms=!!f.get('terms');
  btn.disabled=true;btn.textContent='Sending…';ok.textContent='';ok.className='';ok.removeAttribute('role');
  try{const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
   if(!r.ok||!j.ok)throw new Error(j.error||'Could not send');
