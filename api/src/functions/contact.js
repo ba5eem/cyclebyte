@@ -32,6 +32,7 @@ app.http('contact', {
       about: clean(body.about, 5000),
     };
     if (!f.name || !isEmail(f.email)) return { status: 400, jsonBody: { ok: false, error: 'Please add your name and a valid email.' } };
+    if (!f.about) return { status: 400, jsonBody: { ok: false, error: 'Please add a few words about the project.' } };
 
     const key = process.env.RESEND_API_KEY;
     if (!key) { context.error('RESEND_API_KEY is not set'); return { status: 503, jsonBody: { ok: false, error: 'Email is not configured yet.' } }; }

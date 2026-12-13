@@ -9,14 +9,14 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - admin@cyclebyte.dev: billing and accounts
 
 ## Facts for copy
-- Issue response: within 3 days.
+- Issue response: within 3 days. Inquiry replies: within 3 days (stated on the site).
 - Optional services (analytics, cloud hosting, maintenance) are paid add-ons, not monthly.
 - Cloud: AWS, Azure, GCP, DigitalOcean.
 - Specialty: legacy modernization.
 - Does not know Kotlin; don't list it.
 - Code lives in the owner's private GitHub during a project; the client can get access and the repo is handed over on completion.
-- Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form).
-- Live projects (on *.cyclebyte.dev unless noted), in display order: nouri, matchroom, conspectus, spectavi, design-lab, kinetics (under development), eleve, baseem (npm package from 2017, https://ba5eem.github.io/baseem/ set via the PJ entry's 7th field; GitHub button via the 8th), workshop (last). When the card count leaves one card alone on the last row, that card is shown wide.
+- Claude-assisted development, human-reviewed; only with the client's OK (checkbox on the contact form, unticked by default).
+- Live projects (on *.cyclebyte.dev unless noted), in display order: nouri, matchroom, conspectus, spectavi, design-lab, kinetics (under development), eleve, baseem (npm package from 2017, https://ba5eem.github.io/baseem/ set via the PJ entry's 7th field; GitHub button via the 8th), workshop (last). When the card count leaves one card alone on the last row, the first card (flagship) is shown wide instead.
 - App Store: Matchroom https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604 ; Conspectus https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993 ; Nouri coming soon ; Elevé coming soon (in TestFlight) ; Kinetics iOS app coming soon. Set in the STORE map in site/index.html.
 - Personal site / résumé: https://baseem.dev · GitHub: https://github.com/ba5eem
 
@@ -24,6 +24,8 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - `site/` deploys to Azure Static Web Apps on push to `claude/lucid-allen-ebio6s` (.github/workflows/azure-static-web-apps.yml, secret AZURE_STATIC_WEB_APPS_API_TOKEN).
 
 ## Site structure
+- Main page section order: hero, work, services, experience, about, process (stack in a collapsed details), contact. Sticky top bar with a mobile menu; services, steps, stack and form chips are static HTML (page works without JS).
+- Design critiques live in `.impeccable/critique/` (local only); open findings needing owner content are tracked in GitHub issues.
 - Light/dark mode: `data-theme` on <html>, stored in localStorage `cb-theme`, defaults to the system setting.
 - Favicon: site/favicon.svg (+ favicon.png, apple-touch-icon.png).
 - Sample docs (`site/sample/docs.html`) walk through the sample app using screenshots in `site/sample/shots/`; deep links like `app.html#time` open a given screen. Re-capture the shots if the app changes.
