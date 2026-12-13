@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte for Good — Building technology for people making a difference</title>
+<meta name="description" content="Cyclebyte for Good is a pro bono program that helps nonprofits, university researchers, educators and community organizations turn their ideas into working software, free of charge. Submissions are open worldwide.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('cb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--blue-t:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--fg:#111216;--soft:#5f6066;--line:#e3e1da;--field:#a9a7a0;--acc:#ff7759;--acc-t:#c4442a;--card:#fff;--focus:#1e2ad1;--wl:rgba(255,255,255,.22);--ws:rgba(255,255,255,.78);color-scheme:light}
+[data-theme=dark]{--paper:#0e0f12;--ink:#1b1c22;--fg:#ececef;--soft:#a3a4ac;--line:#2a2b31;--field:#5a5b63;--card:#16171c;--acc-t:#ff7759;--blue-t:#9aa2ff;--focus:#9aa2ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--fg);overflow-x:clip;transition:background .3s,color .3s}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.on-blue :focus-visible,.on-ink :focus-visible,footer :focus-visible{outline-color:#fff}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+main:focus{outline:none}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.04}
+h3{letter-spacing:-.02em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:600 15px "Geist";text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.d{background:var(--ink);color:#fff}[data-theme=dark] .btn.d{background:#fff;color:#111216}
+.btn.b{background:var(--blue);color:#fff}
+.btn.l{border-color:var(--field);color:var(--fg);background:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.brand i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:var(--acc);flex:none}
+.brand span{font-weight:500;color:var(--acc-t)}
+.nav{display:flex;gap:2px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft);padding:10px 11px;border-radius:8px}
+.nav a:hover{color:var(--fg)}
+.home{font-size:14px;color:var(--soft);text-decoration:none;padding:10px 6px;white-space:nowrap}.home:hover{color:var(--fg)}
+.tt{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.tt svg{width:18px;height:18px}.tt .sun{display:none}[data-theme=dark] .tt .sun{display:block}[data-theme=dark] .tt .moon{display:none}
+@media(max-width:980px){.nav{display:none}.top .tt{margin-left:auto}}
+@media(max-width:560px){.top .btn{display:none}.home{display:none}}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:clamp(36px,6vw,80px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.045em;margin-bottom:28px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue-t)}
+.intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--soft);max-width:34em;margin-bottom:32px;text-wrap:pretty}
+.intro b{color:var(--fg);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.who{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.who span{border:1px solid var(--field);border-radius:99px;padding:6px 14px;font-size:14.5px}
+
+/* the exchange (receipt) */
+.ex{background:var(--blue);color:#fff;border-radius:16px;padding:28px 28px 24px;box-shadow:0 30px 60px -36px rgba(10,14,80,.7);position:relative}
+.ex header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px dashed var(--wl)}
+.ex header b{font-size:20px;letter-spacing:-.02em}
+.ex header span{color:var(--ws)}
+.ex .exh{font:500 12.5px "Geist Mono";letter-spacing:.04em;text-transform:uppercase;color:var(--ws);margin:18px 0 8px}
+.ex ul{list-style:none;margin:0;padding:0}
+.ex li{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:15.5px}
+.ex li::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--wl);transform:translateY(-4px)}
+.ex li span{order:2;font:500 13px "Geist Mono";color:var(--ws);white-space:nowrap}
+.ex .ask li::after,.ex .ask li span{display:none}
+.ex .ask li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);flex:none;transform:translateY(-2px)}
+.ex .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1px dashed var(--wl)}
+.ex .total b{font-size:clamp(40px,4.4vw,56px);letter-spacing:-.04em;line-height:1}
+.ex .total span{color:var(--ws);font-size:15px}
+.ex small{display:block;margin-top:14px;color:var(--ws);font-size:13.5px;line-height:1.5}
+.js .ex li{opacity:0;transform:translateY(4px);animation:line .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 200ms)}
+@keyframes line{to{opacity:1;transform:none}}
+
+/* letter */
+.on-ink{background:var(--ink);color:#fff}
+[data-theme=dark] .on-ink{background:#16171c;border-block:1px solid var(--line)}
+.letter{padding:clamp(64px,9vw,120px) 0}
+.letter .wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px)}
+@media(max-width:860px){.letter .wrap{grid-template-columns:minmax(0,1fr)}}
+.letter h2 span{color:var(--acc)}
+.letter .body{font-size:clamp(19px,1.7vw,23px);line-height:1.6;color:rgba(255,255,255,.86);max-width:36em}
+.letter .body p+p{margin-top:1em}
+.letter .sig{margin-top:28px;display:flex;align-items:center;gap:14px;font-size:16px;color:rgba(255,255,255,.7)}
+.letter .sig b{display:block;color:#fff;font-size:18px}
+.letter .sig i{width:44px;height:44px;border-radius:50%;border:3px solid #fff;border-right-color:var(--acc);flex:none}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{color:var(--soft);font-size:18px;max-width:34em}
+@media(max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* what I can help build: an index */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.idx li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px 48px;padding:28px 0;border-bottom:1px solid var(--line)}
+.idx h3{font-size:clamp(24px,2.6vw,34px);letter-spacing:-.035em;line-height:1.1}
+.idx p{color:var(--soft)}
+.idx p+p{margin-top:10px;font-size:15.5px;color:var(--fg)}
+.idx p+p b{font:500 12.5px "Geist Mono";letter-spacing:.03em;text-transform:uppercase;color:var(--acc-t);margin-right:6px}
+.idx li:hover h3{color:var(--blue-t)}
+@media(max-width:760px){.idx li{grid-template-columns:minmax(0,1fr)}}
+.else{margin-top:24px;color:var(--soft)}
+.else a{color:var(--fg);font-weight:600;text-underline-offset:4px}
+
+/* how it works: a path */
+.on-blue{background:var(--blue);color:#fff}
+.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative}
+.path::before{content:"";position:absolute;left:0;right:0;top:21px;height:2px;background:var(--wl)}
+.path li{position:relative;padding-right:28px}
+.path .dot{width:44px;height:44px;border-radius:50%;background:#fff;color:var(--blue);display:grid;place-items:center;font:600 17px "Geist";position:relative;margin-bottom:22px}
+.path li:last-child .dot{background:var(--acc);color:#111216}
+.path h3{font-size:22px;margin-bottom:10px}
+.path p{color:var(--ws);font-size:16px}
+@media(max-width:900px){.path{grid-template-columns:minmax(0,1fr);gap:28px}.path::before{left:21px;right:auto;top:0;bottom:0;width:2px;height:auto}.path li{padding:0 0 0 68px}.path .dot{position:absolute;left:0;top:0;margin:0}}
+.on-blue .sec-head p{color:var(--ws)}
+.criteria{margin-top:clamp(40px,6vw,64px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--wl)}
+.criteria div{padding:22px 24px 0 0}
+.criteria div+div{padding-left:24px;border-left:1px solid var(--wl)}
+.criteria b{display:block;font-size:19px;margin-bottom:6px}
+.criteria p{color:var(--ws);font-size:15.5px}
+@media(max-width:760px){.criteria{grid-template-columns:minmax(0,1fr)}.criteria div+div{border-left:0;padding-left:0;border-top:1px solid var(--wl);margin-top:22px}}
+.fine{margin-top:32px;color:var(--ws);font-size:15px;max-width:52em}
+
+/* expectations */
+.deal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.deal{grid-template-columns:minmax(0,1fr)}}
+.deal section{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:26px}
+.deal h3{font-size:22px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.deal h3 i{width:10px;height:10px;border-radius:50%;flex:none}
+.deal ul{margin:0;padding:0;list-style:none}
+.deal li{padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.deal li b{display:block;font-weight:600}
+.deal li span{color:var(--soft);font-size:15px}
+
+/* showcase */
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.wall{grid-template-columns:minmax(0,1fr)}}
+.slot{border:1.5px dashed var(--field);border-radius:16px;min-height:260px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;color:var(--soft)}
+.slot .mono{color:var(--soft)}
+.slot b{display:block;color:var(--fg);font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.slot:first-child{border-color:var(--blue-t);color:var(--fg)}
+.slot:first-child .mono{color:var(--blue-t)}
+.slot a{color:var(--fg);font-weight:600;text-underline-offset:4px}
+.shown{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.shown img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line)}
+.shown .t{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.shown h3{font-size:21px}
+.shown .org{color:var(--soft)}
+.shown blockquote{margin:6px 0 0;padding-left:14px;border-left:2px solid var(--acc);font-size:15.5px}
+.shown blockquote footer{background:none;padding:0;margin-top:6px;color:var(--soft);font-size:13.5px}
+.wall-note{margin-top:22px;color:var(--soft);font-size:15.5px;max-width:52em}
+
+/* submit */
+.submit{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+@media(max-width:940px){.submit{grid-template-columns:minmax(0,1fr)}}
+.submit>aside{padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+.submit>aside .in{position:sticky;top:110px;max-width:440px}
+.submit>aside h2{margin-bottom:18px}
+.submit>aside p{color:var(--ws);font-size:18px}
+.facts{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--wl)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--wl);display:flex;gap:14px;align-items:baseline}
+.facts li b{flex:none;font:500 13px "Geist Mono";color:#fff;width:84px}
+.facts li span{color:var(--ws);font-size:15.5px}
+.formside{padding:clamp(56px,8vw,104px) clamp(20px,5vw,56px)}
+form{display:grid;gap:30px;max-width:640px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:16px}
+legend{font-size:22px;font-weight:600;letter-spacing:-.02em;padding:0;margin-bottom:16px;display:flex;align-items:baseline;gap:10px}
+legend span{font:500 13px "Geist Mono";color:var(--soft)}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+label small{font-weight:400;color:var(--soft)}
+.hint{font-size:13.5px;font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px "Geist";border:1px solid var(--field);background:var(--card);border-radius:8px;padding:11px 12px;color:var(--fg);min-height:48px;width:100%}
+textarea{resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--focus);outline-offset:0;border-color:transparent}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.chk{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border:1px solid var(--field);border-radius:10px;padding:14px;cursor:pointer}
+.chk input{width:20px;height:20px;min-height:0;margin:2px 0 0;accent-color:var(--blue)}
+.chk b{display:block;font-weight:600}
+.chk small{display:block;margin-top:2px;font-size:14px}
+.req{color:var(--soft);font-size:14.5px;margin:0}
+.err{color:var(--acc-t);font-size:14px;font-weight:500}
+[aria-invalid=true]{border-color:var(--acc-t);border-width:2px}
+.chk[data-invalid]{border-color:var(--acc-t);border-width:2px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+#ok:empty{display:none}
+#ok.bad{flex-basis:100%;border:1px solid var(--acc-t);border-radius:10px;padding:12px 14px;background:color-mix(in srgb,var(--acc-t) 8%,var(--card))}
+#ok a{color:var(--blue-t)}
+.sent{max-width:640px;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:30px;outline:none;animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+.sent i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:24px;margin-bottom:16px}
+.sent h3{font-size:26px;letter-spacing:-.03em;margin-bottom:10px}.sent p{color:var(--soft)}.sent p+p{margin-top:10px}.sent b{color:var(--fg)}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+
+footer.site{background:var(--ink);color:#cfd0d6;padding:40px 0}
+[data-theme=dark] footer.site{background:#08090b}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:15px}
+footer.site a{color:#cfd0d6;text-decoration:none;display:inline-block;padding:10px 0}footer.site a:hover{color:#fff}
+footer.site a.brand{color:#fff;display:flex}footer.site .brand span{color:var(--acc)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
+
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .ex li{opacity:1;transform:none;transition:none;animation:none}.sent{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Cyclebyte for Good, top of page"><i></i>Cyclebyte <span>for Good</span></a>
+<a class="home" href="/">← cyclebyte.dev</a>
+<nav class="nav" aria-label="Page"><a href="#eligible">What I support</a><a href="#how">How it works</a><a href="#showcase">Showcase</a><a href="#exchange">The exchange</a></nav>
+<button class="tt" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="btn d" href="#submit" style="min-height:44px;padding:0 16px;font-size:14.5px">Submit a project</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<h1>Building technology for <em>people making a difference.</em></h1>
+<p class="intro"><b>Cyclebyte for Good</b> is a pro bono program. If you run a nonprofit, lead a research group, teach, or organize your community, and you have an idea that software could make real, I'll design and build it with you, <b>free of charge</b>.</p>
+<div class="cta"><a class="btn b" href="#submit">Submit a project →</a><a class="btn l" href="#eligible">See what's eligible</a></div>
+<div class="who" aria-label="Who can apply"><span>Nonprofits</span><span>University researchers</span><span>Educators</span><span>Community organizations</span></div>
+</div>
+<aside class="ex" id="exchange" aria-labelledby="ex-title">
+<header><b id="ex-title">The exchange</b><span class="mono">Cyclebyte for Good</span></header>
+<p class="exh">You get</p>
+<ul>
+<li style="--i:0">Planning and design<span>included</span></li>
+<li style="--i:1">Development and testing<span>included</span></li>
+<li style="--i:2">Launch and code handover<span>included</span></li>
+<li style="--i:3">Progress portal<span>included</span></li>
+<li style="--i:4">Issue tracker<span>included</span></li>
+<li style="--i:5">Docs and tutorials site<span>included</span></li>
+</ul>
+<p class="exh">I ask in return</p>
+<ul class="ask">
+<li style="--i:6">Permission to showcase the work</li>
+<li style="--i:7">A short testimonial</li>
+<li style="--i:8">A small Cyclebyte development credit</li>
+</ul>
+<div class="total"><span>Development cost</span><b>$0</b></div>
+<small>The credit is a small "Built with Cyclebyte" line in your app or site, usually in the footer or about screen.</small>
+</aside>
+</div>
+</section>
+
+<section class="letter on-ink" aria-labelledby="why">
+<div class="wrap">
+<h2 id="why" class="rv">Why I'm<br>doing <span>this.</span></h2>
+<div class="rv">
+<div class="body">
+<p>Good software is expensive. So the people doing some of the most important work, running food programs, studying rivers, teaching kids to code, keeping a neighborhood connected, often make do with spreadsheets, aging scripts and volunteer hours.</p>
+<p>I build software for a living. Cyclebyte for Good is how I give some of that time to people whose ideas deserve it and whose budgets can't stretch to it. You get the same care, process and tools as my paying clients. The only difference is the invoice.</p>
+</div>
+<div class="sig"><i aria-hidden="true"></i><span><b>Baseem</b>Engineer, Cyclebyte</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="eligible" aria-labelledby="elig-title">
+<div class="wrap">
+<div class="sec-head rv">
+<h2 id="elig-title">What I can<br>help build.</h2>
+<p>Six kinds of projects fit the program best. The examples are ideas to show the range, not a checklist.</p>
+</div>
+<ul class="idx rv">
+<li><h3>Community applications</h3><div><p>Tools that help people organize, share and look after each other.</p><p><b>For example</b>volunteer scheduling, mutual-aid requests, a directory of local services.</p></div></li>
+<li><h3>Research software modernization</h3><div><p>Fragile scripts and aging research tools turned into maintained, documented software the next student can pick up.</p><p><b>For example</b>a lab's analysis pipeline, a data-entry tool, an old desktop program moved to the web.</p></div></li>
+<li><h3>Nonprofit websites</h3><div><p>Clear, fast and accessible sites that explain what you do and make it easy to help.</p><p><b>For example</b>program pages, volunteer sign-up, event calendars, donation links.</p></div></li>
+<li><h3>Educational applications</h3><div><p>Apps and sites that help people learn, inside or outside a classroom.</p><p><b>For example</b>practice tools for students, a course companion app, shared classroom resources.</p></div></li>
+<li><h3>Environmental monitoring tools</h3><div><p>Sensors, maps and dashboards that turn field readings into something people can act on.</p><p><b>For example</b>water or air quality readings, wildlife sightings, a live map of field sensors.</p></div></li>
+<li><h3>Accessibility improvements</h3><div><p>Making an existing site or app usable by everyone, including people using screen readers, keyboards or zoom.</p><p><b>For example</b>screen-reader fixes, keyboard navigation, readable contrast, plain-language content.</p></div></li>
+</ul>
+<p class="else rv">Have something that fits the spirit but not a category? <a href="#submit">Submit it anyway.</a></p>
+</div>
+</section>
+
+<section class="sec on-blue" id="how" aria-labelledby="how-title">
+<div class="wrap">
+<div class="sec-head rv">
+<h2 id="how-title">From idea<br>to launch.</h2>
+<p>No technical knowledge needed. Tell me what you want to change, and I'll work out the software part with you.</p>
+</div>
+<ol class="path rv">
+<li><span class="dot" aria-hidden="true">1</span><h3>Submit</h3><p>Fill in the form below with your organization, the idea and who it's for. It takes about ten minutes.</p></li>
+<li><span class="dot" aria-hidden="true">2</span><h3>Review</h3><p>I read every submission myself and reply within 3 days, with questions or a clear answer.</p></li>
+<li><span class="dot" aria-hidden="true">3</span><h3>Selection</h3><p>If it's a fit, we talk, agree on a first version and put the exchange in writing. If it isn't the right time, I'll tell you why.</p></li>
+<li><span class="dot" aria-hidden="true">4</span><h3>Build and launch</h3><p>Weekly working builds, your own portal, issue tracker and docs site, and the code handed over to you at the end.</p></li>
+</ol>
+<div class="criteria rv" aria-label="How projects are selected">
+<div><b>Feasibility</b><p>Can it be built well, and kept running, with a realistic scope for a first version?</p></div>
+<div><b>Availability</b><p>Do I have the time to give it proper attention right now? I take on a small number at a time.</p></div>
+<div><b>Community impact</b><p>How much will it help, and how directly will the people it's for feel the difference?</p></div>
+</div>
+<p class="fine rv">Submissions are welcome from anywhere in the world. Selection is at Cyclebyte's full discretion, based on feasibility, availability and community impact, so a "not now" is not a judgment of your work.</p>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="deal-title">
+<div class="wrap">
+<div class="sec-head rv">
+<h2 id="deal-title">Clear expectations,<br>both ways.</h2>
+<p>Pro bono shouldn't mean vague. Here's what selected projects receive, what I ask for, and what's useful to know before you apply.</p>
+</div>
+<div class="deal rv">
+<section><h3><i style="background:var(--blue-t)"></i>You receive</h3><ul>
+<li><b>Free development</b><span>Planning, design, build, testing and launch of an agreed first version.</span></li>
+<li><b>The full toolkit</b><span>A progress portal, issue tracker and docs site, the same as paying clients.</span></li>
+<li><b>Your code</b><span>The repository is handed over to you when the project is complete.</span></li>
+</ul></section>
+<section><h3><i style="background:var(--acc)"></i>I ask for</h3><ul>
+<li><b>Permission to showcase</b><span>The project can appear on this page and in my portfolio.</span></li>
+<li><b>A testimonial</b><span>A few honest sentences about working together, once it's launched.</span></li>
+<li><b>A small credit</b><span>A "Built with Cyclebyte" line in the footer or about screen.</span></li>
+</ul></section>
+<section><h3><i style="background:var(--fg)"></i>Good to know</h3><ul>
+<li><b>Running costs are separate</b><span>Hosting, domains or app store fees, if any, are discussed up front and kept as low as possible.</span></li>
+<li><b>AI tools only with your OK</b><span>I use Claude to work faster and review every change myself. You choose on the form.</span></li>
+<li><b>One project, one scope</b><span>We agree a first version together. Later work can be discussed after launch.</span></li>
+</ul></section>
+</div>
+</div>
+</section>
+
+<section class="sec" id="showcase" aria-labelledby="show-title" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head rv">
+<h2 id="show-title">Built for good.</h2>
+<p>Finished Cyclebyte for Good projects will live here, each with the people behind it, what it does and what changed. The program is new, so the wall is still empty.</p>
+</div>
+<div class="wall rv" id="wall"></div>
+<p class="wall-note rv" id="wall-note"></p>
+</div>
+</section>
+
+<div class="submit" id="submit">
+<aside class="on-blue" aria-labelledby="sub-title">
+<div class="in">
+<h2 id="sub-title">Tell me about<br>your project.</h2>
+<p>Write the way you'd explain it to a friend. There are no wrong answers, and you don't need to know how it should be built.</p>
+<ul class="facts">
+<li><b>Time</b><span>About ten minutes.</span></li>
+<li><b>Reply</b><span>Within 3 days, from me.</span></li>
+<li><b>Open to</b><span>Nonprofits, researchers, educators and community organizations, anywhere in the world.</span></li>
+<li><b>Cost</b><span>Free development for selected projects.</span></li>
+</ul>
+</div>
+</aside>
+<section class="formside" aria-label="Project submission form">
+<form id="form" novalidate>
+<p class="req">All fields are required unless marked optional.</p>
+<fieldset><legend><span>01</span>Your organization</legend>
+<div class="two"><label>Organization or group name<input name="org" required autocomplete="organization" aria-describedby="e-org"><small class="err" id="e-org" hidden></small></label>
+<label>Type<select name="orgType" required aria-describedby="e-orgType"><option value="" selected disabled>Choose one</option><option>Nonprofit or charity</option><option>University or research group</option><option>School or educator</option><option>Community organization</option><option>Other</option></select><small class="err" id="e-orgType" hidden></small></label></div>
+<div class="two"><label><span>Website <small>optional</small></span><input name="orgUrl" type="url" inputmode="url" placeholder="https://" autocomplete="url"></label>
+<label><span>Where you're based <small>optional</small></span><input name="location" placeholder="City and country" autocomplete="country-name"></label></div>
+</fieldset>
+<fieldset><legend><span>02</span>You</legend>
+<div class="two"><label>Your name<input name="name" required autocomplete="name" aria-describedby="e-name"><small class="err" id="e-name" hidden></small></label>
+<label><span>Your role <small>optional</small></span><input name="role" placeholder="e.g. Volunteer coordinator" autocomplete="organization-title"></label></div>
+<label>Email<input name="email" type="email" required autocomplete="email" aria-describedby="e-email"><small class="err" id="e-email" hidden></small></label>
+</fieldset>
+<fieldset><legend><span>03</span>The project</legend>
+<div class="two"><label>Project name<input name="title" required placeholder="A working title is fine" aria-describedby="e-title"><small class="err" id="e-title" hidden></small></label>
+<label>Kind of project<select name="type" required aria-describedby="e-type"><option value="" selected disabled>Choose one</option><option>Community application</option><option>Research software modernization</option><option>Nonprofit website</option><option>Educational application</option><option>Environmental monitoring tool</option><option>Accessibility improvement</option><option>Something else</option></select><small class="err" id="e-type" hidden></small></label></div>
+<label>What should it do?<span class="hint" id="h-desc">Describe the idea and the problem it solves.</span><textarea name="description" rows="5" required aria-describedby="h-desc e-description"></textarea><small class="err" id="e-description" hidden></small></label>
+<label>Who will use it?<span class="hint" id="h-users">For example: volunteers, students, field researchers, people your organization serves.</span><textarea name="users" rows="3" required aria-describedby="h-users e-users"></textarea><small class="err" id="e-users" hidden></small></label>
+<label>What difference will it make?<span class="hint" id="h-impact">Who benefits, and what changes for them once it exists?</span><textarea name="impact" rows="4" required aria-describedby="h-impact e-impact"></textarea><small class="err" id="e-impact" hidden></small></label>
+<label><span>What do you use today? <small>optional</small></span><span class="hint" id="h-cur">Spreadsheets, an old system, paper forms, nothing yet.</span><textarea name="current" rows="2" aria-describedby="h-cur"></textarea></label>
+<label>Timing<select name="timing"><option>Flexible</option><option>Within 3 months</option><option>Within 6 months</option><option>Tied to a specific date (say more above)</option></select></label>
+</fieldset>
+<fieldset><legend><span>04</span>The exchange</legend>
+<label class="chk" id="terms-box"><input type="checkbox" name="terms" required aria-describedby="e-terms"><span><b>If my project is selected, I'm happy with the exchange</b><small>Free development in return for permission to showcase the work, a short testimonial and a small "Built with Cyclebyte" credit.</small><small class="err" id="e-terms" hidden></small></span></label>
+<label class="chk"><input type="checkbox" name="ai"><span><b>AI-assisted development is OK <span class="hint">optional</span></b><small>Tick this if I may use Claude to build faster. I review every change myself. Leave it unticked and I'll work without AI tools.</small></span></label>
+</fieldset>
+<label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+<div class="send"><button class="btn b" type="submit">Submit project →</button><p id="ok" aria-live="polite"></p></div>
+</form>
+</section>
+</div>
+
+</main>
+
+<footer class="site">
+<div class="wrap">
+<a class="brand" href="/"><i></i>Cyclebyte <span>for Good</span></a>
+<nav aria-label="Footer"><a href="/">cyclebyte.dev</a><a href="/#work">Live projects</a><a href="#submit">Submit a project</a><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Showcase. Add finished projects here, newest first, only with the organization's permission:
+// {name:'Project name', org:'Organization', summary:'What it does and what changed.', url:'https://…', img:'/img/community/slug.jpg', quote:'Testimonial text', by:'Name, role'}
+const SHOWCASE=[];
+const slots=Math.max(3,Math.ceil((SHOWCASE.length+1)/3)*3)-SHOWCASE.length;
+$('#wall').innerHTML=SHOWCASE.map(p=>`<article class="shown">${p.img?`<img src="${escH(p.img)}" alt="" loading="lazy" width="960" height="600">`:''}<div class="t"><h3>${p.url?`<a href="${escH(p.url)}" target="_blank" rel="noopener">${escH(p.name)}</a>`:escH(p.name)}</h3><span class="org mono">${escH(p.org)}</span><p>${escH(p.summary)}</p>${p.quote?`<blockquote><p>“${escH(p.quote)}”</p><footer>${escH(p.by||'')}</footer></blockquote>`:''}</div></article>`).join('')+
+ Array.from({length:slots},(_,i)=>`<div class="slot"><span class="mono">${i===0?'Open · first in line':'Open'}</span><div><b>${i===0&&!SHOWCASE.length?'Yours could be the first.':'Waiting for a project.'}</b>${i===0?'<p>Submit an idea and this space could tell its story. <a href="#submit">Submit a project</a></p>':''}</div></div>`).join('');
+$('#wall-note').textContent=SHOWCASE.length?'':'Nothing here is made up: projects appear only once they are finished and the people behind them have agreed to share them.';
+
+// Form
+const form=$('#form'),ok=$('#ok');
+const isEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const RULES=[
+ ['org',v=>v.trim()?'':'Add the name of your organization or group.'],
+ ['orgType',v=>v?'':'Choose the option closest to your organization.'],
+ ['name',v=>v.trim()?'':'Add your name so I know who to reply to.'],
+ ['email',v=>!v.trim()?'Add your email so I can reply.':isEmail(v.trim())?'':'That email looks incomplete. Try something like name@organization.org.'],
+ ['title',v=>v.trim()?'':'Give the project a name. A working title is fine.'],
+ ['type',v=>v?'':'Choose the closest kind of project, or "Something else".'],
+ ['description',v=>v.trim()?'':'Describe what it should do, in your own words.'],
+ ['users',v=>v.trim()?'':'Tell me who will use it.'],
+ ['impact',v=>v.trim()?'':'Tell me what difference it will make.'],
+ ['terms',(v,el)=>el.checked?'':'Please confirm you are happy with the exchange if selected.']];
+const setErr=(n,msg)=>{const el=form.elements[n],e=$('#e-'+n);el.setAttribute('aria-invalid',msg?'true':'false');e.textContent=msg;e.hidden=!msg;if(n==='terms')msg?$('#terms-box').setAttribute('data-invalid',''):$('#terms-box').removeAttribute('data-invalid')};
+RULES.forEach(([n,fn])=>{const el=form.elements[n];const re=()=>{if(el.getAttribute('aria-invalid')==='true')setErr(n,fn(el.value,el))};el.addEventListener('input',re);el.addEventListener('change',re)});
+form.onsubmit=async e=>{e.preventDefault();
+ const bad=RULES.map(([n,fn])=>{const el=form.elements[n];const m=fn(el.value,el);setErr(n,m);return m?n:null}).filter(Boolean);
+ if(bad.length){form.elements[bad[0]].focus();return}
+ const f=new FormData(form),btn=form.querySelector('button[type=submit]');
+ const data={};['org','orgType','orgUrl','location','name','role','email','title','type','description','users','impact','current','timing','website'].forEach(k=>data[k]=(f.get(k)||'').toString().trim());
+ data.ai=!!f.get('ai');data.terms=!!f.get('terms');
+ btn.disabled=true;btn.textContent='Sending…';ok.textContent='';ok.className='';ok.removeAttribute('role');
+ try{const r=await fetch('/api/community',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));
+  if(!r.ok||!j.ok)throw new Error(j.error||'Could not send');
+  const first=data.name.split(' ')[0];
+  form.outerHTML=`<div class="sent" role="status" tabindex="-1" id="sent"><i aria-hidden="true">✓</i><h3>Thank you${first?', '+escH(first):''}. "${escH(data.title)}" is in.</h3><p>I'll read it myself and reply to <b>${escH(data.email)}</b> within 3 days, with questions or a clear answer.</p><p>While you wait, you can see how projects run in the <a href="/sample/portal.html">sample portal</a>.</p></div>`;$('#sent').focus();
+ }catch(err){btn.disabled=false;btn.textContent='Submit project →';
+  const body=Object.entries(data).filter(([k])=>k!=='website').map(([k,v])=>`${k}: ${v===true?'Yes':v===false?'No':v||'-'}`).join('\n');
+  ok.className='bad';ok.setAttribute('role','alert');
+  ok.innerHTML=`<b>That didn't send.</b> Your answers are still here, so you can try again. Or <a href="mailto:hello@cyclebyte.dev?subject=${encodeURIComponent('Cyclebyte for Good: '+data.title)}&body=${encodeURIComponent(body)}">send it by email</a> instead: your answers are already filled in.`}};
+
+// Theme
+const sync=()=>$$('.tt').forEach(b=>b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark'));sync();
+$$('.tt').forEach(b=>b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cb-theme',t)}catch(e){}sync()});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
