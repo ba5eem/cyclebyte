@@ -50,7 +50,7 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - The owner's engineering philosophy and 14-step cycle. Roles: ChatGPT (product refinement high, plan debate medium, milestone audit high, final architecture/security audit Ultra), Claude Duet (deep research), Claude Code (implementation, fixes), Gemini (milestone audit, medium), GitHub (issues filed by models and the owner, CI), Engineer (direction, milestones, reviews every finding, decides).
 - Steps 5–11 loop per milestone (two independent audits, human review, Claude resolves accepted issues); steps 12–14 are the once-only final audit.
 - Copy on this page uses "the engineer", not "I" (owner's choice for this page only).
-- The swimlane diagram is static HTML generated as grid items; the sample audit issue list is labelled SAMPLE. Linked from the main page Process box and footer, and from the Community page.
+- The swimlane diagram is static HTML generated as grid items; the sample audit issue list is labelled SAMPLE. Linked from the main page top bar, hero nav, Process box and footer, and from the Community page.
 
 ## Contact form
 - The form POSTs JSON to `/api/contact` (Azure Functions, Node 20, code in `api/`), which emails hello@cyclebyte.dev via Resend.
