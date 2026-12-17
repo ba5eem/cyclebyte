@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engineering — How Cyclebyte builds software with AI</title>
+<meta name="description" content="The Cyclebyte engineering cycle: ChatGPT, Claude and Gemini each have a distinct job, every milestone gets two independent audits, GitHub keeps the record, and an engineer makes every decision.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('cb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--blue-t:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--fg:#111216;--soft:#5f6066;--line:#e3e1da;--field:#a9a7a0;--acc:#ff7759;--acc-t:#c4442a;--card:#fff;--focus:#1e2ad1;--wl:rgba(255,255,255,.22);--ws:rgba(255,255,255,.78);color-scheme:light}
+[data-theme=dark]{--paper:#0e0f12;--ink:#1b1c22;--fg:#ececef;--soft:#a3a4ac;--line:#2a2b31;--field:#5a5b63;--card:#16171c;--acc-t:#ff7759;--blue-t:#9aa2ff;--focus:#9aa2ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--fg);overflow-x:clip;transition:background .3s,color .3s}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.on-blue :focus-visible,.on-ink :focus-visible,footer :focus-visible{outline-color:#fff}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+main:focus{outline:none}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.04}
+h3{letter-spacing:-.02em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:600 15px "Geist";text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.d{background:var(--ink);color:#fff}[data-theme=dark] .btn.d{background:#fff;color:#111216}
+.btn.b{background:var(--blue);color:#fff}
+.btn.l{border-color:var(--field);color:var(--fg);background:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:root{--eng:#1e2ad1;--gpt:#0b7d61;--cla:#b8532e;--gem:#6243d6;--gh:#57606a}
+[data-theme=dark]{--eng:#9aa2ff;--gpt:#3fc79f;--cla:#ec8d66;--gem:#a593ff;--gh:#a3acb6}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.brand i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:var(--acc);flex:none}
+.brand span{font-weight:500;color:var(--acc-t)}
+.nav{display:flex;gap:2px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft);padding:10px 11px;border-radius:8px}
+.nav a:hover{color:var(--fg)}
+.home{font-size:14px;color:var(--soft);text-decoration:none;padding:10px 6px;white-space:nowrap}.home:hover{color:var(--fg)}
+.tt{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.tt svg{width:18px;height:18px}.tt .sun{display:none}[data-theme=dark] .tt .sun{display:block}[data-theme=dark] .tt .moon{display:none}
+@media(max-width:980px){.nav{display:none}.top .tt{margin-left:auto}}
+@media(max-width:560px){.top .btn{display:none}.home{display:none}}
+@media(max-width:1080px){.nav{display:none}.top .tt{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(36px,6vw,80px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.eyebrow{display:block;color:var(--soft);margin-bottom:18px}
+.hero h1{font-size:clamp(44px,6.2vw,88px);line-height:.98;letter-spacing:-.045em;margin-bottom:28px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue-t)}
+.intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--soft);max-width:34em;margin-bottom:32px;text-wrap:pretty}
+.intro b{color:var(--fg);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+/* roles card */
+.roles{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:24px 26px 22px;box-shadow:0 30px 60px -40px rgba(10,14,80,.45)}
+.roles header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px dashed var(--field)}
+.roles header b{font-size:20px;letter-spacing:-.02em}
+.roles header span{color:var(--soft)}
+.roles ul{list-style:none;margin:0;padding:0}
+.roles li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line)}
+.roles li:last-child{border-bottom:0}
+.roles li i{grid-row:span 2;width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--c)}
+.roles li b{font-size:16.5px;color:var(--c)}
+.roles li span{color:var(--soft);font-size:15px;line-height:1.45}
+.roles li.me{background:color-mix(in srgb,var(--eng) 7%,transparent);margin:0 -14px;padding:13px 14px;border-radius:10px;border-bottom:0}
+.roles li.me b{color:var(--fg)}
+.roles small{display:block;margin-top:12px;padding-top:12px;border-top:1px dashed var(--field);color:var(--soft);font-size:14px}
+.c-eng{--c:var(--eng)}.c-gpt{--c:var(--gpt)}.c-cla{--c:var(--cla)}.c-gem{--c:var(--gem)}.c-gh{--c:var(--gh)}
+
+/* sections */
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{color:var(--soft);font-size:18px;max-width:34em}
+@media(max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.label{display:block;color:var(--soft);margin-bottom:12px}
+
+/* philosophy */
+.on-ink{background:var(--ink);color:#fff}
+[data-theme=dark] .on-ink{background:#16171c;border-block:1px solid var(--line)}
+.on-ink .label{color:rgba(255,255,255,.6)}
+.phil{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(28px,6vw,80px)}
+@media(max-width:860px){.phil{grid-template-columns:minmax(0,1fr)}}
+.phil h2 span{color:var(--acc)}
+.phil .body{font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:rgba(255,255,255,.84);max-width:36em}
+.phil .body p+p{margin-top:1em}
+.phil .body b{color:#fff}
+.reads{margin-top:28px;border-left:3px solid var(--acc);padding:4px 0 4px 18px;font-size:16.5px;color:rgba(255,255,255,.74);max-width:40em}
+.reads b{display:block;color:#fff;margin-bottom:4px}
+
+/* swimlane */
+.swim-wrap{overflow-x:auto;margin:0 calc(-1*clamp(20px,5vw,56px));padding:0 clamp(20px,5vw,56px) 8px}
+.swim{--row:96px;display:grid;grid-template-columns:132px repeat(14,minmax(0,1fr));grid-template-rows:auto repeat(5,var(--row)) auto;min-width:1040px;position:relative;font-size:13px}
+.swim .ph{grid-row:1;padding:0 6px 12px;white-space:nowrap;border-left:1px solid var(--line);color:var(--soft);font:500 11.5px "Geist Mono";letter-spacing:.04em;text-transform:uppercase;line-height:1.35}
+.swim .ph b{display:block;white-space:normal;color:var(--fg);font:600 13.5px "Geist";letter-spacing:-.01em;text-transform:none;margin-top:2px}
+.swim .lane{grid-column:1;display:flex;flex-direction:column;justify-content:flex-start;padding-top:22px;gap:2px;position:relative;z-index:2}
+.swim .lane b{display:flex;align-items:center;gap:8px;font-size:14.5px;color:var(--c)}
+.swim .lane b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.swim .lane span{color:var(--soft);font-size:12px;padding-left:18px}
+.swim .lane.c-eng b{color:var(--fg)}
+.swim .track{grid-column:2/-1;position:relative;pointer-events:none}
+.swim .track::before{content:"";position:absolute;left:0;right:0;top:31px;border-top:1px dashed var(--line)}
+.swim .loopband{grid-column:6/13;grid-row:2/7;border:1.5px dashed var(--field);border-radius:14px;margin:4px 2px}
+.swim .fin{--bgc:color-mix(in srgb,var(--gpt) 7%,var(--paper))}
+.swim .finalband{grid-column:13/16;grid-row:1/7;background:color-mix(in srgb,var(--gpt) 7%,transparent);border-radius:14px;margin:-8px 0 4px 6px}
+.swim .stem{position:relative;pointer-events:none}
+.swim .stem::before{content:"";position:absolute;left:50%;top:31px;bottom:calc(var(--row) - 31px);border-left:2px solid var(--c);opacity:.45;transform:translateX(-1px)}
+.swim .node{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 4px 0}
+.swim .node .n{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 13.5px "Geist Mono";box-shadow:0 0 0 4px var(--paper)}
+[data-theme=dark] .swim .node .n{color:#0e0f12}
+.swim .node.c-eng .n{background:var(--paper);color:var(--fg);border:2.5px solid var(--eng)}
+.swim .node em{font-style:normal;margin-top:5px;padding:2px 3px;border-radius:5px;background:var(--bgc,var(--paper));line-height:1.25;font-weight:500;font-size:12.5px;max-width:11ch}
+.swim .dot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding-top:25px}
+.swim .dot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 4px var(--paper)}
+.swim .dot em{padding:1px 3px;border-radius:4px;background:var(--bgc,var(--paper));font:500 10.5px "Geist Mono";font-style:normal;color:var(--soft);margin-top:6px;text-align:center;line-height:1.2}
+.swim .loopnote{grid-column:6/13;grid-row:7;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 0 0;color:var(--fg);font-weight:600;font-size:14px}
+.swim .loopnote svg{width:22px;height:22px;color:var(--acc-t)}
+.swim .finalnote{grid-column:13/16;grid-row:7;padding:12px 0 0 14px;color:var(--gpt);font-weight:600;font-size:14px}
+.swim-hint{display:none;margin-top:10px;color:var(--soft)}
+@media(max-width:1100px){.swim-hint{display:block}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;color:var(--soft);font-size:14.5px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:16px;height:16px;border-radius:50%;flex:none}
+.legend .h{background:var(--paper);border:2.5px solid var(--eng)}
+.legend .a{background:var(--cla)}
+.legend .l{width:26px;height:16px;border:1.5px dashed var(--field);border-radius:5px}
+.legend .f{width:26px;height:16px;background:color-mix(in srgb,var(--gpt) 14%,transparent);border-radius:5px}
+
+/* step by step */
+.phase{display:grid;grid-template-columns:minmax(0,.55fr) minmax(0,1.45fr);gap:16px 48px;padding:36px 0;border-top:1px solid var(--fg)}
+@media(max-width:860px){.phase{grid-template-columns:minmax(0,1fr)}}
+.phase>header .mono{color:var(--soft)}
+.phase>header h3{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.035em;line-height:1.1;margin-top:6px}
+.phase>header p{color:var(--soft);font-size:15.5px;margin-top:10px;max-width:26em}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.step{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.step .no{grid-row:span 3;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:600 14px "Geist Mono"}
+[data-theme=dark] .step .no{color:#0e0f12}
+.step>*:not(.no){grid-column:2}
+.step .who{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border-radius:99px;font:500 12px "Geist Mono";letter-spacing:.01em;border:1px solid color-mix(in srgb,var(--c) 45%,transparent);color:var(--c);background:color-mix(in srgb,var(--c) 7%,transparent)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.tag.fx{border-color:var(--line);color:var(--soft);background:none}.tag.fx::before{display:none}
+.step h4{font-size:20px;letter-spacing:-.02em;margin:6px 0 2px;font-weight:600}
+.step p{color:var(--soft);font-size:16px}
+.step.h{border:1.5px solid var(--eng);background:color-mix(in srgb,var(--eng) 5%,var(--card))}
+.step.h .no{background:var(--paper);color:var(--fg);border:2.5px solid var(--eng)}
+.step.h .cp{font:500 11.5px "Geist Mono";letter-spacing:.05em;text-transform:uppercase;color:var(--eng);margin-left:4px}
+
+.loop{position:relative;border:1.5px dashed var(--field);border-radius:22px;padding:6px clamp(16px,3vw,36px) 0;margin:28px 0;background:color-mix(in srgb,var(--paper) 50%,transparent)}
+.loop>.lh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:22px 0 18px}
+.loop>.lh svg{width:30px;height:30px;color:var(--acc-t);flex:none}
+.loop>.lh b{font-size:clamp(20px,2vw,24px);letter-spacing:-.03em}
+.loop>.lh span{color:var(--soft)}
+.loop .phase:last-of-type{padding-bottom:28px}
+.loop>.back{display:flex;align-items:center;gap:10px;justify-content:center;margin:0 calc(-1*clamp(16px,3vw,36px));padding:16px;border-top:1.5px dashed var(--field);color:var(--fg);font-weight:600;font-size:15.5px;text-align:center}
+.loop>.back svg{width:20px;height:20px;color:var(--acc-t);flex:none}
+
+.final{margin-top:28px;border-radius:22px;padding:6px clamp(16px,3vw,36px) 10px;background:color-mix(in srgb,var(--gpt) 7%,var(--card));border:1px solid color-mix(in srgb,var(--gpt) 35%,transparent)}
+.final>.lh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:24px 0 18px}
+.final>.lh b{font-size:clamp(20px,2vw,24px);letter-spacing:-.03em}
+.final>.lh span{color:var(--soft)}
+.final .phase{border-top-color:color-mix(in srgb,var(--gpt) 45%,transparent)}
+.checks{list-style:none;margin:12px 0 4px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px}
+@media(max-width:560px){.checks{grid-template-columns:minmax(0,1fr)}}
+.checks li{display:flex;gap:10px;align-items:baseline;font-size:15.5px;color:var(--fg)}
+.checks li::before{content:"";width:9px;height:9px;border:2px solid var(--gpt);border-radius:2px;flex:none;transform:translateY(-1px)}
+
+@media(max-width:560px){.loop,.final{padding-left:12px;padding-right:12px;border-radius:16px}.loop>.back{margin:0 -12px}.step{grid-template-columns:minmax(0,1fr);padding:18px}.step>*:not(.no){grid-column:1}.step .no{grid-row:auto;width:36px;height:36px;margin-bottom:6px}}
+
+/* sample audit */
+.audit{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:940px){.audit{grid-template-columns:minmax(0,1fr)}}
+.audit .copy p{color:var(--soft);font-size:17px;margin-top:14px;max-width:32em}
+.audit .copy p b{color:var(--fg)}
+.issues{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.issues>header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--line) 35%,transparent)}
+.issues>header b{font-size:15px}
+.sample{font:600 11px "Geist Mono";letter-spacing:.08em;color:var(--acc-t);border:1px solid currentColor;border-radius:5px;padding:3px 7px}
+.issue{padding:14px 18px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.issue .t{font-weight:600;font-size:15.5px}
+.issue .t span{color:var(--soft);font-weight:400;margin-right:6px}
+.issue .lbls{display:flex;gap:6px;flex-wrap:wrap;grid-column:1}
+.lbl{font:500 11.5px "Geist Mono";padding:2px 8px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 11%,transparent)}
+.issue .dec{grid-column:2;grid-row:1/3;font:600 12px "Geist Mono";letter-spacing:.03em;text-transform:uppercase;padding:5px 9px;border-radius:7px;white-space:nowrap}
+.dec.ok{color:#fff;background:var(--eng)}[data-theme=dark] .dec.ok{color:#0e0f12}
+.dec.no{color:var(--soft);border:1px solid var(--field)}
+.dec.inv{color:var(--acc-t);border:1px solid currentColor}
+.issue .cm{grid-column:1/-1;font-size:14.5px;color:var(--soft);border-left:2px solid var(--eng);padding-left:10px;margin-top:2px}
+.issue .cm b{color:var(--fg);font-weight:600}
+.issues>footer{padding:14px 18px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14.5px;background:color-mix(in srgb,var(--cla) 6%,transparent)}
+.issues>footer .ci{font:500 12.5px "Geist Mono";color:#1a8a4a}[data-theme=dark] .issues>footer .ci{color:#4cd58a}
+
+/* principles */
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg);counter-reset:p}
+.idx li{display:grid;grid-template-columns:64px minmax(0,1fr) minmax(0,1.3fr);gap:10px 40px;padding:26px 0;border-bottom:1px solid var(--line);counter-increment:p}
+.idx li::before{content:counter(p,decimal-leading-zero);font:500 14px "Geist Mono";color:var(--acc-t);padding-top:8px}
+.idx h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.035em;line-height:1.15}
+.idx p{color:var(--soft)}
+@media(max-width:760px){.idx li{grid-template-columns:40px minmax(0,1fr)}.idx li p{grid-column:2}}
+
+/* client */
+.on-blue{background:var(--blue);color:#fff}
+.client{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+@media(max-width:860px){.client{grid-template-columns:minmax(0,1fr)}}
+.client p{color:var(--ws);font-size:18px;max-width:34em}
+.client p+p{margin-top:14px}
+.client p b{color:#fff}
+.fine{margin-top:clamp(36px,5vw,56px);padding-top:20px;border-top:1px solid var(--wl);color:var(--ws);font-size:14px;max-width:60em}
+
+footer.site{background:var(--ink);color:#cfd0d6;padding:40px 0}
+[data-theme=dark] footer.site{background:#08090b}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:15px}
+footer.site a{color:#cfd0d6;text-decoration:none;display:inline-block;padding:10px 0}footer.site a:hover{color:#fff}
+footer.site a.brand{color:#fff;display:flex}footer.site .brand span{color:var(--acc)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
+
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .ex li{opacity:1;transform:none;transition:none;animation:none}.sent{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Cyclebyte Engineering, top of page"><i></i>Cyclebyte <span>Engineering</span></a>
+<a class="home" href="/">← cyclebyte.dev</a>
+<nav class="nav" aria-label="Page"><a href="#philosophy">Philosophy</a><a href="#cycle">The cycle</a><a href="#audit">An audit</a><a href="#principles">Principles</a></nav>
+<button class="tt" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="btn d" href="/#contact" style="min-height:44px;padding:0 16px;font-size:14.5px">Start a project</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<span class="eyebrow mono">Engineering philosophy &amp; process</span>
+<h1>No model grades <em>its own work.</em></h1>
+<p class="intro">Cyclebyte software is built with several AI models, each with <b>one distinct job</b>. One researches and builds. Others audit every milestone independently. GitHub keeps the record. And an <b>engineer sets the direction, weighs every finding and makes every decision.</b></p>
+<div class="cta"><a class="btn b" href="#cycle">See the cycle →</a><a class="btn l" href="#principles">The principles</a></div>
+</div>
+<aside class="roles" aria-labelledby="roles-title">
+<header><b id="roles-title">Who does what</b><span class="mono">every project</span></header>
+<ul>
+<li class="me c-eng"><i></i><b>Engineer</b><span>Product owner. Sets direction, defines milestones, reviews findings, decides and approves.</span></li>
+<li class="c-gpt"><i></i><b>ChatGPT</b><span>Product thinking, prompts, architecture debate, independent audits.</span></li>
+<li class="c-cla"><i></i><b>Claude</b><span>Deep research, planning and the primary implementation.</span></li>
+<li class="c-gem"><i></i><b>Gemini</b><span>Independent audit of every milestone.</span></li>
+<li class="c-gh"><i></i><b>GitHub</b><span>Issues, review comments, CI. The permanent record.</span></li>
+</ul>
+<small>AI does the heavy lifting. Only the engineer approves.</small>
+</aside>
+</div>
+</section>
+
+<section class="sec on-ink" id="philosophy" aria-labelledby="phil-title">
+<div class="wrap phil">
+<div><span class="label mono">Philosophy</span><h2 id="phil-title">Why more than <span>one model.</span></h2></div>
+<div>
+<div class="body">
+<p>Asking one AI to design, research, build and validate an entire application means trusting one set of assumptions from start to finish. Its blind spots become the project's blind spots, and when it reviews its own code, it tends to agree with itself.</p>
+<p>So each model gets a distinct responsibility. <b>ChatGPT</b> sharpens the idea and argues with the plan. <b>Claude</b> researches in depth and does the building. <b>Gemini</b> and <b>ChatGPT</b> audit each milestone without having written any of it. <b>GitHub</b> holds every finding and decision.</p>
+<p>Across all of it sits the engineer: setting direction, splitting the work into milestones, reading the research, weighing each finding and deciding what ships. AI recommendations are inputs, not orders.</p>
+</div>
+<div class="reads"><b>What the engineer reads</b>Research, plans, every audit finding and every architectural recommendation. Code review is targeted rather than line by line: the engineer digs into the parts that matter, like how a search got fast or how results are ranked, until they can be explained to the people who rely on them.</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="cycle" aria-labelledby="cycle-title">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">The engineering cycle</span><h2 id="cycle-title">Fourteen steps.<br>One of them loops.</h2></div><p>From idea to finished application in six phases. Phases 3 to 5 repeat for every milestone, with two independent audits each time. Phase 6 happens once, near the end, and looks at everything.</p></div>
+<div class="swim-wrap" role="img" aria-label="Swimlane diagram of the 14-step cycle across five lanes: Engineer, ChatGPT, Claude, Gemini and GitHub. Steps 5 to 11 form a loop that repeats for every milestone; steps 12 to 14 are the final audit. The steps are listed in full below.">
+<div class="swim">
+<div class="loopband" aria-hidden="true"></div><div class="finalband" aria-hidden="true"></div>
+<div class="ph" style="grid-column:2/4">Phase 1<b>Idea</b></div>
+<div class="ph" style="grid-column:4/6">Phase 2<b>Research &amp; plan</b></div>
+<div class="ph" style="grid-column:6/7">Phase 3<b>Build</b></div>
+<div class="ph" style="grid-column:7/12">Phase 4<b>Two audits</b></div>
+<div class="ph" style="grid-column:12/13">Phase 5<b>Advance</b></div>
+<div class="ph" style="grid-column:13/16">Phase 6<b>Final audit</b></div>
+<div class="lane c-eng" style="grid-row:2"><b>Engineer</b><span>direction · decisions</span></div><div class="track" style="grid-row:2"></div>
+<div class="lane c-gpt" style="grid-row:3"><b>ChatGPT</b><span>refine · debate · audit</span></div><div class="track" style="grid-row:3"></div>
+<div class="lane c-cla" style="grid-row:4"><b>Claude</b><span>research · build</span></div><div class="track" style="grid-row:4"></div>
+<div class="lane c-gem" style="grid-row:5"><b>Gemini</b><span>audit</span></div><div class="track" style="grid-row:5"></div>
+<div class="lane c-gh" style="grid-row:6"><b>GitHub</b><span>issues · CI</span></div><div class="track" style="grid-row:6"></div>
+<div class="node c-eng" style="grid-column:2;grid-row:2"><span class="n">01</span><em>Shares the idea</em></div>
+<div class="stem c-gpt" style="grid-column:3;grid-row:2/4"></div>
+<div class="node c-gpt" style="grid-column:3;grid-row:3"><span class="n">02</span><em>Refines the idea</em></div>
+<div class="dot c-eng" style="grid-column:3;grid-row:2"><em>prompt</em></div>
+<div class="node c-cla" style="grid-column:4;grid-row:4"><span class="n">03</span><em>Deep research</em></div>
+<div class="stem c-eng" style="grid-column:5;grid-row:2/4"></div>
+<div class="node c-eng" style="grid-column:5;grid-row:2"><span class="n">04</span><em>Challenges the plan</em></div>
+<div class="dot c-gpt" style="grid-column:5;grid-row:3"><em>debate</em></div>
+<div class="stem c-cla" style="grid-column:6;grid-row:2/7"></div>
+<div class="node c-cla" style="grid-column:6;grid-row:4"><span class="n">05</span><em>Builds a milestone</em></div>
+<div class="dot c-eng" style="grid-column:6;grid-row:2"><em>milestones</em></div>
+<div class="dot c-gh" style="grid-column:6;grid-row:6"><em>CI</em></div>
+<div class="stem c-gem" style="grid-column:7;grid-row:5/7"></div>
+<div class="node c-gem" style="grid-column:7;grid-row:5"><span class="n">06</span><em>Audits</em></div>
+<div class="dot c-gh" style="grid-column:7;grid-row:6"><em>issues</em></div>
+<div class="stem c-eng" style="grid-column:8;grid-row:2/7"></div>
+<div class="node c-eng" style="grid-column:8;grid-row:2"><span class="n">07</span><em>Reviews findings</em></div>
+<div class="dot c-gh" style="grid-column:8;grid-row:6"><em>comments</em></div>
+<div class="stem c-gpt" style="grid-column:9;grid-row:3/7"></div>
+<div class="node c-gpt" style="grid-column:9;grid-row:3"><span class="n">08</span><em>Second audit</em></div>
+<div class="dot c-gh" style="grid-column:9;grid-row:6"><em>issues</em></div>
+<div class="stem c-eng" style="grid-column:10;grid-row:2/7"></div>
+<div class="node c-eng" style="grid-column:10;grid-row:2"><span class="n">09</span><em>Reviews findings</em></div>
+<div class="dot c-gh" style="grid-column:10;grid-row:6"><em>comments</em></div>
+<div class="stem c-cla" style="grid-column:11;grid-row:4/7"></div>
+<div class="node c-cla" style="grid-column:11;grid-row:4"><span class="n">10</span><em>Fixes accepted issues</em></div>
+<div class="dot c-gh" style="grid-column:11;grid-row:6"><em>CI</em></div>
+<div class="stem c-eng" style="grid-column:12;grid-row:2/5"></div>
+<div class="node c-eng" style="grid-column:12;grid-row:2"><span class="n">11</span><em>Signs off</em></div>
+<div class="dot c-cla" style="grid-column:12;grid-row:4"><em>next</em></div>
+<div class="stem c-gpt" style="grid-column:13;grid-row:3/7"></div>
+<div class="node c-gpt fin" style="grid-column:13;grid-row:3"><span class="n">12</span><em>Architecture & security audit</em></div>
+<div class="dot c-gh fin" style="grid-column:13;grid-row:6"><em>issues</em></div>
+<div class="stem c-eng" style="grid-column:14;grid-row:2/7"></div>
+<div class="node c-eng fin" style="grid-column:14;grid-row:2"><span class="n">13</span><em>Decides</em></div>
+<div class="dot c-gh fin" style="grid-column:14;grid-row:6"><em>comments</em></div>
+<div class="stem c-cla" style="grid-column:15;grid-row:4/7"></div>
+<div class="node c-cla fin" style="grid-column:15;grid-row:4"><span class="n">14</span><em>Final fixes & testing</em></div>
+<div class="dot c-gh fin" style="grid-column:15;grid-row:6"><em>CI</em></div>
+<div class="loopnote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Steps 05–11 repeat for every milestone</div><div class="finalnote">Once, near the end</div></div>
+</div>
+<p class="swim-hint mono">Scroll sideways to see the whole cycle →</p>
+<div class="legend" aria-hidden="true"><span><i class="h"></i>Human checkpoint</span><span><i class="a"></i>AI step (colour shows the model)</span><span><i class="l"></i>Repeats every milestone</span><span><i class="f"></i>Final audit, once</span></div>
+</div>
+</section>
+
+<section class="sec" aria-labelledby="steps-title" style="padding-top:0">
+<div class="wrap">
+<h2 id="steps-title" class="label mono" style="font-size:13px;letter-spacing:.01em;margin-bottom:18px">Step by step</h2>
+
+<div class="phase">
+<header><span class="mono">Phase 1</span><h3>Idea and product definition</h3><p>Turning a rough idea into something that can be built.</p></header>
+<ol class="steps">
+<li class="step h c-eng"><span class="no">01</span><div class="who"><span class="tag c-eng">Engineer</span><span class="cp">Human</span></div><h4>Share the idea</h4><p>A concept, a problem or an opportunity. It doesn't need to be fully defined yet; that's what the next step is for.</p></li>
+<li class="step c-gpt"><span class="no">02</span><div class="who"><span class="tag c-gpt">ChatGPT</span><span class="tag fx">high reasoning</span></div><h4>Product refinement</h4><p>ChatGPT refines the idea, challenges assumptions and clarifies requirements, then helps write a strong implementation prompt. The output is something actionable, not a wish list.</p></li>
+</ol>
+</div>
+
+<div class="phase">
+<header><span class="mono">Phase 2</span><h3>Research and planning</h3><p>Understanding the problem before writing code.</p></header>
+<ol class="steps">
+<li class="step c-cla"><span class="no">03</span><div class="who"><span class="tag c-cla">Claude Duet</span></div><h4>Deep research</h4><p>Claude Duet researches the problem in depth: technical options, existing solutions, architecture, dependencies and likely challenges. The result is a research-backed plan rather than a jump straight into coding.</p></li>
+<li class="step h c-eng"><span class="no">04</span><div class="who"><span class="tag c-eng">Engineer</span><span class="tag c-gpt">ChatGPT</span><span class="tag fx">medium reasoning</span><span class="cp">Human</span></div><h4>Review and strategy</h4><p>The engineer reads the research and the proposed plan, then debates the findings, architecture, trade-offs and approach with ChatGPT. The direction gets challenged here, before anything is committed to.</p></li>
+</ol>
+</div>
+
+<div class="loop">
+<div class="lh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><b>The milestone loop</b><span>Phases 3 to 5 repeat for every milestone.</span></div>
+
+<div class="phase">
+<header><span class="mono">Phase 3</span><h3>Milestone-based development</h3><p>One milestone at a time, never the whole app in one pass.</p></header>
+<ol class="steps">
+<li class="step c-cla"><span class="no">05</span><div class="who"><span class="tag c-cla">Claude Code</span><span class="tag c-eng">Engineer</span><span class="tag c-gh">GitHub CI</span></div><h4>Build one milestone</h4><p>The engineer breaks the application into milestones, each with clear objectives, deliverables and acceptance criteria. Claude Code, the primary implementation agent, builds one milestone and verifies it with automated tests: unit tests and Playwright end-to-end runs in GitHub Actions.</p></li>
+</ol>
+</div>
+
+<div class="phase">
+<header><span class="mono">Phase 4</span><h3>Independent auditing</h3><p>Two different models check the work. Neither of them wrote it.</p></header>
+<ol class="steps">
+<li class="step c-gem"><span class="no">06</span><div class="who"><span class="tag c-gem">Gemini</span><span class="tag fx">medium reasoning</span><span class="tag c-gh">→ GitHub issues</span></div><h4>First audit</h4><p>Gemini audits the milestone for bugs, architectural concerns, missing requirements and possible improvements. Its findings are filed as issues in the project's GitHub repository.</p></li>
+<li class="step h c-eng"><span class="no">07</span><div class="who"><span class="tag c-eng">Engineer</span><span class="cp">Human</span></div><h4>Review the findings</h4><p>The engineer evaluates each finding, comments, files additional issues where needed and decides what gets addressed. Not every suggestion becomes a requirement.</p></li>
+<li class="step c-gpt"><span class="no">08</span><div class="who"><span class="tag c-gpt">ChatGPT</span><span class="tag fx">high reasoning</span><span class="tag c-gh">→ GitHub issues</span></div><h4>Second audit</h4><p>A different model takes its own pass at the same milestone, for a second perspective with different assumptions. Its findings go to GitHub too.</p></li>
+<li class="step h c-eng"><span class="no">09</span><div class="who"><span class="tag c-eng">Engineer</span><span class="cp">Human</span></div><h4>Review again</h4><p>The engineer assesses these findings for validity, comments and adds direction.</p></li>
+<li class="step c-cla"><span class="no">10</span><div class="who"><span class="tag c-cla">Claude Code</span><span class="tag c-gh">GitHub CI</span></div><h4>Resolve accepted issues</h4><p>Claude Code works through the accepted issues: fixing problems, making approved improvements and verifying the changes, with CI rerunning the full test suite.</p></li>
+</ol>
+</div>
+
+<div class="phase">
+<header><span class="mono">Phase 5</span><h3>Repeat and advance</h3><p>Problems surface early instead of piling up at the end.</p></header>
+<ol class="steps">
+<li class="step h c-eng"><span class="no">11</span><div class="who"><span class="tag c-eng">Engineer</span><span class="tag c-cla">Claude Code</span><span class="cp">Human</span></div><h4>Next milestone</h4><p>Development moves on only once the milestone has passed review and its accepted issues are resolved. Then Claude Code starts the next milestone, and the build, audit and review cycle runs again.</p></li>
+</ol>
+</div>
+
+<div class="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>Back to step 05 for the next milestone, until every milestone is done</div>
+</div>
+
+<div class="final">
+<div class="lh"><b>The final audit</b><span>Once, near the end. A different scale of review.</span></div>
+<div class="phase">
+<header><span class="mono">Phase 6</span><h3>Final architecture and security audits</h3><p>Zoomed out: the whole application, not one milestone.</p></header>
+<ol class="steps">
+<li class="step c-gpt"><span class="no">12</span><div class="who"><span class="tag c-gpt">ChatGPT</span><span class="tag fx">highest reasoning · Ultra</span><span class="tag c-gh">→ GitHub issues</span></div><h4>Comprehensive final audit</h4><p>Not another code review. A broad examination of the entire application, looking for what no single milestone review could see:</p>
+<ul class="checks"><li>Overall architecture and the decisions behind it</li><li>Whether the original technical approach still fits</li><li>System design and scalability</li><li>Security vulnerabilities and threat exposure</li><li>Data handling and privacy</li><li>Dependencies and third-party integrations</li><li>Technical debt</li><li>Gaps between the original plan and what was built</li></ul></li>
+<li class="step h c-eng"><span class="no">13</span><div class="who"><span class="tag c-eng">Engineer</span><span class="cp">Human</span></div><h4>Decide and direct</h4><p>The engineer reviews the findings and proposed architectural changes, decides which to accept, reject or investigate further, and adds comments and direction in GitHub.</p></li>
+<li class="step c-cla"><span class="no">14</span><div class="who"><span class="tag c-cla">Claude Code</span><span class="tag c-gh">GitHub CI</span></div><h4>Final resolution</h4><p>Claude Code addresses the accepted findings, updates the implementation and verifies the fixes. The project then goes through final testing and verification before it's called complete.</p></li>
+</ol>
+</div>
+</div>
+
+</div>
+</section>
+
+<section class="sec" id="audit" aria-labelledby="audit-title" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap audit">
+<div class="copy"><span class="label mono">Inside one milestone audit</span><h2 id="audit-title">Findings are inputs, not orders.</h2>
+<p>Both audits land in the same place: the project's GitHub issues, next to issues the engineer files directly. <b>Each one gets a human decision</b> before Claude touches it: accept, decline with a reason, or investigate further.</p>
+<p>That record stays with the project. Anyone can see later what was found, what was decided and why.</p></div>
+<div class="issues" aria-label="Sample issue list for a milestone audit">
+<header><b>Milestone 3 · Search</b><span class="sample">SAMPLE · ILLUSTRATIVE</span></header>
+<div class="issue"><div class="t"><span>#41</span>Search request fires on every keystroke on slow networks</div><div class="lbls"><span class="lbl c-gem">gemini-audit</span><span class="lbl c-gh">bug</span></div><span class="dec ok">Accepted</span><div class="cm"><b>Engineer:</b> Debounce it. Fix before milestone 4.</div></div>
+<div class="issue"><div class="t"><span>#42</span>No empty state when nothing matches</div><div class="lbls"><span class="lbl c-gem">gemini-audit</span><span class="lbl c-gh">requirement</span></div><span class="dec ok">Accepted</span></div>
+<div class="issue"><div class="t"><span>#43</span>Move search to a hosted search service</div><div class="lbls"><span class="lbl c-gpt">chatgpt-audit</span><span class="lbl c-gh">architecture</span></div><span class="dec no">Declined</span><div class="cm"><b>Engineer:</b> The local index is fast enough at this size. Revisit if the data grows tenfold.</div></div>
+<div class="issue"><div class="t"><span>#44</span>Highlighted matches are inserted without escaping</div><div class="lbls"><span class="lbl c-gpt">chatgpt-audit</span><span class="lbl c-gh">security</span></div><span class="dec ok">Accepted</span></div>
+<div class="issue"><div class="t"><span>#45</span>Cache recent results between sessions</div><div class="lbls"><span class="lbl c-gpt">chatgpt-audit</span><span class="lbl c-gh">improvement</span></div><span class="dec inv">Investigate</span><div class="cm"><b>Engineer:</b> Check the privacy impact first.</div></div>
+<footer><span class="tag c-cla">Claude Code</span><span>Resolves #41, #42, #44</span><span class="ci">✓ CI · unit + Playwright passed</span></footer>
+</div>
+</div>
+</section>
+
+<section class="sec" id="principles" aria-labelledby="pr-title">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">Principles</span><h2 id="pr-title">What the process<br>is built on.</h2></div><p>The cycle changes from project to project. These don't.</p></div>
+<ol class="idx">
+<li><h3>Multiple perspectives matter.</h3><p>Different models examine the work independently. That surfaces blind spots and reduces dependence on any one model's assumptions.</p></li>
+<li><h3>Research before implementation.</h3><p>Understand the problem and evaluate the technical approach before committing to code.</p></li>
+<li><h3>Milestone-based development.</h3><p>Applications are built incrementally, with defined objectives and an approval checkpoint at the end of every milestone.</p></li>
+<li><h3>Independent audits.</h3><p>The model that implements the work is never the only one evaluating it.</p></li>
+<li><h3>Human oversight.</h3><p>The engineer reviews research, plans, issues, architectural recommendations and final decisions. No AI recommendation is accepted automatically.</p></li>
+<li><h3>Continuous improvement.</h3><p>Issues are found, documented, reviewed and resolved throughout development, not saved up for the end.</p></li>
+<li><h3>Accountability.</h3><p>GitHub keeps a persistent record of findings, decisions and outstanding work.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="sec on-blue" aria-labelledby="client-title">
+<div class="wrap">
+<div class="client">
+<div><h2 id="client-title">What it means for your project.</h2></div>
+<div><p><b>You choose.</b> AI-assisted development is used only with your OK, via a checkbox on the contact form. Leave it unticked and the project is built without AI tools.</p>
+<p>Either way, the code lives in a private GitHub repository during the project, and the repository, with its full history of issues and decisions, is handed over to you at the end.</p>
+<div class="cta" style="margin-top:26px"><a class="btn w" href="/#contact">Start a project →</a><a class="btn l" style="border-color:var(--wl);color:#fff" href="/#work">See the live projects</a></div></div>
+</div>
+<p class="fine">Reasoning tags show the setting used at each step; each step uses the latest model available from that provider at the time. ChatGPT, Claude and Gemini are products of OpenAI, Anthropic and Google. Their colours on this page only tell the roles apart.</p>
+</div>
+</section>
+
+</main>
+
+<footer class="site">
+<div class="wrap">
+<a class="brand" href="/"><i></i>Cyclebyte <span>Engineering</span></a>
+<nav aria-label="Footer"><a href="/">cyclebyte.dev</a><a href="/#work">Live projects</a><a href="/apps">Apps</a><a href="/community">Cyclebyte for Good</a><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const $$=s=>[...document.querySelectorAll(s)];
+const sync=()=>$$('.tt').forEach(b=>b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark'));sync();
+$$('.tt').forEach(b=>b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cb-theme',t)}catch(e){}sync()});
+}
+</script>
+</body>
+</html>
