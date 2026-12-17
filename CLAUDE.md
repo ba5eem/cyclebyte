@@ -41,6 +41,11 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Form POSTs JSON to `/api/community` (api/src/functions/community.js, same Resend settings as the contact form). Linked from the main page footer and contact section.
 - Use absolute paths (/favicon.svg, /api/...) on this page.
 
+## Cyclebyte Apps (site/apps/index.html, served at /apps)
+- Lists the iOS apps by stage: On the App Store (Nouri, Conspectus, Matchroom/backgammon), In development (Elevé in TestFlight, Borderless, Kinetics), Coming soon (reading for kids, nature tracker, recipes; unnamed).
+- The promise: free, no personal details asked for and no data sold (Conspectus and Kinetics do send sensor data like location and heart rate, by design, only to the project using them; never claim "no data collected"), no tracking, no AI, no ads, no in-app purchases.
+- App cards are static HTML (no JS needed). Linked from the main page top bar, hero nav and footer. Use absolute paths on this page.
+
 ## Contact form
 - The form POSTs JSON to `/api/contact` (Azure Functions, Node 20, code in `api/`), which emails hello@cyclebyte.dev via Resend.
 - Azure app settings: RESEND_API_KEY (required), CONTACT_TO, CONTACT_FROM (optional). cyclebyte.dev must be verified in Resend.
