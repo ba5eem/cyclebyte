@@ -52,6 +52,11 @@ Show only hello@cyclebyte.dev on public sites. support@ and admin@ are for refer
 - Copy on this page uses "the engineer", not "I" (owner's choice for this page only).
 - The swimlane diagram is static HTML generated as grid items; the sample audit issue list is labelled SAMPLE. Linked from the main page top bar, hero nav, Process box and footer, and from the Community page.
 
+## Engineering research (site/engineering/research/index.html, served at /engineering/research/)
+- "The research behind the method": 10 papers grouped by 7 principles (model diversity, independent verification, human oversight, specification first, feedback loops, security & architecture, counter-evidence), mapped to the 14 steps. Linked from the Engineering hero, top bar, #research section and footer.
+- Data lives in tools/research/papers.mjs (PAPERS, GROUPS, STEPS, KEY). After editing, run `node tools/research/build.mjs`; it rewrites only the `<!-- gen:NAME -->` regions in the research page and the #research tiles on /engineering. Pages stay static HTML.
+- Summaries and figures come from each paper's abstract; keep the authors' qualifications and the counter-evidence section. Never add a paper, number or claim that isn't in the source. Same voice as /engineering ("the engineer").
+
 ## Contact form
 - The form POSTs JSON to `/api/contact` (Azure Functions, Node 20, code in `api/`), which emails hello@cyclebyte.dev via Resend.
 - Azure app settings: RESEND_API_KEY (required), CONTACT_TO, CONTACT_FROM (optional). cyclebyte.dev must be verified in Resend.

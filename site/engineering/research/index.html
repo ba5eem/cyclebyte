@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The research behind the method — Cyclebyte Engineering</title>
+<meta name="description" content="Ten studies on cross-model review, human oversight, specification before code, feedback loops and security audits, and how each one shapes the Cyclebyte engineering cycle. Counter-evidence included.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('cb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--blue-t:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--fg:#111216;--soft:#5f6066;--line:#e3e1da;--field:#a9a7a0;--acc:#ff7759;--acc-t:#c4442a;--card:#fff;--focus:#1e2ad1;--wl:rgba(255,255,255,.22);--ws:rgba(255,255,255,.78);color-scheme:light}
+[data-theme=dark]{--paper:#0e0f12;--ink:#1b1c22;--fg:#ececef;--soft:#a3a4ac;--line:#2a2b31;--field:#5a5b63;--card:#16171c;--acc-t:#ff7759;--blue-t:#9aa2ff;--focus:#9aa2ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--fg);overflow-x:clip;transition:background .3s,color .3s}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.on-blue :focus-visible,.on-ink :focus-visible,footer :focus-visible{outline-color:#fff}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+main:focus{outline:none}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.04}
+h3{letter-spacing:-.02em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:600 15px "Geist";text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.d{background:var(--ink);color:#fff}[data-theme=dark] .btn.d{background:#fff;color:#111216}
+.btn.b{background:var(--blue);color:#fff}
+.btn.l{border-color:var(--field);color:var(--fg);background:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:root{--eng:#1e2ad1;--gpt:#0b7d61;--cla:#b8532e;--gem:#6243d6;--gh:#57606a}
+[data-theme=dark]{--eng:#9aa2ff;--gpt:#3fc79f;--cla:#ec8d66;--gem:#a593ff;--gh:#a3acb6}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.brand i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:var(--acc);flex:none}
+.brand span{font-weight:500;color:var(--acc-t)}
+.nav{display:flex;gap:2px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft);padding:10px 11px;border-radius:8px}
+.nav a:hover{color:var(--fg)}
+.home{font-size:14px;color:var(--soft);text-decoration:none;padding:10px 6px;white-space:nowrap}.home:hover{color:var(--fg)}
+.tt{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.tt svg{width:18px;height:18px}.tt .sun{display:none}[data-theme=dark] .tt .sun{display:block}[data-theme=dark] .tt .moon{display:none}
+@media(max-width:980px){.nav{display:none}.top .tt{margin-left:auto}}
+@media(max-width:560px){.top .btn{display:none}.home{display:none}}
+@media(max-width:1080px){.nav{display:none}.top .tt{margin-left:auto}}
+.c-eng{--c:var(--eng)}.c-gpt{--c:var(--gpt)}.c-cla{--c:var(--cla)}.c-gem{--c:var(--gem)}.c-gh{--c:var(--gh)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{color:var(--soft);font-size:18px;max-width:34em}
+@media(max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.label{display:block;color:var(--soft);margin-bottom:12px}
+
+/* philosophy */
+.on-ink{background:var(--ink);color:#fff}
+[data-theme=dark] .on-ink{background:#16171c;border-block:1px solid var(--line)}
+.on-ink .label{color:rgba(255,255,255,.6)}
+footer.site{background:var(--ink);color:#cfd0d6;padding:40px 0}
+[data-theme=dark] footer.site{background:#08090b}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:15px}
+footer.site a{color:#cfd0d6;text-decoration:none;display:inline-block;padding:10px 0}footer.site a:hover{color:#fff}
+footer.site a.brand{color:#fff;display:flex}footer.site .brand span{color:var(--acc)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+/* page */
+.hero{padding:clamp(44px,7vw,96px) 0 clamp(40px,6vw,72px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,80px);align-items:end}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.crumb{display:inline-flex;gap:8px;color:var(--soft);margin-bottom:18px;text-decoration:none}.crumb:hover{color:var(--fg)}
+.hero h1{font-size:clamp(42px,5.8vw,80px);line-height:1;letter-spacing:-.045em;margin-bottom:26px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue-t)}
+.intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--soft);max-width:35em;text-wrap:pretty}
+.intro+.intro{margin-top:14px}
+.intro b{color:var(--fg);font-weight:600}
+.howto{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:22px 24px}
+.howto b{display:block;font-size:17px;letter-spacing:-.02em;margin-bottom:10px}
+.howto ul{margin:0;padding:0;list-style:none;display:grid;gap:9px;font-size:15px;color:var(--soft);line-height:1.45}
+.howto li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}
+.howto li::before{content:"";width:8px;height:8px;margin-top:6px;border-radius:2px;background:var(--fg);opacity:.75}
+.howto li.c::before{background:var(--acc)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;color:var(--soft)}
+.facts span{display:inline-flex;gap:6px;align-items:baseline}.facts b{color:var(--fg);font-weight:600}
+
+/* key findings */
+.keys{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:16px;overflow:hidden}
+@media(max-width:1080px){.keys{grid-template-columns:repeat(2,minmax(0,1fr))}.keys li:last-child{grid-column:1/-1}}
+@media(max-width:560px){.keys{grid-template-columns:minmax(0,1fr)}}
+.keys li{background:var(--ink)}[data-theme=dark] .keys li{background:#16171c}
+.keys a{display:flex;flex-direction:column;gap:10px;height:100%;padding:24px 22px;text-decoration:none;color:#fff;transition:background .2s}
+.keys a:hover{background:rgba(255,255,255,.05)}
+.keys b{font-size:clamp(28px,2.6vw,36px);letter-spacing:-.04em;line-height:1.05;font-weight:600}
+.keys span{color:rgba(255,255,255,.78);font-size:15px;line-height:1.45}
+.keys .src{margin-top:auto;padding-top:6px;font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.4}
+.keys li.counter b{color:var(--acc)}
+.keys li.counter .src::before{content:"Counter-evidence · ";color:var(--acc)}
+
+/* principle map */
+.pmap{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:1000px){.pmap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pmap{grid-template-columns:minmax(0,1fr)}}
+.pm a{display:flex;flex-direction:column;gap:8px;height:100%;padding:20px 20px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:border-color .2s,transform .2s}
+.pm a:hover{border-color:var(--fg);transform:translateY(-2px)}
+.pm .mono{color:var(--acc-t)}
+.pm b{font-size:19px;letter-spacing:-.02em;line-height:1.2}
+.pm .pp{color:var(--soft);font-size:14.5px;line-height:1.45}
+.pm .refs{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
+.pm .refs i{font:500 11.5px "Geist Mono";font-style:normal;padding:2px 7px;border-radius:99px;background:var(--fg);color:var(--paper)}
+.pm .refs i.al{background:none;color:var(--soft);border:1px solid var(--line)}
+@media(min-width:1001px){.pm.counter{grid-column:span 2}}
+.pm.counter a{border:1.5px dashed var(--acc-t);background:color-mix(in srgb,var(--acc) 6%,var(--card))}
+.pm.counter .refs i:not(.al){background:var(--acc-t);color:#fff}
+.pmnote{margin-top:14px;color:var(--soft);font-size:14px;display:flex;gap:16px;flex-wrap:wrap}
+.pmnote i{display:inline-block;font:500 11px "Geist Mono";font-style:normal;padding:1px 6px;border-radius:99px;background:var(--fg);color:var(--paper);margin-right:4px}
+.pmnote i.al{background:none;color:var(--soft);border:1px solid var(--line)}
+
+/* research chips */
+.rc{display:inline-grid;place-items:center;min-width:36px;height:26px;padding:0 7px;border-radius:99px;font:500 12px "Geist Mono";text-decoration:none;color:var(--blue-t);border:1px solid color-mix(in srgb,var(--blue-t) 40%,transparent);background:color-mix(in srgb,var(--blue-t) 6%,transparent);transition:background .2s}
+.rc:hover{background:color-mix(in srgb,var(--blue-t) 16%,transparent)}
+.rc.ce{color:var(--acc-t);border-color:color-mix(in srgb,var(--acc-t) 50%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+
+/* cycle map */
+.cmap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,5vw,64px);align-items:start}
+@media(max-width:940px){.cmap{grid-template-columns:minmax(0,1fr)}}
+.cmap .copy p{color:var(--soft);font-size:17px;margin-top:14px;max-width:30em}
+.cmap .copy p b{color:var(--fg)}
+.owner{margin-top:22px;border:1.5px solid var(--eng);border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--eng) 5%,var(--card));font-size:15.5px;color:var(--soft)}
+.owner b{display:block;color:var(--fg);font-size:16.5px;margin-bottom:4px}
+.cyc{list-style:none;margin:0;padding:0}
+.cs{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.cs:target{background:color-mix(in srgb,var(--blue-t) 8%,transparent);border-radius:10px}
+.cs .n{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 13px "Geist Mono"}
+[data-theme=dark] .cs .n{color:#0e0f12}
+.cs.c-eng .n{background:var(--paper);color:var(--fg);border:2.5px solid var(--eng)}
+.cs b{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3}
+.cs div .mono{font-size:12px;color:var(--c)}
+.cs.c-eng div .mono{color:var(--soft)}
+.cs .refs{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end}
+.cs .none{font-size:11.5px;color:var(--soft)}
+@media(max-width:560px){.cs{grid-template-columns:34px minmax(0,1fr)}.cs .n{width:30px;height:30px;font-size:12px}.cs .refs{grid-column:2;justify-content:flex-start}}
+.cloop{border:1.5px dashed var(--field);border-radius:16px;padding:4px 14px 0;margin:14px -15px}
+.cfin{border-radius:16px;padding:4px 14px 0;margin:14px -14px 0;background:color-mix(in srgb,var(--gpt) 7%,transparent)}
+.cloop .cs:last-child,.cfin .cs:last-child{border-bottom:0}
+.cl{display:flex;align-items:center;gap:8px;padding:12px 0 4px;color:var(--soft);font-size:12px}
+.cl svg{width:16px;height:16px;color:var(--acc-t)}
+.cfin .cl{color:var(--gpt)}
+
+/* groups */
+.grp{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:20px clamp(28px,4vw,56px);padding:clamp(40px,5vw,64px) 0;border-top:1px solid var(--fg);scroll-margin-top:80px}
+@media(max-width:940px){.grp{grid-template-columns:minmax(0,1fr)}}
+.gh{align-self:start;position:sticky;top:96px}
+@media(max-width:940px){.gh{position:static}}
+.gno{display:block;color:var(--acc-t);font-size:14px;margin-bottom:8px}
+.gh h3{font-size:clamp(24px,2.5vw,32px);letter-spacing:-.035em;line-height:1.1}
+.gh p{color:var(--soft);font-size:16px;margin-top:12px;max-width:26em}
+.gh .gst,.gh .gal{font-size:12.5px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.gh .gst a{text-decoration:none;color:var(--fg);border-bottom:1px solid var(--field);padding:2px 1px}
+.gh .gst a:hover{border-color:var(--fg)}
+.cards{display:grid;gap:16px}
+.paper{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;scroll-margin-top:96px}
+.paper:target{outline:2px solid var(--blue-t);outline-offset:2px}
+@media(max-width:1180px){.paper{grid-template-columns:minmax(0,1fr)}}
+.pa{padding:24px 24px 22px;display:flex;flex-direction:column}
+.pb{padding:24px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--line) 22%,transparent);display:flex;flex-direction:column;gap:18px}
+@media(max-width:1180px){.pb{border-left:0;border-top:1px solid var(--line)}}
+@media(max-width:560px){.pa,.pb{padding:20px 18px}}
+.meta{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--soft);font-size:12px}
+.venue{color:var(--soft);font-size:12px;margin:3px 0 12px}
+.rc.all{color:var(--soft);border-color:var(--line);background:none}
+.meta span+span::before{content:"·";margin-right:12px;color:var(--field)}
+.meta .rid{color:var(--blue-t);font-weight:600}
+.meta .rid+span::before{display:none}
+.paper h4{font-size:clamp(19px,1.6vw,22px);letter-spacing:-.025em;line-height:1.22;font-weight:600;text-wrap:balance}
+.paper h4 a{text-decoration:none}.paper h4 a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.by{margin-top:8px;color:var(--soft);font-size:14px}
+.find{margin-top:14px;font-size:15.5px;line-height:1.6}
+.find em{font-style:italic}
+.read{margin-top:auto;padding-top:18px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;text-decoration:none;color:var(--blue-t);align-self:flex-start;min-height:44px}
+.read .mono{font-size:12px;color:var(--soft);font-weight:400}
+.read svg{width:16px;height:16px}
+.read:hover{text-decoration:underline;text-underline-offset:3px}
+.nums{margin:0;display:grid;gap:14px}
+.nums div{display:grid;gap:2px}
+.nums dt{font-size:clamp(24px,2.2vw,30px);font-weight:600;letter-spacing:-.04em;line-height:1.1}
+.nums dt s{text-decoration:none;color:var(--soft);font-size:.62em;letter-spacing:-.02em;font-weight:500}
+.nums .q dt{font-size:20px;letter-spacing:-.02em}
+.nums dd{margin:0;color:var(--soft);font-size:14px;line-height:1.45}
+.why,.lim{font-size:14.5px;line-height:1.55}
+.why b,.lim b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:5px}
+.why{border-left:2px solid var(--eng);padding-left:12px}
+.why b{color:var(--eng)}
+.why .st{display:flex;flex-wrap:wrap;gap:4px 8px;margin-top:8px;font-size:12px;color:var(--soft)}
+.why .st a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--field)}.why .st a:hover{border-color:var(--fg)}
+.lim{color:var(--soft);border-left:2px solid var(--field);padding-left:12px}
+.lim b{color:var(--soft)}
+
+/* counter-evidence */
+.grp.counter{border-top:2px solid var(--acc-t)}
+.grp.counter .gno{color:var(--acc-t)}
+.paper.counter{border:1.5px solid color-mix(in srgb,var(--acc-t) 55%,transparent)}
+.paper.counter .rid{color:var(--acc-t)}
+.paper.counter .why{border-left-color:var(--acc-t)}.paper.counter .why b{color:var(--acc-t)}
+.caveats{border:1.5px dashed color-mix(in srgb,var(--acc-t) 55%,transparent);border-radius:16px;padding:20px 22px}
+.caveats>b{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--acc-t);margin-bottom:12px}
+.caveats ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.caveats li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;font-size:15px;color:var(--soft)}
+.caveats li b{color:var(--fg);font-weight:600}
+
+/* closing */
+.on-blue{background:var(--blue);color:#fff}
+.close{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:end}
+@media(max-width:860px){.close{grid-template-columns:minmax(0,1fr)}}
+.close p{color:var(--ws);font-size:18px;max-width:34em}
+.close p+p{margin-top:14px}
+.close p b{color:#fff}
+
+/* references */
+.refl{list-style:none;margin:0;padding:0;border-top:1px solid var(--fg)}
+.refl li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--soft)}
+.refl li .mono{color:var(--blue-t);padding-top:2px}
+.refl a{color:var(--fg);text-underline-offset:3px;text-decoration-thickness:1px}
+.fine2{margin-top:22px;color:var(--soft);font-size:14px;max-width:62em}
+.fine2+.fine2{margin-top:8px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="/engineering" aria-label="Cyclebyte Engineering"><i></i>Cyclebyte <span>Engineering</span></a>
+<a class="home" href="/engineering">← The cycle</a>
+<nav class="nav" aria-label="Page"><a href="#findings">Key findings</a><a href="#principles">Principles</a><a href="#cycle">In the cycle</a><a href="#research">Research</a><a href="#counter">Counter-evidence</a></nav>
+<button class="tt" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="btn d" href="/#contact" style="min-height:44px;padding:0 16px;font-size:14.5px">Start a project</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<a class="crumb mono" href="/engineering">Engineering <span aria-hidden="true">/</span> Research</a>
+<h1>The research behind <em>the method.</em></h1>
+<p class="intro">The Cyclebyte cycle rests on a handful of claims: that a second, different model catches what the first one misses, that a person should decide every finding, that a plan should come before code, and that the whole system needs its own security audit. <b>These are the studies behind those claims</b>, what they measured, and where they stop.</p>
+<p class="intro">Including one that pushes back: more verification is not automatically better software.</p>
+<p class="facts mono"><span><b><!-- gen:count -->
+10
+<!-- /gen:count --></b> papers</span><span><b>2024–2026</b></span><span><b>7</b> principles</span><span><b>14</b> steps mapped</span></p>
+</div>
+<aside class="howto" aria-labelledby="howto-t">
+<b id="howto-t">How to read this page</b>
+<ul>
+<li>Each study is summarised from its published abstract. The numbers are the authors' own.</li>
+<li>Most were run on benchmarks or open-source repositories, not on client projects. Each card says what that means.</li>
+<li>Several are preprints that have not yet been peer reviewed. Each card shows its venue and type.</li>
+<li class="c">Counter-evidence and the supportive papers' own caveats have their own section.</li>
+</ul>
+</aside>
+</div>
+</section>
+
+<section class="sec on-ink" id="findings" aria-labelledby="keys-title" style="padding-block:clamp(48px,7vw,88px)">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">Key findings</span><h2 id="keys-title">Five numbers worth knowing.</h2></div><p style="color:rgba(255,255,255,.74)">Four that support the method and one that tempers it. Select one to read the study.</p></div>
+<ol class="keys">
+<!-- gen:keys -->
+<li><a href="#r1"><b>56.7% vs 42.7%</b><span>of planted errors found when one of two reviews comes from a different model, against two reviews by the same model</span><span class="src mono">R1 · When Does a Second Model Help?, 2026</span></a></li>
+<li><a href="#r2"><b>27.3% → 34.3%</b><span>real GitHub issues resolved: the best single agent vs. a committee of different agents</span><span class="src mono">R2 · Diversity Empowers Intelligence, 2024</span></a></li>
+<li><a href="#r8"><b>+6.9 to +21.3%</b><span>test pass rate when a specification is written before any code</span><span class="src mono">R8 · SpecFirst, 2026</span></a></li>
+<li><a href="#r3"><b>&gt;50%</b><span>of the AI review suggestions developers did not adopt were incorrect or fixed another way</span><span class="src mono">R3 · Human-AI Synergy in Agentic Code Review, 2026</span></a></li>
+<li class="counter"><a href="#r10"><b>6.05×</b><span>the tokens for the heaviest verification workflow, with no significant gain in correctness</span><span class="src mono">R10 · From Generation to Verification, 2026</span></a></li>
+<!-- /gen:keys -->
+</ol>
+</div>
+</section>
+
+<section class="sec" id="principles" aria-labelledby="pm-title">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">Principles</span><h2 id="pm-title">Seven principles,<br>ten papers.</h2></div><p>The research is grouped by the engineering principle it informs. Each principle maps to specific steps in the cycle, and one group is set aside for the evidence that cuts the other way.</p></div>
+<ol class="pmap">
+<!-- gen:map -->
+<li class="pm"><a href="#diversity">
+<span class="mono">01</span>
+<b>Model diversity</b>
+<span class="pp">Different models have different strengths. Give each one the job it does best, rather than one model doing everything.</span>
+<span class="refs"><i>R2</i><i>R4</i><i class="al">R1</i></span>
+</a></li>
+<li class="pm"><a href="#verification">
+<span class="mono">02</span>
+<b>Independent verification</b>
+<span class="pp">The model that wrote the work is never the only one checking it, and a different model finds different errors.</span>
+<span class="refs"><i>R1</i><i class="al">R5</i><i class="al">R4</i></span>
+</a></li>
+<li class="pm"><a href="#oversight">
+<span class="mono">03</span>
+<b>Human oversight</b>
+<span class="pp">AI findings are inputs, not orders. A person decides every one, and writes the decision down.</span>
+<span class="refs"><i>R3</i><i>R6</i><i class="al">R9</i></span>
+</a></li>
+<li class="pm"><a href="#specification">
+<span class="mono">04</span>
+<b>Specification first</b>
+<span class="pp">Understand the problem and write down what to build before writing code.</span>
+<span class="refs"><i>R8</i><i>R7</i></span>
+</a></li>
+<li class="pm"><a href="#feedback">
+<span class="mono">05</span>
+<b>Feedback loops</b>
+<span class="pp">Build in milestones, test every change, and fix against concrete feedback rather than a model's own opinion of its work.</span>
+<span class="refs"><i>R5</i><i class="al">R8</i><i class="al">R10</i></span>
+</a></li>
+<li class="pm"><a href="#security">
+<span class="mono">06</span>
+<b>Security &amp; architecture</b>
+<span class="pp">Per-change review is not a system review. Audit the whole application for architecture, security and data handling before calling it done.</span>
+<span class="refs"><i>R9</i><i class="al">R4</i></span>
+</a></li>
+<li class="pm counter"><a href="#counter">
+<span class="mono">07</span>
+<b>Counter-evidence</b>
+<span class="pp">Where the evidence is weak, mixed or against the method, and what that changes.</span>
+<span class="refs"><i>R10</i><i class="al">R1</i><i class="al">R3</i></span>
+</a></li>
+<!-- /gen:map -->
+</ol>
+<p class="pmnote mono"><span><i>R1</i>main evidence</span><span><i class="al">R1</i>also relevant</span></p>
+</div>
+</section>
+
+<section class="sec" id="cycle" aria-labelledby="cm-title" style="background:var(--card);border-block:1px solid var(--line)">
+<div class="wrap cmap">
+<div class="copy">
+<span class="label mono">In the cycle</span>
+<h2 id="cm-title">Where each study shows up.</h2>
+<p>The same fourteen steps as on the <a href="/engineering#cycle">Engineering page</a>, with the research that informs each one. Select a reference to jump to the study.</p>
+<p>Two audits and a human review after <b>every</b> milestone. One whole-system audit near the end. Nothing advances until the engineer has decided every finding.</p>
+<div class="owner"><b>The engineer stays the product owner.</b>The research informs how the cycle is designed. It doesn't make the decisions: the engineer sets the direction, defines the milestones, weighs every finding and decides what ships.</div>
+</div>
+<div>
+<!-- gen:cycle -->
+<ol class="cyc">
+<li class="cs c-eng" id="s01"><span class="n">01</span><div><b>Shares the idea</b><span class="mono">Engineer</span></div><span class="refs"><span class="none mono">Engineer's call</span></span></li>
+<li class="cs c-gpt" id="s02"><span class="n">02</span><div><b>Refines the idea into a clear prompt and requirements</b><span class="mono">ChatGPT · high</span></div><span class="refs"><a class="rc" href="#r7" title="Requirements Engineering with Generative AI: A Systematic Literature Review of Using AI Agents for Requirements Engineering Automation (2026)">R7</a><a class="rc" href="#r8" title="SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch (2026)">R8</a><a class="rc" href="#r2" title="Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents (2024)">R2</a></span></li>
+<li class="cs c-cla" id="s03"><span class="n">03</span><div><b>Deep research and a plan</b><span class="mono">Claude Duet</span></div><span class="refs"><a class="rc" href="#r7" title="Requirements Engineering with Generative AI: A Systematic Literature Review of Using AI Agents for Requirements Engineering Automation (2026)">R7</a><a class="rc" href="#r8" title="SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch (2026)">R8</a><a class="rc" href="#r2" title="Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents (2024)">R2</a></span></li>
+<li class="cs c-eng" id="s04"><span class="n">04</span><div><b>Reviews the research and debates the approach</b><span class="mono">Engineer + ChatGPT · medium</span></div><span class="refs"><a class="rc" href="#r7" title="Requirements Engineering with Generative AI: A Systematic Literature Review of Using AI Agents for Requirements Engineering Automation (2026)">R7</a><a class="rc" href="#r8" title="SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch (2026)">R8</a><a class="rc" href="#r3" title="Human-AI Synergy in Agentic Code Review (2026)">R3</a></span></li>
+</ol>
+<div class="cloop"><p class="cl mono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg>Steps 05–11 repeat for every milestone</p>
+<ol class="cyc" start="5">
+<li class="cs c-cla" id="s05"><span class="n">05</span><div><b>Builds one milestone, tested in CI</b><span class="mono">Claude Code</span></div><span class="refs"><a class="rc" href="#r8" title="SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch (2026)">R8</a><a class="rc" href="#r5" title="Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis (2026)">R5</a><a class="rc" href="#r9" title="Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub (2026)">R9</a><a class="rc" href="#r2" title="Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents (2024)">R2</a></span></li>
+<li class="cs c-gem" id="s06"><span class="n">06</span><div><b>First independent audit</b><span class="mono">Gemini · medium</span></div><span class="refs"><a class="rc" href="#r1" title="When Does a Second Model Help? Cross-Model Review in LLM Verification (2026)">R1</a><a class="rc" href="#r2" title="Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents (2024)">R2</a><a class="rc" href="#r4" title="CodeAgent: Autonomous Communicative Agents for Code Review (2024)">R4</a></span></li>
+<li class="cs c-eng" id="s07"><span class="n">07</span><div><b>Reviews findings, comments on GitHub issues</b><span class="mono">Engineer</span></div><span class="refs"><a class="rc" href="#r3" title="Human-AI Synergy in Agentic Code Review (2026)">R3</a><a class="rc" href="#r6" title="Does Working with AI Agents Change How Developers Code, Test, and Review? (2026)">R6</a></span></li>
+<li class="cs c-gpt" id="s08"><span class="n">08</span><div><b>Second independent audit</b><span class="mono">ChatGPT · high</span></div><span class="refs"><a class="rc" href="#r1" title="When Does a Second Model Help? Cross-Model Review in LLM Verification (2026)">R1</a><a class="rc" href="#r2" title="Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents (2024)">R2</a><a class="rc" href="#r4" title="CodeAgent: Autonomous Communicative Agents for Code Review (2024)">R4</a></span></li>
+<li class="cs c-eng" id="s09"><span class="n">09</span><div><b>Reviews findings and comments</b><span class="mono">Engineer</span></div><span class="refs"><a class="rc" href="#r3" title="Human-AI Synergy in Agentic Code Review (2026)">R3</a><a class="rc" href="#r6" title="Does Working with AI Agents Change How Developers Code, Test, and Review? (2026)">R6</a></span></li>
+<li class="cs c-cla" id="s10"><span class="n">10</span><div><b>Resolves accepted issues</b><span class="mono">Claude Code</span></div><span class="refs"><a class="rc" href="#r5" title="Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis (2026)">R5</a><a class="rc ce" href="#r10" title="From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering (2026)">R10</a></span></li>
+<li class="cs c-cla" id="s11"><span class="n">11</span><div><b>Moves to the next milestone</b><span class="mono">Claude Code</span></div><span class="refs"><a class="rc ce" href="#r10" title="From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering (2026)">R10</a></span></li>
+</ol></div>
+<div class="cfin"><p class="cl mono">Once, near the end</p>
+<ol class="cyc" start="12">
+<li class="cs c-gpt" id="s12"><span class="n">12</span><div><b>Architecture, security and system audit</b><span class="mono">ChatGPT · Ultra</span></div><span class="refs"><a class="rc" href="#r9" title="Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub (2026)">R9</a><a class="rc" href="#r1" title="When Does a Second Model Help? Cross-Model Review in LLM Verification (2026)">R1</a><a class="rc" href="#r4" title="CodeAgent: Autonomous Communicative Agents for Code Review (2024)">R4</a></span></li>
+<li class="cs c-eng" id="s13"><span class="n">13</span><div><b>Reviews findings and gives direction</b><span class="mono">Engineer</span></div><span class="refs"><a class="rc" href="#r3" title="Human-AI Synergy in Agentic Code Review (2026)">R3</a><a class="rc" href="#r6" title="Does Working with AI Agents Change How Developers Code, Test, and Review? (2026)">R6</a><a class="rc" href="#r9" title="Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub (2026)">R9</a></span></li>
+<li class="cs c-cla" id="s14"><span class="n">14</span><div><b>Resolves accepted findings, final verification</b><span class="mono">Claude Code</span></div><span class="refs"><a class="rc" href="#r5" title="Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis (2026)">R5</a><a class="rc ce" href="#r10" title="From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering (2026)">R10</a></span></li>
+</ol></div>
+<!-- /gen:cycle -->
+</div>
+</div>
+</section>
+
+<section class="sec" id="research" aria-labelledby="rs-title">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">The research</span><h2 id="rs-title">By principle.</h2></div><p>For each study: what it found, the figures that matter, how it shows up in the cycle, and the limits the authors and the engineer would want you to know.</p></div>
+<!-- gen:groups -->
+<section class="grp" id="diversity" aria-labelledby="diversity-t">
+<header class="gh">
+<span class="gno mono">01</span>
+<h3 id="diversity-t">Model diversity and specialized intelligence</h3>
+<p>Different models have different strengths. Give each one the job it does best, rather than one model doing everything.</p>
+<p class="mono gst">Informs steps <a href="#s02">02</a><a href="#s03">03</a><a href="#s05">05</a><a href="#s06">06</a><a href="#s08">08</a><a href="#s12">12</a></p>
+<p class="mono gal">See also <a class="rc" href="#r1" title="When Does a Second Model Help? Cross-Model Review in LLM Verification (2026)">R1</a></p>
+</header>
+<div class="cards">
+<article class="paper" id="r2" aria-labelledby="r2-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R2</span><span>Preprint</span><span>2024</span></p>
+<p class="venue mono">arXiv</p>
+<h4 id="r2-t"><a href="https://arxiv.org/abs/2408.07060" rel="noopener">Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents</a></h4>
+<p class="by" title="Kexun Zhang, Weiran Yao, Zuxin Liu, Yihao Feng, Zhiwei Liu, Rithesh Murthy, Tian Lan, Lei Li, Renze Lou, Jiacheng Xu, Bo Pang, Yingbo Zhou, Shelby Heinecke, Silvio Savarese, Huan Wang, Caiming Xiong">Kexun Zhang, Weiran Yao, Zuxin Liu and 13 others</p>
+<p class="find">Software engineering agents have uneven strengths: each excels at some tasks and underperforms at others. DEI, a meta-module that sits on top of existing agent frameworks and manages a committee of them, resolved more real GitHub issues than the best agent in the committee did alone.</p>
+<a class="read" href="https://arxiv.org/abs/2408.07060" rel="noopener">Read the paper<span class="mono">arxiv.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>27.3% → 34.3%</dt><dd>SWE-Bench Lite resolve rate: best single open-source agent vs. the DEI committee (a 25% improvement)</dd></div><div><dt>55%</dt><dd>resolve rate of the best-performing group, the top ranking on SWE-Bench Lite at the time</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>The cycle does not ask one model to do everything. Each model has the job it is strongest at in this workflow: ChatGPT refines and argues, Claude researches and builds, Gemini and ChatGPT audit. Their outputs are combined by a person rather than a meta-module.</p><p class="st mono">Steps <a href="#s02">02</a><a href="#s03">03</a><a href="#s05">05</a><a href="#s06">06</a><a href="#s08">08</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Measured on SWE-Bench Lite, a benchmark of issue fixes in Python repositories, with 2024-era agents. The committee chooses among candidate patches from different agents; that is related to, but not the same as, giving models different roles in one project.</p></div>
+</div>
+</article>
+<article class="paper" id="r4" aria-labelledby="r4-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R4</span><span>Conference paper</span><span>2024</span></p>
+<p class="venue mono">EMNLP 2024 (main conference)</p>
+<h4 id="r4-t"><a href="https://aclanthology.org/2024.emnlp-main.632/" rel="noopener">CodeAgent: Autonomous Communicative Agents for Code Review</a></h4>
+<p class="by" title="Xunzhu Tang, Kisub Kim, Yewei Song, Cedric Lothritz, Bei Li, Saad Ezzini, Haoye Tian, Jacques Klein, Tegawendé F. Bissyandé">Xunzhu Tang, Kisub Kim, Yewei Song and 6 others</p>
+<p class="find">Single input-output models struggle to emulate the collaborative nature of code review. CodeAgent splits review across several communicating LLM agents, with a supervisory agent (QA-Checker) that keeps every contribution on the original review question. Evaluated on four review tasks: commit-message consistency, detecting introduced vulnerabilities, style adherence and suggesting revisions. The authors report a new state of the art in code review automation.</p>
+<a class="read" href="https://aclanthology.org/2024.emnlp-main.632/" rel="noopener">Read the paper<span class="mono">aclanthology.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>4</dt><dd>review tasks evaluated, including detecting introduced vulnerabilities</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Structured roles plus a supervisor that keeps review on question. In the cycle, audits are scoped to one milestone at a time, and the engineer plays the supervising role: deciding which findings answer the milestone's goals and which are noise.</p><p class="st mono">Steps <a href="#s06">06</a><a href="#s08">08</a><a href="#s12">12</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Task-level metrics are in the paper rather than the abstract, so none are quoted here. Results are on the authors' benchmark tasks, with 2024-era models.</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp" id="verification" aria-labelledby="verification-t">
+<header class="gh">
+<span class="gno mono">02</span>
+<h3 id="verification-t">Independent verification</h3>
+<p>The model that wrote the work is never the only one checking it, and a different model finds different errors.</p>
+<p class="mono gst">Informs steps <a href="#s06">06</a><a href="#s08">08</a><a href="#s12">12</a></p>
+<p class="mono gal">See also <a class="rc" href="#r5" title="Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis (2026)">R5</a><a class="rc" href="#r4" title="CodeAgent: Autonomous Communicative Agents for Code Review (2024)">R4</a></p>
+</header>
+<div class="cards">
+<article class="paper" id="r1" aria-labelledby="r1-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R1</span><span>Preprint</span><span>2026</span></p>
+<p class="venue mono">arXiv</p>
+<h4 id="r1-t"><a href="https://arxiv.org/abs/2610.01471" rel="noopener">When Does a Second Model Help? Cross-Model Review in LLM Verification</a></h4>
+<p class="by" title="Tae-Eun Song">Tae-Eun Song</p>
+<p class="find">A controlled experiment on whether a review by a <em>different</em> model adds anything over a fresh review by the same one. Thirty artifacts were seeded with 150 known errors and put through 900 review sessions, using three reviewer models from two developers. With two review calls available, pairing a same-model review with a cross-model review found more of the planted errors than two same-model reviews. The two kinds of reviewer found partly different errors.</p>
+<a class="read" href="https://arxiv.org/abs/2610.01471" rel="noopener">Read the paper<span class="mono">arxiv.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>56.7% <s>vs 42.7%</s></dt><dd>of planted errors found: same-model + cross-model review vs. two same-model reviews (Holm-adjusted p = .006)</dd></div><div><dt>41.2%</dt><dd>overlap (Jaccard) between the errors each kind of reviewer found</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>This is the closest test of the rule at the top of the Engineering page. Gemini and ChatGPT audit each milestone in separate passes, after Claude has built and tested it. The study also shows the second reviewer has to be capable: a lightweight cross-model reviewer did no better than same-model review, which is why audits run on each provider's latest model at a set reasoning level.</p><p class="st mono">Steps <a href="#s06">06</a><a href="#s08">08</a><a href="#s12">12</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>A single-author preprint, not yet peer reviewed. A top-tier cross-model reviewer alone was not significantly different in F1 from a fresh same-model session, and the authors stress this does not establish equivalence either way. The mixed pair did not beat two reviews by the top-tier cross-model reviewer, so model difference and reviewer capability are not separated.</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp" id="oversight" aria-labelledby="oversight-t">
+<header class="gh">
+<span class="gno mono">03</span>
+<h3 id="oversight-t">Human oversight and judgment</h3>
+<p>AI findings are inputs, not orders. A person decides every one, and writes the decision down.</p>
+<p class="mono gst">Informs steps <a href="#s04">04</a><a href="#s07">07</a><a href="#s09">09</a><a href="#s13">13</a></p>
+<p class="mono gal">See also <a class="rc" href="#r9" title="Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub (2026)">R9</a></p>
+</header>
+<div class="cards">
+<article class="paper" id="r3" aria-labelledby="r3-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R3</span><span>Preprint</span><span>2026</span></p>
+<p class="venue mono">arXiv</p>
+<h4 id="r3-t"><a href="https://arxiv.org/abs/2603.15911" rel="noopener">Human-AI Synergy in Agentic Code Review</a></h4>
+<p class="by" title="Suzhen Zhong, Shayan Noei, Ying Zou, Bram Adams">Suzhen Zhong, Shayan Noei, Ying Zou, Bram Adams</p>
+<p class="find">A large-scale study of code review conversations across 300 open-source GitHub projects, comparing feedback from human reviewers and AI agents. Humans gave feedback AI agents did not, on understanding, testing and knowledge transfer. AI agents' code suggestions were adopted at a significantly lower rate than humans', and when adopted they added more complexity and code.</p>
+<a class="read" href="https://arxiv.org/abs/2603.15911" rel="noopener">Read the paper<span class="mono">arxiv.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>278,790</dt><dd>code review conversations analysed, across 300 projects</dd></div><div><dt>&gt;50%</dt><dd>of unadopted AI-agent suggestions were incorrect or addressed by a different fix</dd></div><div><dt>+11.8%</dt><dd>more review rounds when humans review AI-generated code than human-written code</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Audit findings in the cycle are filed as GitHub issues, and each one gets a human decision before Claude touches it: accept, decline with a reason, or investigate. The authors' conclusion matches the design: AI scales defect screening, but human oversight remains critical for suggestion quality and context.</p><p class="st mono">Steps <a href="#s04">04</a><a href="#s07">07</a><a href="#s09">09</a><a href="#s13">13</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Observational data from open-source projects, not a controlled experiment. Adoption rate is a proxy for suggestion quality, and agents and practices change quickly.</p></div>
+</div>
+</article>
+<article class="paper" id="r6" aria-labelledby="r6-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R6</span><span>Conference paper</span><span>2026</span></p>
+<p class="venue mono">ESEM 2026 (LIPIcs, Dagstuhl)</p>
+<h4 id="r6-t"><a href="https://doi.org/10.4230/LIPIcs.ESEM.2026.67" rel="noopener">Does Working with AI Agents Change How Developers Code, Test, and Review?</a></h4>
+<p class="by" title="Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan">Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan</p>
+<p class="find">A longitudinal study, grounded in automation complacency theory, of 669 developers in 103 repositories before and after they adopted AI coding agents, with 228 control developers in a difference-in-differences design. Developers did not reduce their own effort: PR descriptions got much longer and testing discipline improved slightly on all three measures. Reviews became faster, less detailed and more permissive, but the same happened in control repositories.</p>
+<a class="read" href="https://doi.org/10.4230/LIPIcs.ESEM.2026.67" rel="noopener">Read the paper<span class="mono">doi.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>+76.8%</dt><dd>PR description length after agent adoption (r = 0.561), the one large effect</dd></div><div><dt>669</dt><dd>developers studied, with 228 controls</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Agents did not make developers lazier, but review across the ecosystem is getting faster and more permissive anyway. The cycle does not leave review to habit: human review is a fixed step after every audit (07, 09, 13), and every decision is written down in GitHub.</p><p class="st mono">Steps <a href="#s07">07</a><a href="#s09">09</a><a href="#s13">13</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Open-source repositories from one dataset (AIDev). The review decline is attributed to broader trends rather than agents, so it is a background risk, not an agent effect.</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp" id="specification" aria-labelledby="specification-t">
+<header class="gh">
+<span class="gno mono">04</span>
+<h3 id="specification-t">Research and specification before implementation</h3>
+<p>Understand the problem and write down what to build before writing code.</p>
+<p class="mono gst">Informs steps <a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a></p>
+
+</header>
+<div class="cards">
+<article class="paper" id="r8" aria-labelledby="r8-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R8</span><span>Preprint</span><span>2026</span></p>
+<p class="venue mono">arXiv</p>
+<h4 id="r8-t"><a href="https://arxiv.org/abs/2607.27167" rel="noopener">SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch</a></h4>
+<p class="by" title="Yihao Chen, Shi Chang, Feng Lin, Khaled Chawa, Boyuan Chen, Shaowei Wang, Ahmed E. Hassan">Yihao Chen, Shi Chang, Feng Lin and 4 others</p>
+<p class="find">Building a program from scratch is much harder for agents than working in an existing codebase. Agents that read, explore and write code in one pass probe too little, lose intent as context drifts and carry early misreadings into the final code. SpecFirst makes a dedicated agent write a structured behavioural specification first; a second agent then builds from it. Evaluated on all 200 ProgramBench instances with four models from two families, it beat the single-loop baseline every time.</p>
+<a class="read" href="https://arxiv.org/abs/2607.27167" rel="noopener">Read the paper<span class="mono">arxiv.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>+6.9 to +21.3%</dt><dd>test pass rate over the single-loop baseline, all statistically significant</dd></div><div><dt>+9.4 to +18.5%</dt><dd>behavioural exploration coverage</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Steps 02 to 04 produce a refined brief, research and a reviewed plan before step 05 writes code, and each milestone has written objectives and acceptance criteria. Like SpecFirst's specification, the plan is a stable reference for the builder and both auditors throughout.</p><p class="st mono">Steps <a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a><a href="#s05">05</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>A preprint. ProgramBench gives agents an executable binary to probe as a behavioural oracle; client projects have people, not binaries, as the source of truth.</p></div>
+</div>
+</article>
+<article class="paper" id="r7" aria-labelledby="r7-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R7</span><span>Systematic literature review</span><span>2026</span></p>
+<p class="venue mono">Automation (MDPI)</p>
+<h4 id="r7-t"><a href="https://www.mdpi.com/2673-4052/7/5/169" rel="noopener">Requirements Engineering with Generative AI: A Systematic Literature Review of Using AI Agents for Requirements Engineering Automation</a></h4>
+<p class="by" title="Niraali Deepak Bandi, Kadir Alpaslan Demir">Niraali Deepak Bandi, Kadir Alpaslan Demir</p>
+<p class="find">Requirements are the foundation of everything after them, and because they are written in natural language they have been hard to automate. LLM agents change that. The review covers agent-based requirements work across elicitation, analysis, specification, validation and tracing (the SWEBOK V4.0a activities) and maps the architectures and patterns in use. Hallucination, scalability and a lack of standardised evaluation remain open problems.</p>
+<a class="read" href="https://www.mdpi.com/2673-4052/7/5/169" rel="noopener">Read the paper<span class="mono">mdpi.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>50</dt><dd>studies reviewed</dd></div><div><dt>24</dt><dd>propose agent architectures for requirements work</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Supports using AI where the cycle uses it before any code: ChatGPT refining the idea into clear requirements (step 02) and Claude Duet researching and planning (03). The open problems are why the engineer reads the research and challenges the plan (04) before anything is built.</p><p class="st mono">Steps <a href="#s02">02</a><a href="#s03">03</a><a href="#s04">04</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>A literature review, so it describes the field rather than testing one method, and the field is young: most systems lack standardised evaluation.</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp" id="feedback" aria-labelledby="feedback-t">
+<header class="gh">
+<span class="gno mono">05</span>
+<h3 id="feedback-t">Iterative development and feedback loops</h3>
+<p>Build in milestones, test every change, and fix against concrete feedback rather than a model's own opinion of its work.</p>
+<p class="mono gst">Informs steps <a href="#s05">05</a><a href="#s10">10</a><a href="#s14">14</a></p>
+<p class="mono gal">See also <a class="rc" href="#r8" title="SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch (2026)">R8</a><a class="rc ce" href="#r10" title="From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering (2026)">R10</a></p>
+</header>
+<div class="cards">
+<article class="paper" id="r5" aria-labelledby="r5-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R5</span><span>Journal article</span><span>2026</span></p>
+<p class="venue mono">Discover Artificial Intelligence (Springer)</p>
+<h4 id="r5-t"><a href="https://link.springer.com/article/10.1007/s44163-026-01009-5" rel="noopener">Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis</a></h4>
+<p class="by" title="Greta Dolcetti, Vincenzo Arceri, Eleonora Iotti, Sergio Maffeis, Agostino Cortesi, Enea Zaffanella">Greta Dolcetti, Vincenzo Arceri, Eleonora Iotti and 3 others</p>
+<p class="find">Open-source LLMs generated C code for a set of programming tasks, which was checked with ground-truth tests and a static analysis tool. The models often produced incorrect code that could include safety issues, and performed very poorly when asked to detect those problems themselves. Given the failed tests or static-analysis reports as feedback, they showed a substantial ability to fix the code.</p>
+<a class="read" href="https://link.springer.com/article/10.1007/s44163-026-01009-5" rel="noopener">Read the paper<span class="mono">link.springer.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div class="q"><dt>Poor</dt><dd>at finding errors and vulnerabilities in code they generated</dd></div><div class="q"><dt>Substantial</dt><dd>ability to fix that code when handed failing tests or analysis reports</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Two parts of the cycle in one result. Models are weak judges of their own output, so a model never signs off its own milestone. And concrete feedback works: Claude Code fixes against unit and Playwright results from CI and against specific, filed issues, not against a general instruction to &quot;check your work&quot;.</p><p class="st mono">Steps <a href="#s05">05</a><a href="#s10">10</a><a href="#s14">14</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>General-purpose open-source models generating C, on programming tasks rather than full applications. The abstract describes results qualitatively; see the paper for figures.</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp" id="security" aria-labelledby="security-t">
+<header class="gh">
+<span class="gno mono">06</span>
+<h3 id="security-t">Security and architectural verification</h3>
+<p>Per-change review is not a system review. Audit the whole application for architecture, security and data handling before calling it done.</p>
+<p class="mono gst">Informs steps <a href="#s05">05</a><a href="#s12">12</a><a href="#s13">13</a></p>
+<p class="mono gal">See also <a class="rc" href="#r4" title="CodeAgent: Autonomous Communicative Agents for Code Review (2024)">R4</a></p>
+</header>
+<div class="cards">
+<article class="paper" id="r9" aria-labelledby="r9-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R9</span><span>Journal article</span><span>2026</span></p>
+<p class="venue mono">Information and Software Technology (Elsevier)</p>
+<h4 id="r9-t"><a href="https://doi.org/10.1016/j.infsof.2026.108333" rel="noopener">Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub</a></h4>
+<p class="by" title="Mohammed Latif Siddiq, Xinye Zhao, Vinicius Carvalho Lopes, Beatrice Casey, Joanna C. S. Santos">Mohammed Latif Siddiq, Xinye Zhao, Vinicius Carvalho Lopes and 2 others</p>
+<p class="find">An analysis of pull requests written by autonomous coding agents on popular GitHub repositories. About 4% were security related, and most of those were supportive hardening (tests, documentation, configuration, error handling) rather than vulnerability fixes. Security PRs were merged less often and reviewed more slowly than other agent PRs, reflecting more human scrutiny. Rejection was tied more to how complex and verbose a PR was than to its security topic.</p>
+<a class="read" href="https://doi.org/10.1016/j.infsof.2026.108333" rel="noopener">Read the paper<span class="mono">doi.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>33,000+</dt><dd>agent-authored pull requests analysed (AIDev dataset)</dd></div><div><dt>1,293</dt><dd>confirmed security-related agentic PRs, about 4% of agent activity</dd></div></dl>
+<div class="why"><b class="mono">In the cycle</b><p>Agents do security work, but mostly around the edges, and per-change review is not a security review of the system. So the cycle has a separate, once-only audit of the whole application (step 12), covering architecture, threats, data handling and dependencies, with the engineer deciding each finding (13). The complexity signal is also a reason to keep milestones small.</p><p class="st mono">Steps <a href="#s05">05</a><a href="#s12">12</a><a href="#s13">13</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Security PRs were found by keyword filtering plus manual validation, in open-source repositories. Figures here are from the authors' preprint abstract (arXiv:2601.00477).</p></div>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="grp counter" id="counter" aria-labelledby="counter-t">
+<header class="gh">
+<span class="gno mono">07</span>
+<h3 id="counter-t">Limitations and counter-evidence</h3>
+<p>Where the evidence is weak, mixed or against the method, and what that changes.</p>
+
+<p class="mono gal">See also <a class="rc" href="#r1" title="When Does a Second Model Help? Cross-Model Review in LLM Verification (2026)">R1</a><a class="rc" href="#r3" title="Human-AI Synergy in Agentic Code Review (2026)">R3</a></p>
+</header>
+<div class="cards">
+<article class="paper counter" id="r10" aria-labelledby="r10-t">
+<div class="pa">
+<p class="meta mono"><span class="rid">R10</span><span>Journal article</span><span>2026</span></p>
+<p class="venue mono">Computers (MDPI)</p>
+<h4 id="r10-t"><a href="https://doi.org/10.3390/computers15110825" rel="noopener">From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering</a></h4>
+<p class="by" title="Mohammed Akour, Omaia Al-Omari, Mohammad Alzoubi">Mohammed Akour, Omaia Al-Omari, Mohammad Alzoubi</p>
+<p class="find">Five workflows compared on 20 benchmark tasks (HumanEval+ and MBPP+) with three LLM configurations and 300 prespecified runs, judged by a held-out oracle the models never saw: direct generation, structured generation, self-reflective refinement, test-guided refinement and multi-channel verification-guided refinement. The most elaborate workflow did not significantly beat direct generation, and none of the five planned comparisons was significant after correction. It did cost much more.</p>
+<a class="read" href="https://doi.org/10.3390/computers15110825" rel="noopener">Read the paper<span class="mono">doi.org</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+</div>
+<div class="pb">
+<dl class="nums"><div><dt>0.514 vs 0.488</dt><dd>held-out correctness: multi-channel verification vs. direct generation (OR 1.110, 95% CI 0.325 to 3.789, n.s.)</dd></div><div><dt>6.05×</dt><dd>tokens, and 3.88× the inference latency, for the multi-channel workflow</dd></div><div><dt>0.756</dt><dd>structured and test-guided generation, the highest estimates, though not significant either</dd></div></dl>
+<div class="why"><b class="mono">What it changes</b><p>More verification activity is not the same as more correct software. The cycle does not loop audits until a model is satisfied: there are two audits per milestone and one final audit, a person decides which findings are worth acting on, and &quot;done&quot; is judged by independent tests in CI. The study's best performers, structured and test-guided generation, are the parts of the cycle that lean on plans and tests.</p><p class="st mono">Steps <a href="#s05">05</a><a href="#s10">10</a><a href="#s11">11</a><a href="#s14">14</a></p></div>
+<div class="lim"><b class="mono">Limits</b><p>Small (20 function-level tasks), so non-significant results are not evidence of no effect, and whole applications are a different setting. It still sets a sober baseline: verification has to earn its cost.</p></div>
+</div>
+</article>
+<div class="caveats">
+<b class="mono">Also from the supportive papers</b>
+<ul>
+<li><a class="rc" href="#r1">R1</a><span>A top-tier cross-model reviewer on its own was <b>not significantly different</b> from a fresh review by the same model, and a lightweight second model added nothing. Diversity helps most when the second reviewer is capable.</span></li>
+<li><a class="rc" href="#r3">R3</a><span>Over half of the AI-agent review suggestions that were not adopted were <b>wrong or fixed another way</b>, and adopted ones added more complexity. Audits produce noise as well as signal.</span></li>
+<li><a class="rc" href="#r6">R6</a><span>Code review is getting <b>faster, less detailed and more permissive</b> across open source, with or without agents. Human review has to be deliberate to stay meaningful.</span></li>
+<li><span class="rc all">All</span><span>Benchmarks are not client projects. Most results here come from <b>benchmarks or open-source repositories</b>, and several papers are preprints that have not yet been peer reviewed.</span></li>
+</ul>
+</div>
+</div>
+</section>
+<!-- /gen:groups -->
+</div>
+</section>
+
+<section class="sec on-blue" aria-labelledby="close-title">
+<div class="wrap">
+<div class="close">
+<div><h2 id="close-title">Evidence informs the method. A person runs it.</h2></div>
+<div>
+<p>None of these studies says AI should decide what gets built. The strongest results come from <b>pairing different models with concrete feedback and human judgment</b>, and the counter-evidence is a reminder that verification has to earn its cost.</p>
+<p>So the engineer remains the product owner and the final decision-maker. AI findings are inputs; the decisions, and the responsibility for them, stay with a person.</p>
+<div class="cta" style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn w" href="/engineering#cycle">See the full cycle →</a><a class="btn l" style="border-color:var(--wl);color:#fff" href="/#contact">Start a project</a></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="references" aria-labelledby="ref-title" style="padding-block:clamp(48px,7vw,88px)">
+<div class="wrap">
+<div class="sec-head"><div><span class="label mono">References</span><h2 id="ref-title" style="font-size:clamp(26px,3vw,36px)">Full citations.</h2></div><p>Every link goes to the original paper or its publisher's page.</p></div>
+<ol class="refl">
+<!-- gen:refs -->
+<li id="ref1"><span class="mono">R1</span><p>Tae-Eun Song (2026). <a href="https://arxiv.org/abs/2610.01471" rel="noopener">When Does a Second Model Help? Cross-Model Review in LLM Verification</a>. <i>arXiv</i>, preprint.</p></li>
+<li id="ref2"><span class="mono">R2</span><p>Kexun Zhang, Weiran Yao, Zuxin Liu, Yihao Feng, Zhiwei Liu, Rithesh Murthy, Tian Lan, Lei Li, Renze Lou, Jiacheng Xu, Bo Pang, Yingbo Zhou, Shelby Heinecke, Silvio Savarese, Huan Wang, Caiming Xiong (2024). <a href="https://arxiv.org/abs/2408.07060" rel="noopener">Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents</a>. <i>arXiv</i>, preprint.</p></li>
+<li id="ref3"><span class="mono">R3</span><p>Suzhen Zhong, Shayan Noei, Ying Zou, Bram Adams (2026). <a href="https://arxiv.org/abs/2603.15911" rel="noopener">Human-AI Synergy in Agentic Code Review</a>. <i>arXiv</i>, preprint.</p></li>
+<li id="ref4"><span class="mono">R4</span><p>Xunzhu Tang, Kisub Kim, Yewei Song, Cedric Lothritz, Bei Li, Saad Ezzini, Haoye Tian, Jacques Klein, Tegawendé F. Bissyandé (2024). <a href="https://aclanthology.org/2024.emnlp-main.632/" rel="noopener">CodeAgent: Autonomous Communicative Agents for Code Review</a>. <i>EMNLP 2024 (main conference)</i>, conference paper.</p></li>
+<li id="ref5"><span class="mono">R5</span><p>Greta Dolcetti, Vincenzo Arceri, Eleonora Iotti, Sergio Maffeis, Agostino Cortesi, Enea Zaffanella (2026). <a href="https://link.springer.com/article/10.1007/s44163-026-01009-5" rel="noopener">Helping LLMs Improve Code Generation Using Feedback from Testing and Static Analysis</a>. <i>Discover Artificial Intelligence (Springer)</i>, journal article.</p></li>
+<li id="ref6"><span class="mono">R6</span><p>Muhammad Hamza, Dominik Siemon, Wardah Naeem Awan (2026). <a href="https://doi.org/10.4230/LIPIcs.ESEM.2026.67" rel="noopener">Does Working with AI Agents Change How Developers Code, Test, and Review?</a>. <i>ESEM 2026 (LIPIcs, Dagstuhl)</i>, conference paper.</p></li>
+<li id="ref7"><span class="mono">R7</span><p>Niraali Deepak Bandi, Kadir Alpaslan Demir (2026). <a href="https://www.mdpi.com/2673-4052/7/5/169" rel="noopener">Requirements Engineering with Generative AI: A Systematic Literature Review of Using AI Agents for Requirements Engineering Automation</a>. <i>Automation (MDPI)</i>, systematic literature review.</p></li>
+<li id="ref8"><span class="mono">R8</span><p>Yihao Chen, Shi Chang, Feng Lin, Khaled Chawa, Boyuan Chen, Shaowei Wang, Ahmed E. Hassan (2026). <a href="https://arxiv.org/abs/2607.27167" rel="noopener">SpecFirst: Behavioral Specification Elicitation as a First-Class Step in Agent-Based Program Synthesis from Scratch</a>. <i>arXiv</i>, preprint.</p></li>
+<li id="ref9"><span class="mono">R9</span><p>Mohammed Latif Siddiq, Xinye Zhao, Vinicius Carvalho Lopes, Beatrice Casey, Joanna C. S. Santos (2026). <a href="https://doi.org/10.1016/j.infsof.2026.108333" rel="noopener">Security in the Age of AI Teammates: An Empirical Study of Agentic Pull Requests on GitHub</a>. <i>Information and Software Technology (Elsevier)</i>, journal article.</p></li>
+<li id="ref10"><span class="mono">R10</span><p>Mohammed Akour, Omaia Al-Omari, Mohammad Alzoubi (2026). <a href="https://doi.org/10.3390/computers15110825" rel="noopener">From Generation to Verification: A Reproducible Empirical Study of Verification-Guided LLM Workflows for Software Engineering</a>. <i>Computers (MDPI)</i>, journal article.</p></li>
+<!-- /gen:refs -->
+</ol>
+<p class="fine2">Summaries are written for this page from each paper's abstract and are not endorsed by the authors. Where a journal page was not openly readable, figures come from the authors' open preprint or the publisher's indexed abstract, as noted on the card. Years are those of publication or first preprint.</p>
+<p class="fine2">ChatGPT, Claude and Gemini are products of OpenAI, Anthropic and Google. Their colours on this page only tell the roles apart.</p>
+</div>
+</section>
+
+</main>
+
+<footer class="site">
+<div class="wrap">
+<a class="brand" href="/"><i></i>Cyclebyte <span>Engineering</span></a>
+<nav aria-label="Footer"><a href="/">cyclebyte.dev</a><a href="/engineering">Engineering</a><a href="/#work">Live projects</a><a href="/apps">Apps</a><a href="/community">Cyclebyte for Good</a><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const $$=s=>[...document.querySelectorAll(s)];
+const sync=()=>$$('.tt').forEach(b=>b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark'));sync();
+$$('.tt').forEach(b=>b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cb-theme',t)}catch(e){}sync()});
+}
+</script>
+</body>
+</html>
