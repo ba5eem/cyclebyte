@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cyclebyte Apps — Free iPhone apps that take nothing from you</title>
+<meta name="description" content="Free iPhone apps from Cyclebyte. No data collected, no tracking, no AI, no ads and no in-app purchases. On the App Store now: Nouri, Conspectus and Matchroom.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>document.documentElement.classList.add('js');try{document.documentElement.dataset.theme=localStorage.getItem('cb-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){document.documentElement.dataset.theme='light'}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#1e2ad1;--blue-t:#1e2ad1;--paper:#f6f5f1;--ink:#111216;--fg:#111216;--soft:#5f6066;--line:#e3e1da;--field:#a9a7a0;--acc:#ff7759;--acc-t:#c4442a;--card:#fff;--focus:#1e2ad1;--wl:rgba(255,255,255,.22);--ws:rgba(255,255,255,.78);color-scheme:light}
+[data-theme=dark]{--paper:#0e0f12;--ink:#1b1c22;--fg:#ececef;--soft:#a3a4ac;--line:#2a2b31;--field:#5a5b63;--card:#16171c;--acc-t:#ff7759;--blue-t:#9aa2ff;--focus:#9aa2ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font:17px/1.6 "Geist",system-ui,sans-serif;background:var(--paper);color:var(--fg);overflow-x:clip;transition:background .3s,color .3s}
+::selection{background:var(--blue);color:#fff}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.on-blue :focus-visible,.on-ink :focus-visible,footer :focus-visible{outline-color:#fff}
+.mono{font:500 13px "Geist Mono",monospace;letter-spacing:.01em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+.skip{position:absolute;left:12px;top:-80px;z-index:60;background:var(--ink);color:#fff;padding:12px 16px;border-radius:8px;font-weight:600;text-decoration:none}.skip:focus{top:12px}
+main:focus{outline:none}
+h1,h2,h3{margin:0;font-weight:600}
+h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.04}
+h3{letter-spacing:-.02em}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:600 15px "Geist";text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.d{background:var(--ink);color:#fff}[data-theme=dark] .btn.d{background:#fff;color:#111216}
+.btn.b{background:var(--blue);color:#fff}
+.btn.l{border-color:var(--field);color:var(--fg);background:none}
+.btn.w{background:#fff;color:var(--blue)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:-.02em;min-height:44px}
+.brand i{width:20px;height:20px;border-radius:50%;border:2.5px solid currentColor;border-right-color:var(--acc);flex:none}
+.brand span{font-weight:500;color:var(--acc-t)}
+.nav{display:flex;gap:2px;margin-left:auto;font-size:15px}
+.nav a{text-decoration:none;color:var(--soft);padding:10px 11px;border-radius:8px}
+.nav a:hover{color:var(--fg)}
+.home{font-size:14px;color:var(--soft);text-decoration:none;padding:10px 6px;white-space:nowrap}.home:hover{color:var(--fg)}
+.tt{width:44px;height:44px;border-radius:8px;border:1px solid var(--line);background:none;color:inherit;display:grid;place-items:center;cursor:pointer;flex:none}
+.tt svg{width:18px;height:18px}.tt .sun{display:none}[data-theme=dark] .tt .sun{display:block}[data-theme=dark] .tt .moon{display:none}
+@media(max-width:980px){.nav{display:none}.top .tt{margin-left:auto}}
+@media(max-width:560px){.top .btn{display:none}.home{display:none}}
+/* hero */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(56px,8vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.85fr);gap:clamp(36px,6vw,80px);align-items:center}
+@media(max-width:940px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;letter-spacing:-.045em;margin-bottom:28px;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--blue-t)}
+.intro{font-size:clamp(18px,1.5vw,21px);line-height:1.55;color:var(--soft);max-width:34em;margin-bottom:32px;text-wrap:pretty}
+.intro b{color:var(--fg);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.count{margin-top:34px;display:flex;flex-wrap:wrap;gap:8px}
+.count a{border:1px solid var(--field);border-radius:99px;padding:6px 14px;font-size:14.5px;text-decoration:none}
+.count a:hover{border-color:var(--fg)}
+.count b{font-weight:600;margin-right:4px}
+
+/* the receipt */
+.ex{background:var(--blue);color:#fff;border-radius:16px;padding:28px 28px 24px;box-shadow:0 30px 60px -36px rgba(10,14,80,.7)}
+.ex header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:16px;border-bottom:1px dashed var(--wl)}
+.ex header b{font-size:20px;letter-spacing:-.02em}
+.ex header span{color:var(--ws)}
+.ex ul{list-style:none;margin:14px 0 0;padding:0}
+.ex li{display:flex;gap:10px;align-items:baseline;padding:5px 0;font-size:15.5px}
+.ex li::after{content:"";order:1;flex:1;border-bottom:1px dotted var(--wl);transform:translateY(-4px)}
+.ex li span{order:2;font:500 13px "Geist Mono";color:var(--ws);white-space:nowrap}
+.ex .total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;padding-top:16px;border-top:1px dashed var(--wl)}
+.ex .total b{font-size:clamp(40px,4.4vw,56px);letter-spacing:-.04em;line-height:1}
+.ex .total span{color:var(--ws);font-size:15px}
+.ex small{display:block;margin-top:14px;color:var(--ws);font-size:13.5px;line-height:1.5}
+.js .ex li{opacity:0;transform:translateY(4px);animation:line .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*70ms + 200ms)}
+@keyframes line{to{opacity:1;transform:none}}
+
+/* the promise */
+.on-ink{background:var(--ink);color:#fff}
+[data-theme=dark] .on-ink{background:#16171c;border-block:1px solid var(--line)}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head p{color:var(--soft);font-size:18px;max-width:34em}
+.on-ink .sec-head p{color:rgba(255,255,255,.72)}
+.sec-head h2 span{color:var(--acc)}
+@media(max-width:860px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+.nos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.22)}
+.nos li{padding:26px 28px 28px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.nos li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid rgba(255,255,255,.22)}
+.nos b{display:flex;align-items:center;gap:12px;font-size:clamp(22px,2.2vw,28px);letter-spacing:-.03em;margin-bottom:8px}
+.nos b i{width:30px;height:30px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;flex:none;position:relative}
+.nos b i::after{content:"";width:16px;height:2px;background:var(--acc);transform:rotate(-45deg)}
+.nos p{color:rgba(255,255,255,.72);font-size:16px}
+@media(max-width:900px){.nos{grid-template-columns:repeat(2,minmax(0,1fr))}.nos li:not(:nth-child(3n+1)){padding-left:0;border-left:0}.nos li:nth-child(2n){padding-left:24px;border-left:1px solid rgba(255,255,255,.22)}}
+@media(max-width:600px){.nos{grid-template-columns:minmax(0,1fr)}.nos li:nth-child(2n){padding-left:0;border-left:0}}
+.why{margin-top:clamp(36px,5vw,56px);font-size:clamp(18px,1.6vw,21px);line-height:1.6;color:rgba(255,255,255,.86);max-width:44em}
+.why a{color:#fff;text-underline-offset:4px}
+
+/* app shelves */
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:940px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.shelf{grid-template-columns:minmax(0,1fr)}}
+.app{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.app .shot{display:block;aspect-ratio:16/10;border-bottom:1px solid var(--line);overflow:hidden;background:var(--line)}
+.app .shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.app:hover .shot img{transform:scale(1.025)}
+.app .t{padding:20px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.app .nm{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.app h3{font-size:24px;letter-spacing:-.03em}
+.app h3 a{text-decoration:none}.app h3 a:hover{color:var(--blue-t)}
+.app .kind{color:var(--soft)}
+.app p{color:var(--soft);font-size:16px}
+.app .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;padding-top:8px}
+.st{display:inline-flex;align-items:center;gap:7px;font:500 12.5px "Geist Mono";letter-spacing:.03em;text-transform:uppercase;color:var(--soft)}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st.live{color:#1a8a4a}[data-theme=dark] .st.live{color:#4cd58a}
+.st.dev{color:var(--acc-t)}
+.store{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 13px 0 10px;border-radius:9px;background:#000;color:#fff;line-height:1.05;font-size:15px;font-weight:600;letter-spacing:-.01em;text-decoration:none}
+.store svg{width:20px;height:20px}
+.store small{display:block;font-size:11px;font-weight:500;letter-spacing:.01em}
+[data-theme=dark] .store{background:#fff;color:#000}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--field);font-size:14.5px;font-weight:600;text-decoration:none}
+.lnk:hover{border-color:var(--fg)}
+.blank{aspect-ratio:16/10;border-bottom:1px solid var(--line);display:grid;place-items:center;background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--line) 70%,transparent) 14px 15px)}
+.blank b{font-size:clamp(40px,5vw,64px);letter-spacing:-.05em;color:var(--blue-t)}
+
+/* coming soon: ideas, not apps yet */
+.soon{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:940px){.soon{grid-template-columns:minmax(0,1fr)}}
+.idea{border:1.5px dashed var(--field);border-radius:16px;padding:24px;min-height:220px;display:flex;flex-direction:column;gap:14px}
+.idea svg{width:40px;height:40px;color:var(--blue-t)}
+.idea h3{font-size:24px;letter-spacing:-.03em}
+.idea p{color:var(--soft);font-size:16px}
+.idea .mono{margin-top:auto;color:var(--soft)}
+.note{margin-top:22px;color:var(--soft);font-size:15.5px;max-width:52em}
+
+footer.site{background:var(--ink);color:#cfd0d6;padding:40px 0}
+[data-theme=dark] footer.site{background:#08090b}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:15px}
+footer.site a{color:#cfd0d6;text-decoration:none;display:inline-block;padding:10px 0}footer.site a:hover{color:#fff}
+footer.site a.brand{color:#fff;display:flex}footer.site .brand span{color:var(--acc)}
+footer.site nav{display:flex;flex-wrap:wrap;gap:0 22px}
+
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .rv,.js .ex li{opacity:1;transform:none;transition:none;animation:none}.sent{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Cyclebyte Apps, top of page"><i></i>Cyclebyte <span>Apps</span></a>
+<a class="home" href="/">← cyclebyte.dev</a>
+<nav class="nav" aria-label="Page"><a href="#promise">The promise</a><a href="#store">On the App Store</a><a href="#dev">In development</a><a href="#soon">Coming soon</a></nav>
+<button class="tt" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+<a class="btn d" href="#store" style="min-height:44px;padding:0 16px;font-size:14.5px">Get the apps</a>
+</div>
+</header>
+
+<main id="main" tabindex="-1">
+
+<section class="hero" id="top">
+<div class="wrap">
+<div>
+<h1>Free apps that <em>take nothing from you.</em></h1>
+<p class="intro">Every <b>Cyclebyte app</b> is free to download and free to use. No data collected, no tracking, no AI, no ads and no in-app purchases. Just a well-made app that does one thing and stays out of your way.</p>
+<div class="cta"><a class="btn b" href="#store">See the apps →</a><a class="btn l" href="#promise">Read the promise</a></div>
+<div class="count" aria-label="Apps by stage"><a href="#store"><b>3</b>on the App Store</a><a href="#dev"><b>3</b>in development</a><a href="#soon"><b>3</b>coming soon</a></div>
+</div>
+<aside class="ex" aria-labelledby="ex-title">
+<header><b id="ex-title">What it costs you</b><span class="mono">Any Cyclebyte app</span></header>
+<ul>
+<li style="--i:0">Price<span>$0</span></li>
+<li style="--i:1">Data collected<span>none</span></li>
+<li style="--i:2">Tracking<span>none</span></li>
+<li style="--i:3">AI<span>none</span></li>
+<li style="--i:4">Ads<span>none</span></li>
+<li style="--i:5">In-app purchases<span>none</span></li>
+</ul>
+<div class="total"><b>$0.00</b><span>today and every update after</span></div>
+<small>No account to make, no subscription to cancel, nothing to upgrade to.</small>
+</aside>
+</div>
+</section>
+
+<section class="sec on-ink" id="promise" aria-labelledby="promise-title">
+<div class="wrap">
+<div class="sec-head"><h2 id="promise-title">Six things you <span>won't</span> find.</h2><p>Most free apps pay for themselves with your attention or your data. These don't. Here's what's left out, on purpose, in every one of them.</p></div>
+<ul class="nos">
+<li><b><i aria-hidden="true"></i>No price</b><p>Free to download, free to use. Every feature is there from the first launch.</p></li>
+<li><b><i aria-hidden="true"></i>No data collected</b><p>What you put in stays on your phone. I don't collect it, so there's nothing to sell, share or leak.</p></li>
+<li><b><i aria-hidden="true"></i>No tracking</b><p>No analytics SDKs, no advertising IDs, nothing following you from app to app.</p></li>
+<li><b><i aria-hidden="true"></i>No AI</b><p>No chatbots and no AI models. Nothing you do is sent off to train or be read by one.</p></li>
+<li><b><i aria-hidden="true"></i>No ads</b><p>No banners, no videos between screens, no "sponsored" anything.</p></li>
+<li><b><i aria-hidden="true"></i>No in-app purchases</b><p>No coins, no premium tier, no paywall halfway through. What you download is the whole app.</p></li>
+</ul>
+<p class="why">Why give them away? Because I build apps for a living, and these are the ones I wanted to exist. They show what I can make, and you get to keep them. If you'd like something like this for your own business, <a href="/#contact">tell me about it</a>.</p>
+</div>
+</section>
+
+<section class="sec" id="store" aria-labelledby="store-title">
+<div class="wrap">
+<div class="sec-head"><h2 id="store-title">On the App Store.</h2><p>Out now for iPhone. Download them, use them, keep them.</p></div>
+<div class="shelf">
+<article class="app rv"><a class="shot" href="https://apps.apple.com/us/app/nouri-by-cyclebyte/id6846930363" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/nouri.jpg" alt="" loading="lazy" width="960" height="600"></a><div class="t"><span class="st live">On the App Store</span><div class="nm"><h3><a href="https://nouri.cyclebyte.dev" target="_blank" rel="noopener">Nouri</a></h3><span class="kind mono">Food journal</span></div><p>Every meal becomes a shape and every day a still life. A calmer way to notice what you eat.</p><div class="acts"><a class="store" href="https://apps.apple.com/us/app/nouri-by-cyclebyte/id6846930363" target="_blank" rel="noopener" aria-label="Download Nouri on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="lnk" href="https://nouri.cyclebyte.dev" target="_blank" rel="noopener">Website ↗</a></div></div></article>
+<article class="app rv"><a class="shot" href="https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/conspectus.jpg" alt="" loading="lazy" width="960" height="600"></a><div class="t"><span class="st live">On the App Store</span><div class="nm"><h3><a href="https://conspectus.cyclebyte.dev" target="_blank" rel="noopener">Conspectus</a></h3><span class="kind mono">Field research</span></div><p>Private environments for sensor and IoT field experiments: live maps, telemetry, alerts and playback.</p><div class="acts"><a class="store" href="https://apps.apple.com/us/app/conspectus-by-cyclebyte/id6843213993" target="_blank" rel="noopener" aria-label="Download Conspectus on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="lnk" href="https://conspectus.cyclebyte.dev" target="_blank" rel="noopener">Website ↗</a></div></div></article>
+<article class="app rv"><a class="shot" href="https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/matchroom.jpg" alt="" loading="lazy" width="960" height="600"></a><div class="t"><span class="st live">On the App Store</span><div class="nm"><h3><a href="https://matchroom.cyclebyte.dev" target="_blank" rel="noopener">Matchroom</a></h3><span class="kind mono">Backgammon</span></div><p>Offline backgammon with 100 fictional opponents to work your way through, from first game to mastery.</p><div class="acts"><a class="store" href="https://apps.apple.com/us/app/backgammon-ai-road-to-mastery/id6840949604" target="_blank" rel="noopener" aria-label="Download Matchroom on the App Store"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.5-1-2.5-3.7zM14.2 5.8c.6-.8 1.1-1.8 1-2.8-.9 0-2 .6-2.7 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg><span><small>Download on the</small>App Store</span></a><a class="lnk" href="https://matchroom.cyclebyte.dev" target="_blank" rel="noopener">Website ↗</a></div></div></article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="dev" aria-labelledby="dev-title" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2 id="dev-title">In development.</h2><p>Being built now. Same promise, same price: free.</p></div>
+<div class="shelf">
+<article class="app rv"><a class="shot" href="https://eleve.cyclebyte.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/eleve.jpg" alt="" loading="lazy" width="960" height="600"></a><div class="t"><span class="st dev">In TestFlight</span><div class="nm"><h3><a href="https://eleve.cyclebyte.dev" target="_blank" rel="noopener">Elevé</a></h3><span class="kind mono">Résumé tailor</span></div><p>Paste a job description, find the experience that fits, and build a tailored résumé. Runs entirely on your device.</p><div class="acts"><a class="lnk" href="https://eleve.cyclebyte.dev" target="_blank" rel="noopener">Website ↗</a></div></div></article>
+<article class="app rv"><div class="blank" aria-hidden="true"><b>B</b></div><div class="t"><span class="st dev">In development</span><div class="nm"><h3>Borderless</h3><span class="kind mono">iPhone app</span></div><p>Details soon.</p></div></article>
+<article class="app rv"><a class="shot" href="https://kinetics.cyclebyte.dev" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="/img/kinetics.jpg" alt="" loading="lazy" width="960" height="600"></a><div class="t"><span class="st dev">In development</span><div class="nm"><h3><a href="https://kinetics.cyclebyte.dev" target="_blank" rel="noopener">Kinetics</a></h3><span class="kind mono">Sports intelligence</span></div><p>Shows school and amateur teams how every athlete moves, with play replays and digital playbooks.</p><div class="acts"><a class="lnk" href="https://kinetics.cyclebyte.dev" target="_blank" rel="noopener">Website ↗</a><a class="lnk" href="https://github.com/ba5eem/kinetics" target="_blank" rel="noopener">GitHub ↗</a></div></div></article>
+</div>
+</div>
+</section>
+
+<section class="sec" id="soon" aria-labelledby="soon-title" style="padding-top:0">
+<div class="wrap">
+<div class="sec-head"><h2 id="soon-title">Coming soon.</h2><p>Next on the list. They don't have names yet, but they already have the promise.</p></div>
+<div class="soon">
+<article class="idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C5 4 8.5 4 12 6c3.5-2 7-2 10-.5V19c-3-1.5-6.5-1.5-10 .5-3.5-2-7-2-10-.5z"/><path d="M12 6v13.5"/></svg><h3>Reading for kids</h3><p>An app to help children practise reading.</p><span class="mono">Name to come</span></article>
+<article class="idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg><h3>Nature tracker</h3><p>An app for keeping track of the nature around you.</p><span class="mono">Name to come</span></article>
+<article class="idea"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h18v2a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M8 7c0-1.5 1-1.5 1-3M12 7c0-1.5 1-1.5 1-3M16 7c0-1.5 1-1.5 1-3"/></svg><h3>Recipes</h3><p>An app for your recipes.</p><span class="mono">Name to come</span></article>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="site">
+<div class="wrap">
+<a class="brand" href="/"><i></i>Cyclebyte <span>Apps</span></a>
+<nav aria-label="Footer"><a href="/">cyclebyte.dev</a><a href="/#work">Live projects</a><a href="/community">Cyclebyte for Good</a><a href="mailto:hello@cyclebyte.dev">hello@cyclebyte.dev</a></nav>
+</div>
+</footer>
+
+<script>
+{
+const $$=s=>[...document.querySelectorAll(s)];
+
+// Theme
+const sync=()=>$$('.tt').forEach(b=>b.setAttribute('aria-pressed',document.documentElement.dataset.theme==='dark'));sync();
+$$('.tt').forEach(b=>b.onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('cb-theme',t)}catch(e){}sync()});
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+$$('.rv').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
